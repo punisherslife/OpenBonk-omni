@@ -35,6 +35,7 @@ def main():
     run(py,'GameplayIntegration/finalize_native_candidate.py',prepared,exposed,native)
     run('dotnet',weaver,'--native-syntax',native,dependencies)
     run(py,'GameplayIntegration/assemble_source_overlay.py',checkout,native,wrappers,dependencies)
+    run('dotnet',weaver,'--native-access',checkout/'unity/OpenBonk/Assets/Scripts/Assembly-CSharp',dependencies,out/'native-access-report.json')
     print('Private source overlay prepared:',checkout)
     print('Do not publish this development checkout with local game data or APKs.')
     print('Unity build intentionally remains blocked until its native compiler and device tests are completed.')

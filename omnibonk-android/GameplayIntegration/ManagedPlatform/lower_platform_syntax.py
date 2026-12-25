@@ -81,4 +81,5 @@ def lower(root):
         ('ref var bucket = ref CollectionsMarshal.GetValueRefOrAddDefault(\n                pending, new Key(enemyId, attackerId, damageSource, damageFlags), out var exists);','var key = new Key(enemyId, attackerId, damageSource, damageFlags);\n            bool exists = pending.TryGetValue(key, out var bucket);'),
         ('bucket.Hits = 1;\n                pendingEnemies.Add(enemyId);','bucket.Hits = 1;\n                pending[key] = bucket;\n                pendingEnemies.Add(enemyId);'),
         ('bucket.Hits++;','bucket.Hits++;\n            pending[key] = bucket;')])
+    edit('Helpers/CoroutineRunner.cs',[('return MonoBehaviourExtensions.StartCoroutine(this, routine);','return StartCoroutine(routine);')])
     print("Lowered exact primary constructors, spread collections and incompatible BCL call sites.")

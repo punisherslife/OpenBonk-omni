@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 // A generated candidate is NOT a verified compiled patch. Runtime patches on
 // external Unity methods, coroutine MoveNext, overload ambiguity, attributes
 // and access-control differences need explicit review rather than guessing.
+if(args.Length==4&&args[0]=="--native-access"){NativeAccessPrep.Run(args[1],args[2],args[3]);return;}
 if(args.Length==3&&args[0]=="--native-syntax"){NativeSyntaxPrep.Run(args[1],args[2]);return;}
 if(args.Length<3||args.Length>5)throw new ArgumentException("game scripts dir, upstream patches dir, output plan JSON, optional generated game output directory, optional exposed patch output directory");
 var exposePrivate=args.Length==5;

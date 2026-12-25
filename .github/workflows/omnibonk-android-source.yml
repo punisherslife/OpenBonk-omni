@@ -57,6 +57,7 @@ jobs:
           python GameplayIntegration/finalize_native_candidate.py "$RUNNER_TEMP/private-source-candidate" "$RUNNER_TEMP/exposed-patch-candidates" "$RUNNER_TEMP/final-native-candidate"
           dotnet HookWeaver/bin/Release/net8.0/HookWeaver.dll --native-syntax "$RUNNER_TEMP/final-native-candidate" GameplayIntegration/NativeDependencies/bin/Release/netstandard2.1 | tee "$RUNNER_TEMP/native-syntax-results.txt"
           python GameplayIntegration/assemble_source_overlay.py "$RUNNER_TEMP/openbonk-pinned" "$RUNNER_TEMP/final-native-candidate" "$RUNNER_TEMP/hook-candidates" GameplayIntegration/NativeDependencies/bin/Release/netstandard2.1 | tee "$RUNNER_TEMP/native-overlay-results.txt"
+          dotnet HookWeaver/bin/Release/net8.0/HookWeaver.dll --native-access "$RUNNER_TEMP/openbonk-pinned/unity/OpenBonk/Assets/Scripts/Assembly-CSharp" GameplayIntegration/NativeDependencies/bin/Release/netstandard2.1 "$RUNNER_TEMP/native-access-report.json"
           rm -rf HookWeaver/Fixture/Generated HookWeaver/Fixture/GeneratedPatches
           dotnet HookWeaver/bin/Release/net8.0/HookWeaver.dll HookWeaver/Fixture/Game HookWeaver/Fixture/Patches "$RUNNER_TEMP/fixture-hook-plan.json" HookWeaver/Fixture/Generated HookWeaver/Fixture/GeneratedPatches
           dotnet build HookWeaver/Fixture/Fixture.csproj -c Release
@@ -96,5 +97,6 @@ jobs:
             ${{ runner.temp }}/native-syntax-results.txt
             ${{ runner.temp }}/enemy-batch-results.txt
             ${{ runner.temp }}/native-overlay-results.txt
+            ${{ runner.temp }}/native-access-report.json
           if-no-files-found: warn
           retention-days: 7

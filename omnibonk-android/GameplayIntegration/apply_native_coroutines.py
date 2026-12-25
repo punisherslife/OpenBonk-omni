@@ -46,9 +46,16 @@ def run(repo,check):
     s=p.read_text(encoding="utf-8-sig")
     s=swap(s,'if (TryInit(projectileIndex))','if (global::OmniBonk.Android.AndroidHookGate.Enabled) global::OmniBonk.Patches.Projectiles.ProjectileBasePatches.TryInit_Prefix(this);\n\t\t\tif (TryInit(projectileIndex))')
     edits[p]=s
+    # Native original synchronization explicitly replays a hit through Enemy.Damage.
+    # The desktop proxy publicized this private method. Same assembly access is
+    # enough on Android; preserve the exact body and optional weaponDamage flag.
+    p,=root.rglob('Enemy.cs')
+    s=p.read_text(encoding="utf-8-sig")
+    s=swap(s,'private void Damage(DamageContainer dc, bool weaponDamage = false)','internal void Damage(DamageContainer dc, bool weaponDamage = false)')
+    edits[p]=s
     if not check:
         for p,s in edits.items(): p.write_text(s)
-    print(f"{'Checked' if check else 'Bound'} 8 native sources, 12 original MoveNext handlers (4 map + 8 attack), native projectile TryInit dispatch, 4 exact target reads.")
+    print(f"{'Checked' if check else 'Bound'} 9 native sources, 12 original MoveNext handlers (4 map + 8 attack), native projectile TryInit dispatch, 4 exact target reads.")
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('checkout',type=Path);p.add_argument('--check',action='store_true');a=p.parse_args();run(a.checkout.resolve(),a.check)
