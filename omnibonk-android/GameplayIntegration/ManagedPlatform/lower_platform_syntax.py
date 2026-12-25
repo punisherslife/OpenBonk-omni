@@ -82,4 +82,9 @@ def lower(root):
         ('bucket.Hits = 1;\n                pendingEnemies.Add(enemyId);','bucket.Hits = 1;\n                pending[key] = bucket;\n                pendingEnemies.Add(enemyId);'),
         ('bucket.Hits++;','bucket.Hits++;\n            pending[key] = bucket;')])
     edit('Helpers/CoroutineRunner.cs',[('return MonoBehaviourExtensions.StartCoroutine(this, routine);','return StartCoroutine(routine);')])
+    edit('Scripts/NetPlayer/NetPlayer.cs',[
+        ('constantAttack.OnStatUpdate((Assets.Scripts.Menu.Shop.EStat)stat)','constantAttack.OmniBonkOnStatUpdate((Assets.Scripts.Menu.Shop.EStat)stat)'),
+        ('constantAttacks[weapon.weaponData.eWeapon].OnStatUpdate(upgrade.stat)','constantAttacks[weapon.weaponData.eWeapon].OmniBonkOnStatUpdate(upgrade.stat)')])
+    edit('Patches/Projectiles/ItemProjectileVisuals.cs',[('__instance.ProjectileDone();','__instance.OmniBonkProjectileDone();')])
+
     print("Lowered exact primary constructors, spread collections and incompatible BCL call sites.")

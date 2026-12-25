@@ -53,9 +53,19 @@ def run(repo,check):
     s=p.read_text(encoding="utf-8-sig")
     s=swap(s,'private void Damage(DamageContainer dc, bool weaponDamage = false)','internal void Damage(DamageContainer dc, bool weaponDamage = false)')
     edits[p]=s
+    # Native virtual/abstract access must not modify override visibility.
+    # These narrowly exposed calls preserve original virtual dispatch.
+    p,=root.rglob('ConstantAttack.cs')
+    s=p.read_text(encoding="utf-8-sig")
+    s=swap(s,'protected abstract void OnStatUpdate(EStat stat);','protected abstract void OnStatUpdate(EStat stat);\n\t\tinternal void OmniBonkOnStatUpdate(EStat stat) => OnStatUpdate(stat);')
+    edits[p]=s
+    p,=root.rglob('ItemProjectile.cs')
+    s=p.read_text(encoding="utf-8-sig")
+    s=swap(s,'protected virtual void ProjectileDone()','internal void OmniBonkProjectileDone() => ProjectileDone();\n\n\tprotected virtual void ProjectileDone()')
+    edits[p]=s
     if not check:
         for p,s in edits.items(): p.write_text(s)
-    print(f"{'Checked' if check else 'Bound'} 9 native sources, 12 original MoveNext handlers (4 map + 8 attack), native projectile TryInit dispatch, 4 exact target reads.")
+    print(f"{'Checked' if check else 'Bound'} 11 native sources, 12 original MoveNext handlers (4 map + 8 attack), native projectile TryInit dispatch, 4 exact target reads.")
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('checkout',type=Path);p.add_argument('--check',action='store_true');a=p.parse_args();run(a.checkout.resolve(),a.check)
