@@ -9,6 +9,7 @@ using System.Text.RegularExpressions;
 // A generated candidate is NOT a verified compiled patch. Runtime patches on
 // external Unity methods, coroutine MoveNext, overload ambiguity, attributes
 // and access-control differences need explicit review rather than guessing.
+if(args.Length==3&&args[0]=="--native-syntax"){NativeSyntaxPrep.Run(args[1],args[2]);return;}
 if(args.Length<3||args.Length>5)throw new ArgumentException("game scripts dir, upstream patches dir, output plan JSON, optional generated game output directory, optional exposed patch output directory");
 var exposePrivate=args.Length==5;
 var exposedByFile=new Dictionary<string,List<MethodDeclarationSyntax>>();
@@ -75,7 +76,7 @@ foreach(var group in groups){
     if(reviewed)hs=hs.OrderBy(h=>Array.IndexOf(reviewedOrder!,h.Id)).ToList();
     bool NeedsExposure(Handler h)=>!h.MethodNode.Modifiers.Any(SyntaxKind.PublicKeyword)&&!h.MethodNode.Modifiers.Any(SyntaxKind.InternalKeyword);
     bool CanExpose(Handler h)=>h.MethodNode.Modifiers.Any(SyntaxKind.PrivateKeyword)&&h.MethodNode.Modifiers.Any(SyntaxKind.StaticKeyword)
-        && h.MethodNode.ParameterList.Parameters.All(p=>p.Type is PredefinedTypeSyntax || p.Identifier.Text!="__state");
+        && h.MethodNode.ParameterList.Parameters.All(p=>p.Type is PredefinedTypeSyntax || p.Type is NullableTypeSyntax nullable&&nullable.ElementType is PredefinedTypeSyntax || p.Identifier.Text!="__state");
 
     if(unresolved.Contains(target))why="other overload/handler unresolved";
     if(hs.Any(h=>h.Kind=="HarmonyTranspiler"))why="transpiler requires manual IL/source change";

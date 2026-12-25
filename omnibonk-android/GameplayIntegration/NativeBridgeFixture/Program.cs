@@ -17,4 +17,13 @@ UnityObjectPatches.AllowFirst=false;Check(NativeUnityObjects.Instantiate(prefab,
 UnityObjectPatches.AllowFirst=true;UnityObjectPatches.AllowSecond=false;Check(NativeUnityObjects.Instantiate(prefab,default,default)==null&&UnityEngine.Object.Instantiated==1,"original boss guard prevents client duplicate spawn");
 UnityObjectPatches.AllowSecond=true;spawned=NativeUnityObjects.Instantiate(prefab,default,default);Check(spawned!=null&&UnityEngine.Object.Instantiated==2&&UnityObjectPatches.Post==1,"authorized spawn exactly once with original bookkeeping");
 NativeUnityObjects.Destroy(spawned);Check(UnityObjectPatches.Destroyed==1&&UnityEngine.Object.Destroyed==2,"authorized destruction calls original registry hook before native destruction");
-Console.WriteLine(checks+" native bridge dispatch fixture checks passed. Stub Unity types only.");
+var conf=new ConfigFile();var toggle=conf.Bind("Lobby","SharedXP",false,"");
+Check(!toggle.Value,"new Android settings retain original config default");
+System.Threading.Tasks.Task.Run(()=>{toggle.Value=true;conf.Save();}).Wait();
+Check(toggle.Value&&!PlayerPrefs.HasKey("OmniBonk.Android.Config.v1.Lobby.SharedXP"),"background config setter does not touch Unity storage");
+conf.FlushPending();
+var second=new ConfigFile();Check(second.Bind("Lobby","SharedXP",false,"").Value,"native Unity prefs store persists explicit setting");
+PlayerPrefs.SetString("OmniBonk.Android.Config.v1.Lobby.Bad","NaN");
+Check(second.Bind("Lobby","Bad",2f,"").Value==2f,"invalid numeric setting safely falls back");
+var before=NativeClock.Milliseconds;System.Threading.Thread.Sleep(15);Check(NativeClock.Milliseconds>before,"native monotonic timing preserves millisecond behavior");
+Console.WriteLine(checks+" native bridge and configuration fixture checks passed. Stub Unity types only.");

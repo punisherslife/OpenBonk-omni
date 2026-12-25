@@ -1,4 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>disable</ImplicitUsings></PropertyGroup><ItemGroup>
 <Compile Include="../ManagedPlatform/NativeEngineReads.cs" Link="NativeEngineReads.cs"/>
 <Compile Include="../ManagedPlatform/NativeUnityObjects.cs" Link="NativeUnityObjects.cs"/>
+<Compile Include="../ManagedPlatform/NativeConfig.cs" Link="NativeConfig.cs"/>
+<Compile Include="../ManagedPlatform/NativeClock.cs" Link="NativeClock.cs"/>
 </ItemGroup></Project>

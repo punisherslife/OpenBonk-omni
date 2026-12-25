@@ -8,6 +8,14 @@ namespace UnityEngine
         public static GameObject Instantiate(GameObject original,Vector3 position,Quaternion rotation){Instantiated++;return new GameObject();}
         public static void Destroy(Object instance){Destroyed++;}
     }
+    public static class PlayerPrefs
+    {
+        private static readonly System.Collections.Generic.Dictionary<string,string> Data=new();
+        public static bool HasKey(string key)=>Data.ContainsKey(key);
+        public static string GetString(string key)=>Data[key];
+        public static void SetString(string key,string value)=>Data[key]=value;
+        public static void Save(){}
+    }
     public class GameObject:Object {}
     public class Component:Object {public Transform transform;}
     public class Transform:Component {public Vector3 position;public Quaternion rotation;}

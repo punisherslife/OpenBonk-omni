@@ -47,10 +47,14 @@ jobs:
           python GameplayIntegration/apply_native_coroutines.py "$RUNNER_TEMP/openbonk-pinned" | tee "$RUNNER_TEMP/coroutine-source-results.txt"
           python GameplayIntegration/apply_engine_reads.py "$RUNNER_TEMP/openbonk-pinned" --check
           python GameplayIntegration/apply_engine_reads.py "$RUNNER_TEMP/openbonk-pinned" | tee "$RUNNER_TEMP/engine-source-results.txt"
+          python GameplayIntegration/apply_native_notifications.py "$RUNNER_TEMP/openbonk-pinned" --check
+          python GameplayIntegration/apply_native_notifications.py "$RUNNER_TEMP/openbonk-pinned"
           python GameplayIntegration/prepare_original.py "$RUNNER_TEMP/private-source-candidate" | tee "$RUNNER_TEMP/preservation-results.txt"
           dotnet build HookWeaver/HookWeaver.csproj -c Release
           dotnet HookWeaver/bin/Release/net8.0/HookWeaver.dll "$RUNNER_TEMP/openbonk-pinned/unity/OpenBonk/Assets/Scripts/Assembly-CSharp" "$RUNNER_TEMP/private-source-candidate/Patches" "$RUNNER_TEMP/hook-plan.json" "$RUNNER_TEMP/hook-candidates" "$RUNNER_TEMP/exposed-patch-candidates"
           python HookWeaver/verify_critical.py "$RUNNER_TEMP/hook-plan.json" | tee "$RUNNER_TEMP/critical-hook-results.txt"
+          python GameplayIntegration/finalize_native_candidate.py "$RUNNER_TEMP/private-source-candidate" "$RUNNER_TEMP/exposed-patch-candidates" "$RUNNER_TEMP/final-native-candidate"
+          dotnet HookWeaver/bin/Release/net8.0/HookWeaver.dll --native-syntax "$RUNNER_TEMP/final-native-candidate" Direct/bin/Release/netstandard2.1 | tee "$RUNNER_TEMP/native-syntax-results.txt"
           rm -rf HookWeaver/Fixture/Generated HookWeaver/Fixture/GeneratedPatches
           dotnet HookWeaver/bin/Release/net8.0/HookWeaver.dll HookWeaver/Fixture/Game HookWeaver/Fixture/Patches "$RUNNER_TEMP/fixture-hook-plan.json" HookWeaver/Fixture/Generated HookWeaver/Fixture/GeneratedPatches
           dotnet build HookWeaver/Fixture/Fixture.csproj -c Release
@@ -63,6 +67,9 @@ jobs:
           dotnet GameplayIntegration/ManagedFixture/bin/Release/net8.0/ManagedFixture.dll | tee "$RUNNER_TEMP/managed-results.txt"
           dotnet build GameplayIntegration/NativeBridgeFixture/NativeBridgeFixture.csproj -c Release
           dotnet GameplayIntegration/NativeBridgeFixture/bin/Release/net8.0/NativeBridgeFixture.dll | tee "$RUNNER_TEMP/native-bridge-results.txt"
+          sed 's/class EnemyDamageAggregator/class OriginalEnemyDamageAggregator/' UpstreamOmniBonk/plugin/Services/EnemyDamageAggregator.cs > GameplayIntegration/EnemyBatchFixture/OriginalEnemyDamageAggregator.cs
+          dotnet build GameplayIntegration/EnemyBatchFixture/EnemyBatchFixture.csproj -c Release -p:NativeCandidate="$RUNNER_TEMP/final-native-candidate"
+          dotnet GameplayIntegration/EnemyBatchFixture/bin/Release/net8.0/EnemyBatchFixture.dll | tee "$RUNNER_TEMP/enemy-batch-results.txt"
       - name: Report build scope
         if: always()
         run: |
@@ -84,5 +91,7 @@ jobs:
             ${{ runner.temp }}/preservation-results.txt
             ${{ runner.temp }}/managed-results.txt
             ${{ runner.temp }}/native-bridge-results.txt
+            ${{ runner.temp }}/native-syntax-results.txt
+            ${{ runner.temp }}/enemy-batch-results.txt
           if-no-files-found: warn
           retention-days: 7
