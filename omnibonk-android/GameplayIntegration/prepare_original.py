@@ -45,7 +45,7 @@ def main():
     s=exactly(s,'            ModConfig.Initialize(Config);','            ModConfig.Initialize(Config);\n            ModConfig.UseSteamTransport.Value = false;')
     # This guard is intentionally unconditionally blocking Android builds of the
     # incomplete migration. It must not be bypassed to make a fake playable APK.
-    s='#if UNITY_ANDROID || UNITY_EDITOR\n#error Android OmniBonk gameplay migration incomplete: finish native hooks, managed platform adapter and device verification.\n#endif\n'+s
+    s='#if (UNITY_ANDROID && !UNITY_EDITOR) || (UNITY_EDITOR && !OMNIBONK_COMPILE_DIAGNOSTICS)\n#error Android OmniBonk gameplay migration incomplete: finish native hooks, managed platform adapter and device verification.\n#endif\n'+s
     plugin.write_text(s)
     # No old Steam lobby menu asset should be attached; the source hook weaver
     # intentionally excludes its Start/GoToMenu hooks while retaining native character choice.

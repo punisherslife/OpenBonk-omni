@@ -71,3 +71,16 @@ This creates a separate pinned source checkout with the native candidate and dep
 The private overlay now also runs a Roslyn native-member accessibility pass. Desktop IL2CPP reference proxies expose private game members; native Unity code does not. The pass widens only exact source symbols Roslyn can identify as inaccessible within the same Assembly-CSharp, leaves special/virtual/readonly cases for review, and emits `native-access-report.json`. This model lacks the actual Unity engine assemblies and cannot report every real compiler issue. In particular, native `Enemy.Damage` is exposed only internally so the original replicated-hit call can use the true native damage path; coroutine execution now directly calls Unity's managed `StartCoroutine`.
 
 The access audit identified two protected virtual/abstract calls needing specific review. Native internal forwarding methods now call the original `ConstantAttack.OnStatUpdate` and `ItemProjectile.ProjectileDone` virtual dispatch rather than changing the virtual/override access rules. These are native source-level corrections only.
+
+### Real Unity compiler diagnostics, without enabling or packaging the port
+
+After the official builder has assembled the private `steam/build/workspace` from your compatible owned game files and this staged overlay, you can obtain real editor compilation diagnostics with:
+
+```bash
+python3.13 GameplayIntegration/diagnose_unity.py \
+  --workspace "$HOME/openbonk-build/steam/build/workspace" \
+  --unity "$HOME/Unity/Hub/Editor/2023.2.22f1/Editor/Unity" \
+  --log "$HOME/openbonk-omni-compiler.log"
+```
+
+Run it from the port branch checkout's `omnibonk-android` directory. Adapt both paths to your actual setup. It requires the isolated workspace marker, keeps the Android **player** build blocked, temporarily suppresses OmniBonk runtime startup for the editor-only diagnostic, runs no APK build method and restores the original compiler response file. Use the resulting log to fix the remaining actual Unity API/type errors. Editor compilation still does not exercise all Android player-only conditional code.

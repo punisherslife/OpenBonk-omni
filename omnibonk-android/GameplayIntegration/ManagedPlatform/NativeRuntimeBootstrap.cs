@@ -7,7 +7,9 @@ namespace OmniBonk.Android
     public sealed class NativeRuntimeBootstrap : MonoBehaviour
     {
         private ConfigFile config;
+#if !OMNIBONK_COMPILE_DIAGNOSTICS
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+#endif
         private static void Initialize()
         {
             if(Plugin.Instance!=null)return;

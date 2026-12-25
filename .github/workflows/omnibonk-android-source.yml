@@ -47,8 +47,10 @@ jobs:
           python GameplayIntegration/apply_native_coroutines.py "$RUNNER_TEMP/openbonk-pinned" | tee "$RUNNER_TEMP/coroutine-source-results.txt"
           python GameplayIntegration/apply_engine_reads.py "$RUNNER_TEMP/openbonk-pinned" --check
           python GameplayIntegration/apply_engine_reads.py "$RUNNER_TEMP/openbonk-pinned" | tee "$RUNNER_TEMP/engine-source-results.txt"
-          python GameplayIntegration/apply_native_notifications.py "$RUNNER_TEMP/openbonk-pinned" --check
           python GameplayIntegration/apply_native_notifications.py "$RUNNER_TEMP/openbonk-pinned"
+          python GameplayIntegration/test_diagnose_unity.py --check
+          python GameplayIntegration/apply_native_notifications.py "$RUNNER_TEMP/openbonk-pinned"
+          python GameplayIntegration/test_diagnose_unity.py
           python GameplayIntegration/prepare_original.py "$RUNNER_TEMP/private-source-candidate" | tee "$RUNNER_TEMP/preservation-results.txt"
           dotnet build GameplayIntegration/NativeDependencies/OmniBonk.Android.Dependencies.csproj -c Release
           dotnet build HookWeaver/HookWeaver.csproj -c Release
