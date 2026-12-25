@@ -12,5 +12,20 @@ public static class WorkHooks
     [HarmonyPostfix,HarmonyPatch(nameof(Counter.Other))]
     public static void OtherPostfix(ref int __result){__result*=2;}
 }
-[AttributeUsage(AttributeTargets.Class|AttributeTargets.Method,AllowMultiple=true)]public class HarmonyPatch:Attribute{public HarmonyPatch(Type t){} public HarmonyPatch(string name,params Type[] overload){} }
+[AttributeUsage(AttributeTargets.Class|AttributeTargets.Method,AllowMultiple=true)]public class HarmonyPatch:Attribute{public HarmonyPatch(Type t){} public HarmonyPatch(Type t,string name){} public HarmonyPatch(string name,params Type[] overload){} }
 public class HarmonyPrefix:Attribute{}public class HarmonyPostfix:Attribute{}public class HarmonyFinalizer:Attribute{}
+
+[HarmonyPatch(typeof(Counter),nameof(Counter.Group))]
+internal static class GroupScope
+{
+    internal static int Depth,Opened,Closed,LastState;
+    [HarmonyPrefix] private static void Open(out int __state){__state=++Depth;Opened++;}
+    [HarmonyFinalizer] private static void Close(int __state){LastState=__state;Depth--;Closed++;}
+}
+[HarmonyPatch(typeof(Counter),nameof(Counter.Group))]
+internal static class GroupRules
+{
+    internal static int LastState;
+    [HarmonyPrefix] internal static bool Prefix(int input,out int __state){__state=input;return input!=0;}
+    [HarmonyPostfix] private static void Postfix(int __state,ref int __result){LastState=__state;__result+=100;}
+}

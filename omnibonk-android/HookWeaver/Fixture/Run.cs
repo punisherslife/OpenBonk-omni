@@ -14,6 +14,13 @@ public static class Entry
         Check(caught&&WorkHooks.FinalizerCalls==3&&WorkHooks.PostfixCalls==2,"native exception preserved and finalizer always runs");
         Check(c.Work("abc")==3&&WorkHooks.PrefixCalls==3,"unmatched overload remains native");
         Check(c.Other(4)==10,"postfix-only wrapper returns original modified result");
+        Check(c.Group(5)==115&&GroupRules.LastState==5&&GroupScope.LastState==1&&GroupScope.Depth==0,"separate class states and private handler exposure");
+        int native=c.NativeCalls;
+        Check(c.Group(0)==100&&c.NativeCalls==native&&GroupScope.Opened==2&&GroupScope.Closed==2&&GroupScope.Depth==0,"skip leaves attribution scope closed");
+        bool groupCaught=false;try{c.Group(-2);}catch(InvalidOperationException){groupCaught=true;}
+        Check(groupCaught&&GroupScope.Closed==3&&GroupScope.Depth==0,"exception closes independent scope without postfix");
+        OmniBonk.Android.AndroidHookGate.Enabled=false;
+        Check(c.Group(5)==15&&GroupScope.Opened==3,"multi-hook solo branch preserves native path");
         Console.WriteLine(checks+" source wrapper runtime fixture checks passed. Not Unity gameplay.");
     }
 }

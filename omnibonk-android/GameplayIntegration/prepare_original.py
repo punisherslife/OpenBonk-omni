@@ -6,6 +6,9 @@ platform bindings have actually been completed and verified.
 """
 from pathlib import Path
 import hashlib, json, shutil, argparse, re
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent/'ManagedPlatform'))
+from migrate_native import native_migrate
 here=Path(__file__).resolve().parent
 snapshot=here.parent/'UpstreamOmniBonk'
 
@@ -51,6 +54,7 @@ def main():
     verified=['Services/SynchronizationService.cs','Services/StateBroadcastService.cs','Services/NetMessageRouter.cs','Services/ReadinessService.cs','Services/EncounterService.cs','Configuration/Tunables.cs','Services/EnemyManagerService.cs','Services/PlayerManagerService.cs','Services/ProjectileManagerService.cs','Services/PickupManagerService.cs','Services/LobbySettingsService.cs']
     for rel in verified:assert (original/rel).read_bytes()==(dest/rel).read_bytes(),rel
     print('Preserved all',len(manifest['files']),'original source hashes; prepared transport-only bootstrap copy.')
-    print('Verified',len(verified),'core gameplay/synchronization files remain byte-for-byte unchanged.')
+    print('Verified',len(verified),'core gameplay/synchronization files byte-for-byte before platform conversion.')
+    native_migrate(dest)
     print('Android compile intentionally blocked: real hook migration and Unity/device verification not complete.')
 if __name__=='__main__':main()
