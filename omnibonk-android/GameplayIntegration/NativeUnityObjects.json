@@ -1,0 +1,157 @@
+[
+  {
+    "path": "EffectManager.cs",
+    "rules": [
+      {
+        "old": "Instantiate(chestPrefab, Utility.RaycastUtility.RayToGround(pos), rotation)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(chestPrefab, Utility.RaycastUtility.RayToGround(pos), rotation)",
+        "count": 1
+      },
+      {
+        "old": "Instantiate(chestPrefab, pos, Quaternion.LookRotation(direction))",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(chestPrefab, pos, Quaternion.LookRotation(direction))",
+        "count": 1
+      },
+      {
+        "old": "Instantiate(luckTomeQuest, pos, luckTomeQuest.transform.rotation)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(luckTomeQuest, pos, luckTomeQuest.transform.rotation)",
+        "count": 1
+      },
+      {
+        "old": "Instantiate(shotgunQuest, pos, shotgunQuest.transform.rotation)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(shotgunQuest, pos, shotgunQuest.transform.rotation)",
+        "count": 1
+      },
+      {
+        "old": "Instantiate(katanaQuest, pos, katanaQuest.transform.rotation)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(katanaQuest, pos, katanaQuest.transform.rotation)",
+        "count": 1
+      },
+      {
+        "old": "Instantiate(bushQuest, bushPosition, bushQuest.transform.rotation)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(bushQuest, bushPosition, bushQuest.transform.rotation)",
+        "count": 1
+      },
+      {
+        "old": "Instantiate(banditQuest, banditPosition, banditQuest.transform.rotation)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(banditQuest, banditPosition, banditQuest.transform.rotation)",
+        "count": 1
+      },
+      {
+        "old": "Instantiate(prefab, gravePosition, prefab.transform.rotation)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(prefab, gravePosition, prefab.transform.rotation)",
+        "count": 1
+      },
+      {
+        "old": "Instantiate(boomboxQuest, boomboxPosition, boomboxQuest.transform.rotation)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(boomboxQuest, boomboxPosition, boomboxQuest.transform.rotation)",
+        "count": 1
+      },
+      {
+        "old": "Instantiate(presentQuest, giftPosition, rotation)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(presentQuest, giftPosition, rotation)",
+        "count": 1
+      },
+      {
+        "old": "Instantiate(frog, position, frog.transform.rotation)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(frog, position, frog.transform.rotation)",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "SpawnInteractables.cs",
+    "rules": [
+      {
+        "old": "Instantiate(prefab, position + Vector3.up * 2f, prefab.transform.rotation)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(prefab, position + Vector3.up * 2f, prefab.transform.rotation)",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "MapGenerationController.cs",
+    "rules": [
+      {
+        "old": "Instantiate(bossPrefab, bossPosition, bossPrefab.transform.rotation)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(bossPrefab, bossPosition, bossPrefab.transform.rotation)",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "GenerateTileObjects.cs",
+    "rules": [
+      {
+        "old": "Instantiate(boss, lastTile.transform.position, boss.transform.rotation)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(boss, lastTile.transform.position, boss.transform.rotation)",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "FinalFightController.cs",
+    "rules": [
+      {
+        "old": "Instantiate(orbFollowing, boss.transform.position, Quaternion.identity)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(orbFollowing, boss.transform.position, Quaternion.identity)",
+        "count": 1
+      },
+      {
+        "old": "Instantiate(orbShooty, boss.GetCenterPosition(), Quaternion.identity)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(orbShooty, boss.GetCenterPosition(), Quaternion.identity)",
+        "count": 1
+      },
+      {
+        "old": "Instantiate(orbBleed, boss.transform.position, Quaternion.identity)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Instantiate(orbBleed, boss.transform.position, Quaternion.identity)",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "BossOrb.cs",
+    "rules": [
+      {
+        "old": "Destroy(gameObject)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Destroy(gameObject)",
+        "count": 1
+      },
+      {
+        "old": "Destroy(trail)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Destroy(trail)",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "BossOrbBleed.cs",
+    "rules": [
+      {
+        "old": "Destroy(gameObject)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Destroy(gameObject)",
+        "count": 1
+      },
+      {
+        "old": "Destroy(trail)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Destroy(trail)",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "BossOrbShooty.cs",
+    "rules": [
+      {
+        "old": "Destroy(gameObject)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Destroy(gameObject)",
+        "count": 2
+      },
+      {
+        "old": "Destroy(trail)",
+        "new": "global::OmniBonk.Android.NativeUnityObjects.Destroy(trail)",
+        "count": 2
+      }
+    ]
+  }
+]

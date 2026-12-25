@@ -1,0 +1,227 @@
+[
+  {
+    "path": "Assets/Scripts/Inventory__Items__Pickups/Weapons/Attacks/WeaponAttack.cs",
+    "rules": [
+      {
+        "old": "player.transform.position",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(player).position",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "ProjectileMelee.cs",
+    "rules": [
+      {
+        "old": "MyPlayer.Instance.transform",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(MyPlayer.Instance)",
+        "count": 2
+      },
+      {
+        "old": "renderer.rotation",
+        "new": "global::OmniBonk.Android.NativeEngineReads.Rotation(renderer)",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "LaserBeamAttack.cs",
+    "rules": [
+      {
+        "old": "MyPlayer.Instance.playerRenderer.hips.position",
+        "new": "global::OmniBonk.Android.NativeEngineReads.Position(MyPlayer.Instance.playerRenderer.hips)",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "path": "ProjectileDragonsBreath.cs",
+    "rules": [
+      {
+        "old": "MyPlayer.Instance.playerRenderer.transform.rotation",
+        "new": "global::OmniBonk.Android.NativeEngineReads.Rotation(MyPlayer.Instance.playerRenderer.transform)",
+        "count": 2
+      },
+      {
+        "old": "MyPlayer.Instance.transform",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(MyPlayer.Instance)",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "path": "ProjectileAxe.cs",
+    "rules": [
+      {
+        "old": "MyPlayer.Instance.transform",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(MyPlayer.Instance)",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "path": "ProjectileHeroSword.cs",
+    "rules": [
+      {
+        "old": "MyPlayer.Instance.transform",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(MyPlayer.Instance)",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "path": "ProjectileBlackHole.cs",
+    "rules": [
+      {
+        "old": "MyPlayer.Instance.transform",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(MyPlayer.Instance)",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "path": "Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileDexecutioner.cs",
+    "rules": [
+      {
+        "old": "MyPlayer.Instance.transform",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(MyPlayer.Instance)",
+        "count": 4
+      }
+    ]
+  },
+  {
+    "path": "ProjectileShotgun.cs",
+    "rules": [
+      {
+        "old": "MyPlayer.Instance.transform",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(MyPlayer.Instance)",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "path": "ProjectileBanana.cs",
+    "rules": [
+      {
+        "old": "MyPlayer.Instance.transform",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(MyPlayer.Instance)",
+        "count": 3
+      }
+    ]
+  },
+  {
+    "path": "ProjectileCringeSword.cs",
+    "rules": [
+      {
+        "old": "MyPlayer.Instance.transform",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(MyPlayer.Instance)",
+        "count": 3
+      },
+      {
+        "old": "playerTransform.rotation",
+        "new": "global::OmniBonk.Android.NativeEngineReads.Rotation(playerTransform)",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "path": "ProjectileScythe.cs",
+    "rules": [
+      {
+        "old": "MyPlayer.Instance.transform",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(MyPlayer.Instance)",
+        "count": 3
+      },
+      {
+        "old": "renderer.rotation",
+        "new": "global::OmniBonk.Android.NativeEngineReads.Rotation(renderer)",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "path": "ProjectileLightningBolt.cs",
+    "rules": [
+      {
+        "old": "MyPlayer.Instance.transform",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(MyPlayer.Instance)",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "Rocket.cs",
+    "rules": [
+      {
+        "old": "MyPlayer.Instance.transform",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(MyPlayer.Instance)",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "Assets/Scripts/Game/Spawning/SpawnPositions.cs",
+    "rules": [
+      {
+        "old": "MyPlayer.Instance.transform",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(MyPlayer.Instance)",
+        "count": 3
+      },
+      {
+        "old": "playerRb.position",
+        "new": "global::OmniBonk.Android.NativeEngineReads.RigidbodyPosition(playerRb)",
+        "count": 1
+      },
+      {
+        "old": "playerBody.position",
+        "new": "global::OmniBonk.Android.NativeEngineReads.RigidbodyPosition(playerBody)",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "EnemySpecialAttackTargetLaser.cs",
+    "rules": [
+      {
+        "old": "MyPlayer.Instance.transform",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(MyPlayer.Instance)",
+        "count": 2
+      }
+    ]
+  },
+  {
+    "path": "EnemySpecialAttackCactusProjectile.cs",
+    "rules": [
+      {
+        "old": "player.transform.position",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(player).position",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "Assets/Scripts/Game/Combat/EnemySpecialAttacks/Implementations/EnemySpecialAttackPrefabSingle.cs",
+    "rules": [
+      {
+        "old": "player.transform.position",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(player).position",
+        "count": 1
+      }
+    ]
+  },
+  {
+    "path": "Assets/Scripts/Game/Combat/EnemySpecialAttacks/EnemyProjectileMud.cs",
+    "rules": [
+      {
+        "old": "MyPlayer.Instance.transform",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(MyPlayer.Instance)",
+        "count": 1
+      },
+      {
+        "old": "player.transform.position",
+        "new": "global::OmniBonk.Android.NativeEngineReads.ComponentTransform(player).position",
+        "count": 1
+      }
+    ]
+  }
+]

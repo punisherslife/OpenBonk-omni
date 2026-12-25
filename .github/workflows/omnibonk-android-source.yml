@@ -43,6 +43,10 @@ jobs:
           python OpenBonkIntegration/apply.py "$RUNNER_TEMP/openbonk-pinned" --check
           python OpenBonkIntegration/apply.py "$RUNNER_TEMP/openbonk-pinned"
           python OpenBonkIntegration/verify.py "$RUNNER_TEMP/openbonk-pinned" | tee "$RUNNER_TEMP/touch-results.txt"
+          python GameplayIntegration/apply_native_coroutines.py "$RUNNER_TEMP/openbonk-pinned" --check
+          python GameplayIntegration/apply_native_coroutines.py "$RUNNER_TEMP/openbonk-pinned" | tee "$RUNNER_TEMP/coroutine-source-results.txt"
+          python GameplayIntegration/apply_engine_reads.py "$RUNNER_TEMP/openbonk-pinned" --check
+          python GameplayIntegration/apply_engine_reads.py "$RUNNER_TEMP/openbonk-pinned" | tee "$RUNNER_TEMP/engine-source-results.txt"
           python GameplayIntegration/prepare_original.py "$RUNNER_TEMP/private-source-candidate" | tee "$RUNNER_TEMP/preservation-results.txt"
           dotnet build HookWeaver/HookWeaver.csproj -c Release
           dotnet HookWeaver/bin/Release/net8.0/HookWeaver.dll "$RUNNER_TEMP/openbonk-pinned/unity/OpenBonk/Assets/Scripts/Assembly-CSharp" "$RUNNER_TEMP/private-source-candidate/Patches" "$RUNNER_TEMP/hook-plan.json" "$RUNNER_TEMP/hook-candidates" "$RUNNER_TEMP/exposed-patch-candidates"
@@ -57,6 +61,8 @@ jobs:
           set -euo pipefail
           dotnet build GameplayIntegration/ManagedFixture/ManagedFixture.csproj -c Release
           dotnet GameplayIntegration/ManagedFixture/bin/Release/net8.0/ManagedFixture.dll | tee "$RUNNER_TEMP/managed-results.txt"
+          dotnet build GameplayIntegration/NativeBridgeFixture/NativeBridgeFixture.csproj -c Release
+          dotnet GameplayIntegration/NativeBridgeFixture/bin/Release/net8.0/NativeBridgeFixture.dll | tee "$RUNNER_TEMP/native-bridge-results.txt"
       - name: Report build scope
         if: always()
         run: |
@@ -72,8 +78,11 @@ jobs:
             ${{ runner.temp }}/touch-results.txt
             ${{ runner.temp }}/hook-plan.json
             ${{ runner.temp }}/critical-hook-results.txt
+            ${{ runner.temp }}/coroutine-source-results.txt
+            ${{ runner.temp }}/engine-source-results.txt
             ${{ runner.temp }}/wrapper-results.txt
             ${{ runner.temp }}/preservation-results.txt
             ${{ runner.temp }}/managed-results.txt
+            ${{ runner.temp }}/native-bridge-results.txt
           if-no-files-found: warn
           retention-days: 7

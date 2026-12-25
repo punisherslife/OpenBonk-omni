@@ -54,6 +54,21 @@ def native_migrate(root):
         s=rep(s,'Il2CppInterop.Runtime.IL2CPP.il2cpp_class_get_name(\n                        Il2CppInterop.Runtime.IL2CPP.il2cpp_object_get_class(((Il2CppInterop.Runtime.InteropTypes.Il2CppObjectBase)(object)component).Pointer))','component.GetType().Name')
         return rep(s,'System.Runtime.InteropServices.Marshal.PtrToStringAnsi(type)','type')
     change('Helpers/ReceivedProjectileDiagnostics.cs',diag)
+    change('Patches/RigidBody.cs',lambda s: rep(s,'ref Vector3 __result, Transform __instance','ref Vector3 __result, Rigidbody __instance'))
+    def unity_objects(s):
+        s=rep(s,'Il2CppObjectBase','UnityEngine.Object',5)
+        s=rep(s,'IL2CPP.PointerToValueGeneric<UnityEngine.Object>(__result.Pointer, false, false)','__result')
+        s,n=re.subn(r'IL2CPP\.PointerToValueGeneric<GameObject>\((__result|result|obj)\.Pointer, false, false\)',r'\1 as GameObject',s)
+        if n!=7: raise ValueError(f"Expected seven original native game-object casts, got {n}")
+        return strip_imports(s)
+    change('Patches/Unity/UnityObject.cs',unity_objects)
+    # The original synchronization service also spawns revival coffins via the
+    # hooked overload and removes replicated boss orbs. Route these same calls.
+    def unity_replay(s):
+        s=rep(s,'GameObject.Instantiate(desertGraves[0], position, Quaternion.Euler(-90, 0, 0))','global::OmniBonk.Android.NativeUnityObjects.Instantiate(desertGraves[0], position, Quaternion.Euler(-90, 0, 0))')
+        return rep(s,'GameObject.Destroy(orbObj)','global::OmniBonk.Android.NativeUnityObjects.Destroy(orbObj)')
+    change('Services/SynchronizationService.cs',unity_replay)
+
     # Managed delegates are already managed System.Action. GetInvocationList
     # remains and the original per-subscriber exception handling stays intact.
     def plugin(s):

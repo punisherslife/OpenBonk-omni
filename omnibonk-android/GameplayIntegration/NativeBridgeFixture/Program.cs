@@ -1,0 +1,20 @@
+using System;
+using OmniBonk.Android;
+using OmniBonk.Patches;
+using OmniBonk.Patches.Unity;
+using UnityEngine;
+int checks=0;void Check(bool ok,string s){if(!ok)throw new Exception(s);Console.WriteLine("PASS: "+s);checks++;}
+var player=new Component{transform=new Transform{position=new(1,2,3),rotation=new(0,0,0,1)}};
+var body=new Rigidbody{position=new(3,2,1)};var prefab=new GameObject();
+Check(NativeEngineReads.ComponentTransform(player)==player.transform&&NativeEngineReads.Position(player.transform)==new Vector3(1,2,3)&&NativeEngineReads.Rotation(player.transform)==new Quaternion(0,0,0,1)&&NativeEngineReads.RigidbodyPosition(body)==body.position&&TransformPatches.Calls==0&&RigidBodyPatches.Calls==0,"solo keeps native engine reads");
+var spawned=NativeUnityObjects.Instantiate(prefab,default,default);
+Check(spawned!=null&&UnityEngine.Object.Instantiated==1&&UnityObjectPatches.First==0,"solo spawns once without OmniBonk");
+NativeUnityObjects.Destroy(spawned);Check(UnityEngine.Object.Destroyed==1&&UnityObjectPatches.Destroyed==0,"solo only destroys native object");
+AndroidHookGate.Enabled=true;UnityComponentPatches.Redirect=new Transform();
+Check(NativeEngineReads.ComponentTransform(player)==UnityComponentPatches.Redirect&&UnityComponentPatches.Calls==1,"native component read returns original hook redirect");
+Check(NativeEngineReads.Position(player.transform)==new Vector3(5,6,7)&&NativeEngineReads.Rotation(player.transform)==new Quaternion(1,2,3,4)&&NativeEngineReads.RigidbodyPosition(body)==new Vector3(8,9,10),"native transform and rigidbody read uses original hook result");
+UnityObjectPatches.AllowFirst=false;Check(NativeUnityObjects.Instantiate(prefab,default,default)==null&&UnityObjectPatches.Second==0&&UnityEngine.Object.Instantiated==1,"original chest guard prevents client duplicate spawn");
+UnityObjectPatches.AllowFirst=true;UnityObjectPatches.AllowSecond=false;Check(NativeUnityObjects.Instantiate(prefab,default,default)==null&&UnityEngine.Object.Instantiated==1,"original boss guard prevents client duplicate spawn");
+UnityObjectPatches.AllowSecond=true;spawned=NativeUnityObjects.Instantiate(prefab,default,default);Check(spawned!=null&&UnityEngine.Object.Instantiated==2&&UnityObjectPatches.Post==1,"authorized spawn exactly once with original bookkeeping");
+NativeUnityObjects.Destroy(spawned);Check(UnityObjectPatches.Destroyed==1&&UnityEngine.Object.Destroyed==2,"authorized destruction calls original registry hook before native destruction");
+Console.WriteLine(checks+" native bridge dispatch fixture checks passed. Stub Unity types only.");

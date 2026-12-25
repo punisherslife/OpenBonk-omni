@@ -56,5 +56,7 @@ def main():
     print('Preserved all',len(manifest['files']),'original source hashes; prepared transport-only bootstrap copy.')
     print('Verified',len(verified),'core gameplay/synchronization files byte-for-byte before platform conversion.')
     native_migrate(dest)
+    for name in ('NativeCoroutineHooks.cs','ScopedEnumerator.cs','NativeEngineReads.cs','NativeUnityObjects.cs'):
+        shutil.copyfile(here/'ManagedPlatform'/name,dest/name)
     print('Android compile intentionally blocked: real hook migration and Unity/device verification not complete.')
 if __name__=='__main__':main()
