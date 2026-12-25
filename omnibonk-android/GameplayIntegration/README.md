@@ -56,3 +56,14 @@ The original redirect/instantiate/destroy handlers can no longer be installed on
 `finalize_native_candidate.py` combines the checked platform changes and exposed patch methods into a separate private source tree. It replaces the desktop loader/config/log APIs with native Unity startup, locally persisted typed settings and Unity logs. The Steam, public matchmaking, desktop lobby asset and changelog code are not loaded or included in this Android candidate. Original character/map readiness, player-state routing and the original synchronization services are retained. The native notification popup consumes the existing OmniBonk localization strings without mutating actual achievement assets or adding a global Unity localization hook. The obsolete room-code widget is removed because Direct Host/Join already authenticates the peer.
 
 The final preparation also lowers the pinned primary constructors/spread collections and uses native-compatible BCL calls. `HookWeaver --native-syntax` removes Harmony metadata and converts collection expressions for the Unity 2023.2 language level; unsupported source constructs are reported instead of ignored. The damage accumulator keeps struct buckets and the original packet layout and is compared byte-for-byte against the original accumulator for a deterministic 5,000-hit workload. None of these checks substitute for the actual Unity compilation or device testing. The compile guard remains.
+
+### Prepare a private local Unity source overlay from the fork
+
+From the `omnibonk-android` branch, with .NET 8.0.428 installed and compatible Linux Unity build prerequisites, run:
+
+```bash
+cd omnibonk-android
+python3.13 GameplayIntegration/prepare_private_port.py "$HOME/openbonk-omni-private-source"
+```
+
+This creates a separate pinned source checkout with the native candidate and dependency manifest, without changing your original OpenBonk checkout or opening your game files. It does **not** release or compile a playable APK: the development compile guard remains. The development linker retention is deliberately conservative; reduce after validating native reflection and IL2CPP, not before. Use the upstream local build workflow on that private checkout to obtain native compiler diagnostics once the compatible Linux game files, Unity editor and AssetRipper are available. Never publish generated projects, APKs or game assets. A successful GitHub source workflow validates preparation and desktop fixtures, not a Unity build.

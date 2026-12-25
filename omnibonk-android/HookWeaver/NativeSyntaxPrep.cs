@@ -51,7 +51,7 @@ internal static class NativeSyntaxPrep
                 }
                 else if(target is INamedTypeSymbol t&&t.TypeKind!=TypeKind.Error)
                 {
-                    if(t.Name is "List" or "Dictionary" or "HashSet" or "ConcurrentDictionary" or "ConcurrentQueue" or "Queue" or "SortedDictionary" or "SortedSet")
+                    if(t.Name is "List" or "Dictionary" or "HashSet" or "ConcurrentDictionary" or "ConcurrentQueue" or "ConcurrentBag" or "Queue" or "SortedDictionary" or "SortedSet")
                         replacement=expr.Elements.Count==0?"new()":"new() { "+elements+" }";
                     else if(t.IsGenericType&&t.TypeArguments.Length==1&&t.TypeKind==TypeKind.Interface)
                     {
@@ -71,7 +71,7 @@ internal static class NativeSyntaxPrep
                 {
                     var declared=d.Type.ToString();
                     if(declared.EndsWith("[]"))replacement="System.Array.Empty<"+declared[..^2]+">()";
-                    else if(new[]{"List<","Dictionary<","HashSet<","ConcurrentDictionary<","ConcurrentQueue<","Queue<"}.Any(n=>declared.Contains(n)))replacement="new()";
+                    else if(new[]{"List<","Dictionary<","HashSet<","ConcurrentDictionary<","ConcurrentQueue<","ConcurrentBag<","Queue<"}.Any(n=>declared.Contains(n)))replacement="new()";
                 }
                 if(replacement==null)
                 {

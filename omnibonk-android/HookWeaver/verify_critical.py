@@ -7,7 +7,7 @@ targets={
     "Enemy.EnemyDied":5,"MapController.StartNewMap":4,
     "WeaponAttack.SuccessfullySpawnedProjectile":1,
     "GameManager.Update":2,"LevelupScreen.ShowLevelupScreen":2,
-    "ChestWindowUi.OpeningFinished":2,"UpgradeButton.SelectUpgrade":1
+    "ChestWindowUi.OpeningFinished":2,"UpgradeButton.SelectUpgrade":1,"ProjectilePoisonFlask.ExplodeFlask":2
 }
 for target,count in targets.items():
     relevant=[r for r in rows if r.get("target")==target]
@@ -19,3 +19,11 @@ print("Verified",sum(targets.values()),"original handler bindings in",len(target
 for r in rows:
     if r["status"].startswith("manual-"):
         print("REMAINING",r.get("target"),r["handler"],r["status"])
+
+from collections import Counter
+manual=Counter(r.get("target","")+"|"+r["handler"] for r in rows if r["status"].startswith("manual-"))
+review=json.loads(Path(__file__).with_name("ManualNativeBindings.json").read_text())
+expected=Counter({k:v["count"] for k,v in review.items()})
+assert manual==expected,{"unclassified":dict(manual-expected),"missing":dict(expected-manual)}
+assert plan["stats"]["handlerCount"]==plan["stats"]["sourceCandidates"]+sum(manual.values())
+print("All",len(rows),"original handler declarations classified: ordinary wrapper candidates or reviewed native replacements. Not Unity runtime verification.")
