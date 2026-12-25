@@ -1,0 +1,7 @@
+PASS: missing sidecar owner returns null
+PASS: nullable original owner tag survives across access
+PASS: existing private inherited field modified, not shadowed by sidecar
+PASS: private existing property read and write
+PASS: pooled object's tags cleared without altering native field
+PASS: distinct instance keeps separate tags
+6 managed data fixture checks passed.

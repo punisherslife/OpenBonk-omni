@@ -1,0 +1,5 @@
+PASS all upstream Common C# protocol files byte-for-byte unchanged
+PASS original INetTransport and NetDelivery sources byte-for-byte unchanged
+PASS direct transport matches original 5 ms network update interval and 15 second disconnect timeout
+PASS all 270 exact original OmniBonk gameplay source files preserved in snapshot
+PASS direct sender guard includes all 39 original host router message types (field semantics still require real game validation)

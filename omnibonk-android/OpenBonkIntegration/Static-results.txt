@@ -1,0 +1,33 @@
+PASS C# syntax: AndroidModsMenu.cs
+PASS C# syntax: AndroidNativeInput.cs
+PASS C# syntax: AndroidTouchControls.cs
+PASS C# syntax: ButtonManager.cs
+PASS C# syntax: EncounterWindows.cs
+PASS C# syntax: EncounterUi.cs
+PASS C# syntax: MainMenu.cs
+PASS C# syntax: UiFocusManager.cs
+PASS C# syntax: UpgradePicker.cs
+PASS C# syntax: Window.cs
+PASS C# syntax: OmniSafeTouchPolicy.cs
+PASS C# syntax: OmniBonkAndroidLobby.cs
+PASS: parses all ten touched files and two new source files
+PASS source invariant: active multiplayer run and touch-mode gate
+PASS source invariant: visible overlay during reward without altering native pause
+PASS source invariant: guard before native opening
+PASS source invariant: restore on close and destruction
+PASS source invariant: native raycaster wins on actual reward interaction
+PASS source invariant: no global EventSystem recursion
+PASS source invariant: numeric shortcuts suppressed only while protected
+PASS source invariant: controller movement/submit and physical mouse cannot select protected rewards
+PASS source invariant: prevent native auto-selection and delayed recovery
+PASS source invariant: editor does not unpause a shared reward
+PASS source invariant: lobby unavailable until actual adapter registered
+PASS source invariant: native host and join transport pathways
+PASS source invariant: automatic game lobby only after verified peer ready
+PASS source invariant: session ownership transferred before scene destruction
+PASS source invariant: no secret saved or written to log
+PASS source invariant: no game-player, camera, time or chest-animation source changed
+PASS source invariant: existing Mods panel retains priority
+PASS 17 static source invariants; no Unity compilation or gameplay test.
+PASS duplicate application refused
+PASS no whitespace errors in source diff

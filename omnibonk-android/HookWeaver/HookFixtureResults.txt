@@ -1,0 +1,7 @@
+PASS: solo calls unmodified native method
+PASS: ref argument, native result, postfix and state passed through
+PASS: false prefix suppresses native body but runs postfix
+PASS: native exception preserved and finalizer always runs
+PASS: unmatched overload remains native
+PASS: postfix-only wrapper returns original modified result
+6 source wrapper runtime fixture checks passed. Not Unity gameplay.

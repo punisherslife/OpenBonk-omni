@@ -1,0 +1,5297 @@
+{
+  "limitations": "Name-only syntax audit; overload, inherited member, field visibility, runtime behavior and Unity engine APIs need verification.",
+  "patchHandlers": 485,
+  "uniqueTargets": 343,
+  "outcomes": {
+    "name match (signature unverified)": 460,
+    "type not in game source (external or absent)": 22,
+    "method not declared on matching source type": 3
+  },
+  "rows": [
+    {
+      "patch": "StealWeaponWui.cs",
+      "handler": "Update_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "StealWeaponWui",
+      "method": "Update",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/StealWeaponWui.cs"
+      ]
+    },
+    {
+      "patch": "StealWeaponWui.cs",
+      "handler": "Update_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "StealWeaponWui",
+      "method": "Update",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/StealWeaponWui.cs"
+      ]
+    },
+    {
+      "patch": "LeaderBoards.cs",
+      "handler": "UploadScore_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Leaderboards",
+      "method": "UploadScore",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Steam/Leaderboards.cs"
+      ]
+    },
+    {
+      "patch": "DetectInteractables.cs",
+      "handler": "TryInteract_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "DetectInteractables",
+      "method": "TryInteract",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Interactables/DetectInteractables.cs"
+      ]
+    },
+    {
+      "patch": "DesertStorm.cs",
+      "handler": "FadeIn_Postfix",
+      "kind": "HarmonyPrefix",
+      "type": "DesertStorm",
+      "method": "FadeIn",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/DesertStorm.cs"
+      ]
+    },
+    {
+      "patch": "DesertStorm.cs",
+      "handler": "FadeIn_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "DesertStorm",
+      "method": "FadeIn",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/DesertStorm.cs"
+      ]
+    },
+    {
+      "patch": "DesertStorm.cs",
+      "handler": "FadeOut_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "DesertStorm",
+      "method": "FadeOut",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/DesertStorm.cs"
+      ]
+    },
+    {
+      "patch": "DesertStorm.cs",
+      "handler": "FadeOut_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "DesertStorm",
+      "method": "FadeOut",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/DesertStorm.cs"
+      ]
+    },
+    {
+      "patch": "PlayerMovement.cs",
+      "handler": "TeleportPlayerBackToBounds_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PlayerMovement",
+      "method": "TeleportPlayerBackToBounds",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/PlayerMovement.cs"
+      ]
+    },
+    {
+      "patch": "PlayerMovement.cs",
+      "handler": "MovementTick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PlayerMovement",
+      "method": "MovementTick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/PlayerMovement.cs"
+      ]
+    },
+    {
+      "patch": "MoneyUtility.cs",
+      "handler": "OnEnemyDied_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "MoneyUtility",
+      "method": "OnEnemyDied",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/GoldAndMoney/MoneyUtility.cs"
+      ]
+    },
+    {
+      "patch": "SaveManager.cs",
+      "handler": "SaveGame_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "SaveManager",
+      "method": "SaveStats",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/SaveManager.cs"
+      ]
+    },
+    {
+      "patch": "SaveManager.cs",
+      "handler": "SaveProgression_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "SaveManager",
+      "method": "SaveProgression",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/SaveManager.cs"
+      ]
+    },
+    {
+      "patch": "SaveManager.cs",
+      "handler": "SaveConfig_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "SaveManager",
+      "method": "SaveConfig",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/SaveManager.cs"
+      ]
+    },
+    {
+      "patch": "SaveManager.cs",
+      "handler": "SaveTemp_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "SaveManager",
+      "method": "SaveTemp",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/SaveManager.cs"
+      ]
+    },
+    {
+      "patch": "PlayerHealth.cs",
+      "handler": "PlayerDied_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "PlayerHealth",
+      "method": "PlayerDied",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/PlayerHealth.cs"
+      ]
+    },
+    {
+      "patch": "PlayerHealth.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PlayerHealth",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/PlayerHealth.cs"
+      ]
+    },
+    {
+      "patch": "EncounterWindow.cs",
+      "handler": "PopReward_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EncounterWindows",
+      "method": "PopReward",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/UI/InGame/Levelup/EncounterWindows.cs"
+      ]
+    },
+    {
+      "patch": "EncounterWindow.cs",
+      "handler": "AddEncounter_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EncounterWindows",
+      "method": "AddEncounter",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/UI/InGame/Levelup/EncounterWindows.cs"
+      ]
+    },
+    {
+      "patch": "EncounterWindow.cs",
+      "handler": "PopReward_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "EncounterWindows",
+      "method": "PopReward",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/UI/InGame/Levelup/EncounterWindows.cs"
+      ]
+    },
+    {
+      "patch": "EncounterWindow.cs",
+      "handler": "LateUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EncounterWindows",
+      "method": "LateUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/UI/InGame/Levelup/EncounterWindows.cs"
+      ]
+    },
+    {
+      "patch": "EncounterWindow.cs",
+      "handler": "RewardFinished_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EncounterWindows",
+      "method": "RewardFinished",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/UI/InGame/Levelup/EncounterWindows.cs"
+      ]
+    },
+    {
+      "patch": "MapController.cs",
+      "handler": "StartNewMap_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "MapController",
+      "method": "StartNewMap",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Managers/MapController.cs"
+      ]
+    },
+    {
+      "patch": "MapController.cs",
+      "handler": "StartNewMap",
+      "kind": "HarmonyPostfix",
+      "type": "MapController",
+      "method": "StartNewMap",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Managers/MapController.cs"
+      ]
+    },
+    {
+      "patch": "MapController.cs",
+      "handler": "RestartRun_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "MapController",
+      "method": "RestartRun",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Managers/MapController.cs"
+      ]
+    },
+    {
+      "patch": "SpawnInteractables.cs",
+      "handler": "SpawnChests_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "SpawnInteractables",
+      "method": "SpawnChests",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/SpawnInteractables.cs"
+      ]
+    },
+    {
+      "patch": "SpawnInteractables.cs",
+      "handler": "SpawnChests_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "SpawnInteractables",
+      "method": "SpawnChests",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/SpawnInteractables.cs"
+      ]
+    },
+    {
+      "patch": "SpawnInteractables.cs",
+      "handler": "SpawnRails_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "SpawnInteractables",
+      "method": "SpawnRails",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/SpawnInteractables.cs"
+      ]
+    },
+    {
+      "patch": "SpawnInteractables.cs",
+      "handler": "SpawnRails_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "SpawnInteractables",
+      "method": "SpawnRails",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/SpawnInteractables.cs"
+      ]
+    },
+    {
+      "patch": "SpawnInteractables.cs",
+      "handler": "SpawnShrines_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "SpawnInteractables",
+      "method": "SpawnShrines",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/SpawnInteractables.cs"
+      ]
+    },
+    {
+      "patch": "SpawnInteractables.cs",
+      "handler": "SpawnShrines_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "SpawnInteractables",
+      "method": "SpawnShrines",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/SpawnInteractables.cs"
+      ]
+    },
+    {
+      "patch": "MainMenu.cs",
+      "handler": "Start_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "MainMenu",
+      "method": "Start",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/MainMenu.cs"
+      ]
+    },
+    {
+      "patch": "MainMenu.cs",
+      "handler": "GoToMapSelection_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "MainMenu",
+      "method": "GoToMapSelection",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/MainMenu.cs"
+      ]
+    },
+    {
+      "patch": "MainMenu.cs",
+      "handler": "GoToMenu_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "MainMenu",
+      "method": "GoToMenu",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/MainMenu.cs"
+      ]
+    },
+    {
+      "patch": "GraveyardBossRoom.cs",
+      "handler": "Activate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "GraveyardBossRoom",
+      "method": "Activate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/GraveyardBossRoom.cs"
+      ]
+    },
+    {
+      "patch": "GraveyardBossRoom.cs",
+      "handler": "CheckSpawnBoss_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "GraveyardBossRoom",
+      "method": "CheckSpawnBoss",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/GraveyardBossRoom.cs"
+      ]
+    },
+    {
+      "patch": "ReturnWeaponWui.cs",
+      "handler": "Update_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ReturnWeaponWui",
+      "method": "Update",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ReturnWeaponWui.cs"
+      ]
+    },
+    {
+      "patch": "ReturnWeaponWui.cs",
+      "handler": "Update_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ReturnWeaponWui",
+      "method": "Update",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ReturnWeaponWui.cs"
+      ]
+    },
+    {
+      "patch": "TomeInventory.cs",
+      "handler": "AddTome_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "TomeInventory",
+      "method": "AddTome",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/TomeInventory.cs"
+      ]
+    },
+    {
+      "patch": "GameManager.cs",
+      "handler": "GetPlayerInventory_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "GameManager",
+      "method": "GetPlayerInventory",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/GameManager.cs"
+      ]
+    },
+    {
+      "patch": "GameManager.cs",
+      "handler": "StartDungeon_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "GameManager",
+      "method": "StartDungeon",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/GameManager.cs"
+      ]
+    },
+    {
+      "patch": "GameManager.cs",
+      "handler": "StopDungeon_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "GameManager",
+      "method": "StopDungeon",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/GameManager.cs"
+      ]
+    },
+    {
+      "patch": "GameManager.cs",
+      "handler": "Update_Prefix",
+      "kind": "HarmonyPostfix",
+      "type": "GameManager",
+      "method": "Update",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/GameManager.cs"
+      ]
+    },
+    {
+      "patch": "EnemyHitEffect.cs",
+      "handler": "EnemyHitEffect_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EffectManager",
+      "method": "EnemyHitEffect",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "EnemyHitEffect.cs",
+      "handler": "FixedUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "AegisAttack",
+      "method": "FixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/ConstantAttacks/AegisAttack.cs"
+      ]
+    },
+    {
+      "patch": "EnemyHitEffect.cs",
+      "handler": "FixedUpdate_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "AegisAttack",
+      "method": "FixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/ConstantAttacks/AegisAttack.cs"
+      ]
+    },
+    {
+      "patch": "EnemyHitEffect.cs",
+      "handler": "HitEnemy_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "LaserBeamAttack",
+      "method": "HitEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LaserBeamAttack.cs"
+      ]
+    },
+    {
+      "patch": "EnemyHitEffect.cs",
+      "handler": "HitEnemy_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "LaserBeamAttack",
+      "method": "HitEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LaserBeamAttack.cs"
+      ]
+    },
+    {
+      "patch": "EnemyHitEffect.cs",
+      "handler": "StopLaser_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "LaserBeamAttack",
+      "method": "StopLaser",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LaserBeamAttack.cs"
+      ]
+    },
+    {
+      "patch": "EnemyHitEffect.cs",
+      "handler": "StopLaser_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "LaserBeamAttack",
+      "method": "StopLaser",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LaserBeamAttack.cs"
+      ]
+    },
+    {
+      "patch": "VersionNumber.cs",
+      "handler": "Start_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "VersionNumber",
+      "method": "Start",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/VersionNumber.cs"
+      ]
+    },
+    {
+      "patch": "VersionNumber.cs",
+      "handler": "Refresh_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "VersionNumber",
+      "method": "Refresh",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/VersionNumber.cs"
+      ]
+    },
+    {
+      "patch": "Rarity.cs",
+      "handler": "GetShadyGuyRarity_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "Rarity",
+      "method": "GetShadyGuyRarity",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Rarity.cs"
+      ]
+    },
+    {
+      "patch": "EndlessRun.cs",
+      "handler": "StartNewMap_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "MapController",
+      "method": "StartNewMap",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Managers/MapController.cs"
+      ]
+    },
+    {
+      "patch": "EndlessRun.cs",
+      "handler": "StartNewMap_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "MapController",
+      "method": "StartNewMap",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Managers/MapController.cs"
+      ]
+    },
+    {
+      "patch": "EndlessRun.cs",
+      "handler": "LoadNextStage_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "MapController",
+      "method": "LoadNextStage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Managers/MapController.cs"
+      ]
+    },
+    {
+      "patch": "EndlessRun.cs",
+      "handler": "LoadFinalStage_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "MapController",
+      "method": "LoadFinalStage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Managers/MapController.cs"
+      ]
+    },
+    {
+      "patch": "EndlessRun.cs",
+      "handler": "CanSpawnPortal_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "InteractableBossSpawner",
+      "method": "CanSpawnPortal",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableBossSpawner.cs"
+      ]
+    },
+    {
+      "patch": "EndlessRun.cs",
+      "handler": "Interact_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractablePortalFinal",
+      "method": "Interact",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractablePortalFinal.cs"
+      ]
+    },
+    {
+      "patch": "EndlessRun.cs",
+      "handler": "StartPortal_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "SpawnPlayerPortal",
+      "method": "StartPortal",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/SpawnPlayerPortal.cs"
+      ]
+    },
+    {
+      "patch": "EndlessRun.cs",
+      "handler": "Update_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "GameManager",
+      "method": "Update",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/GameManager.cs"
+      ]
+    },
+    {
+      "patch": "EndlessRun.cs",
+      "handler": "BossRoomUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "GraveyardBossRoom",
+      "method": "Update",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/GraveyardBossRoom.cs"
+      ]
+    },
+    {
+      "patch": "EndlessRun.cs",
+      "handler": "CryptLeave_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractableCryptLeave",
+      "method": "Interact",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableCryptLeave.cs"
+      ]
+    },
+    {
+      "patch": "EndlessRun.cs",
+      "handler": "KeyDoor_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractableCrypt",
+      "method": "Interact",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableCrypt.cs"
+      ]
+    },
+    {
+      "patch": "EndlessRun.cs",
+      "handler": "GhostBossLeave_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractableGhostBossLeave",
+      "method": "Interact",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableGhostBossLeave.cs"
+      ]
+    },
+    {
+      "patch": "EndlessRun.cs",
+      "handler": "Start_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "GameManager",
+      "method": "Start",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/GameManager.cs"
+      ]
+    },
+    {
+      "patch": "EndlessRun.cs",
+      "handler": "Start_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "GameManager",
+      "method": "Start",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/GameManager.cs"
+      ]
+    },
+    {
+      "patch": "EndlessRun.cs",
+      "handler": "IsFirstStage_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "MapController",
+      "method": "IsFirstStage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Managers/MapController.cs"
+      ]
+    },
+    {
+      "patch": "DeathStatsUi.cs",
+      "handler": "Start_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "DeathStatsUi",
+      "method": "Start",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/DeathStatsUi.cs"
+      ]
+    },
+    {
+      "patch": "PickupOrb.cs",
+      "handler": "OnCollisionEnter_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PickupOrb",
+      "method": "OnCollisionEnter",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/PickupOrb.cs"
+      ]
+    },
+    {
+      "patch": "PickupOrb.cs",
+      "handler": "OnCollisionEnter_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "PickupOrb",
+      "method": "OnCollisionEnter",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/PickupOrb.cs"
+      ]
+    },
+    {
+      "patch": "SpawnPlayerPortal.cs",
+      "handler": "StartPortal_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "SpawnPlayerPortal",
+      "method": "StartPortal",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/SpawnPlayerPortal.cs"
+      ]
+    },
+    {
+      "patch": "SkinSelection.cs",
+      "handler": "OnSkinSelected_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "SkinSelection",
+      "method": "OnSkinHover",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/SkinSelection.cs"
+      ]
+    },
+    {
+      "patch": "UiFocusManager.cs",
+      "handler": "Update_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "UiFocusManager",
+      "method": "Update",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/UiFocusManager.cs"
+      ]
+    },
+    {
+      "patch": "WindowManager.cs",
+      "handler": "WindowOpened_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "WindowManager",
+      "method": "WindowOpened",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/WindowManager.cs"
+      ]
+    },
+    {
+      "patch": "WindowManager.cs",
+      "handler": "WindowClosed_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "WindowManager",
+      "method": "WindowClosed",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/WindowManager.cs"
+      ]
+    },
+    {
+      "patch": "WindowManager.cs",
+      "handler": "Update_Postix",
+      "kind": "HarmonyPostfix",
+      "type": "WindowManager",
+      "method": "Update",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/WindowManager.cs"
+      ]
+    },
+    {
+      "patch": "RigidBody.cs",
+      "handler": "Get_position_PostFix",
+      "kind": "HarmonyPostfix",
+      "type": "Rigidbody",
+      "method": "get_position",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "TrackStats.cs",
+      "handler": "OnEnemyDied_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "TrackStats",
+      "method": "OnEnemyDied",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Saves___Serialization/Progression/Stats/TrackStats.cs"
+      ]
+    },
+    {
+      "patch": "WeaponAttack.cs",
+      "handler": "SuccessfullySpawnedProjectile_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "WeaponAttack",
+      "method": "SuccessfullySpawnedProjectile",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Attacks/WeaponAttack.cs"
+      ]
+    },
+    {
+      "patch": "WeaponAttack.cs",
+      "handler": "SpawnProjectile_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "WeaponAttack",
+      "method": "SpawnProjectile",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Attacks/WeaponAttack.cs"
+      ]
+    },
+    {
+      "patch": "WeaponAttack.cs",
+      "handler": "SpawnProjectile_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "WeaponAttack",
+      "method": "SpawnProjectile",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Attacks/WeaponAttack.cs"
+      ]
+    },
+    {
+      "patch": "WeaponAttack.cs",
+      "handler": "SetAttack_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "WeaponAttack",
+      "method": "SetAttack",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Attacks/WeaponAttack.cs"
+      ]
+    },
+    {
+      "patch": "CharacterMenu.cs",
+      "handler": "TryInit_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "CharacterMenu",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/CharacterMenu.cs"
+      ]
+    },
+    {
+      "patch": "PoolManager.cs",
+      "handler": "GetAttack_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "PoolManager",
+      "method": "GetAttack",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Objects/Pooling/PoolManager.cs"
+      ]
+    },
+    {
+      "patch": "PickupManager.cs",
+      "handler": "SpawnPickup_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PickupManager",
+      "method": "SpawnPickup",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/PickupManager.cs"
+      ]
+    },
+    {
+      "patch": "PickupManager.cs",
+      "handler": "SpawnPickup_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "PickupManager",
+      "method": "SpawnPickup",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/PickupManager.cs"
+      ]
+    },
+    {
+      "patch": "PickupManager.cs",
+      "handler": "PickupAllXp_Postfix",
+      "kind": "HarmonyPrefix",
+      "type": "PickupManager",
+      "method": "PickupAllXp",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/PickupManager.cs"
+      ]
+    },
+    {
+      "patch": "ChallengeSummoner.cs",
+      "handler": "SpendCredits_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ChallengeSummoner",
+      "method": "SpendCredits",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Spawning/New/Summoners/ChallengeSummoner.cs"
+      ]
+    },
+    {
+      "patch": "EffectManager.cs",
+      "handler": "CheckChestSpawn_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EffectManager",
+      "method": "CheckChestSpawn",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "EffectManager.cs",
+      "handler": "SpawnPickupOrb_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EffectManager",
+      "method": "SpawnPickupOrb",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "EffectManager.cs",
+      "handler": "SpawnPickupOrb_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "EffectManager",
+      "method": "SpawnPickupOrb",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "EffectManager.cs",
+      "handler": "ExploderEnemy_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EffectManager",
+      "method": "ExploderEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "EffectManager.cs",
+      "handler": "ExploderEnemy_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "EffectManager",
+      "method": "ExploderEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "EffectManager.cs",
+      "handler": "OnMapGenerationComplete_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EffectManager",
+      "method": "OnMapGenerationComplete",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "EffectManager.cs",
+      "handler": "SpawnTornadoes_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EffectManager",
+      "method": "SpawnTornadoes",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "EffectManager.cs",
+      "handler": "SpawnTornadoes_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "EffectManager",
+      "method": "SpawnTornadoes",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "EffectManager.cs",
+      "handler": "SpawnTumbleWeeds_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EffectManager",
+      "method": "SpawnTumbleWeeds",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "MyTime.cs",
+      "handler": "Pause_Postfix",
+      "kind": "HarmonyPrefix",
+      "type": "MyTime",
+      "method": "Pause",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Utility/MyTime.cs"
+      ]
+    },
+    {
+      "patch": "FullMap.cs",
+      "handler": "FixedUpdate_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "FullMap",
+      "method": "FixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/FullMap.cs"
+      ]
+    },
+    {
+      "patch": "ChargeShrine.cs",
+      "handler": "OnTriggerEnter_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ChargeShrine",
+      "method": "OnTriggerEnter",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ChargeShrine.cs"
+      ]
+    },
+    {
+      "patch": "ChargeShrine.cs",
+      "handler": "Complete_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ChargeShrine",
+      "method": "Complete",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ChargeShrine.cs"
+      ]
+    },
+    {
+      "patch": "ChargeShrine.cs",
+      "handler": "Complete_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "ChargeShrine",
+      "method": "Complete",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ChargeShrine.cs"
+      ]
+    },
+    {
+      "patch": "ChargeShrine.cs",
+      "handler": "OnTriggerExit_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ChargeShrine",
+      "method": "OnTriggerExit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ChargeShrine.cs"
+      ]
+    },
+    {
+      "patch": "SpawnPositions.cs",
+      "handler": "GetEnemySpawnPosition_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "SpawnPositions",
+      "method": "GetEnemySpawnPosition",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Spawning/SpawnPositions.cs"
+      ]
+    },
+    {
+      "patch": "BossPylon.cs",
+      "handler": "OnTriggerEnter_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "BossPylon",
+      "method": "OnTriggerEnter",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/BossPylon.cs"
+      ]
+    },
+    {
+      "patch": "BossPylon.cs",
+      "handler": "OnTriggerExit_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "BossPylon",
+      "method": "OnTriggerExit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/BossPylon.cs"
+      ]
+    },
+    {
+      "patch": "RunEndReport.cs",
+      "handler": "Start_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "GameOverDamageSourcesUi",
+      "method": "Start",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/GameOverDamageSourcesUi.cs"
+      ]
+    },
+    {
+      "patch": "SummonerController.cs",
+      "handler": "TickTimeline_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "SummonerController",
+      "method": "TickTimeline",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Spawning/New/SummonerController.cs"
+      ]
+    },
+    {
+      "patch": "SummonerController.cs",
+      "handler": "TickTimeline_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "SummonerController",
+      "method": "TickTimeline",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Spawning/New/SummonerController.cs"
+      ]
+    },
+    {
+      "patch": "GenerateTileObjects.cs",
+      "handler": "Generate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "GenerateTileObjects",
+      "method": "Generate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/GenerateTileObjects.cs"
+      ]
+    },
+    {
+      "patch": "GenerateTileObjects.cs",
+      "handler": "Generate_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "GenerateTileObjects",
+      "method": "Generate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/GenerateTileObjects.cs"
+      ]
+    },
+    {
+      "patch": "BossLamp.cs",
+      "handler": "Awake_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "BossLamp",
+      "method": "Awake",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/BossLamp.cs"
+      ]
+    },
+    {
+      "patch": "BossLamp.cs",
+      "handler": "OnTriggerEnter_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "BossLamp",
+      "method": "OnTriggerEnter",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/BossLamp.cs"
+      ]
+    },
+    {
+      "patch": "BossLamp.cs",
+      "handler": "OnTriggerExit_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "BossLamp",
+      "method": "OnTriggerExit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/BossLamp.cs"
+      ]
+    },
+    {
+      "patch": "SpecialAttackController.cs",
+      "handler": "UseSpecialAttack_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "SpecialAttackController",
+      "method": "UseSpecialAttack",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/EnemySpecialAttacks/SpecialAttackController.cs"
+      ]
+    },
+    {
+      "patch": "SpecialAttackController.cs",
+      "handler": "UseSpecialAttack_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "SpecialAttackController",
+      "method": "UseSpecialAttack",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/EnemySpecialAttacks/SpecialAttackController.cs"
+      ]
+    },
+    {
+      "patch": "WeaponUtility.cs",
+      "handler": "LightningStrike_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "WeaponUtility",
+      "method": "LightningStrike",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "PlayerCamera.cs",
+      "handler": "CameraInput_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PlayerCamera",
+      "method": "CameraInput",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/PlayerCamera.cs"
+      ]
+    },
+    {
+      "patch": "PlayerXp.cs",
+      "handler": "AddXp_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PlayerXp",
+      "method": "AddXp",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Inventory__Items__Pickups/Xp_and_Levels/PlayerXp.cs"
+      ]
+    },
+    {
+      "patch": "PlayerXp.cs",
+      "handler": "AddXp_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "PlayerXp",
+      "method": "AddXp",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Inventory__Items__Pickups/Xp_and_Levels/PlayerXp.cs"
+      ]
+    },
+    {
+      "patch": "PauseUi.cs",
+      "handler": "OnEnable_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "PauseUi",
+      "method": "OnEnable",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/PauseUi.cs"
+      ]
+    },
+    {
+      "patch": "LevelUpScreen.cs",
+      "handler": "ShowLevelupScreen_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "LevelupScreen",
+      "method": "ShowLevelupScreen",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LevelupScreen.cs"
+      ]
+    },
+    {
+      "patch": "LevelUpScreen.cs",
+      "handler": "OnClose_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "LevelupScreen",
+      "method": "OnClose",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LevelupScreen.cs"
+      ]
+    },
+    {
+      "patch": "PlayerStatsNew.cs",
+      "handler": "GetStat_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PlayerStatsNew",
+      "method": "GetStat",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Stats/PlayerStatsNew.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetStat_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "PlayerStatsNew",
+      "method": "GetStat",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Stats/PlayerStatsNew.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetHp_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemyStats",
+      "method": "GetHp",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory/Stats/EnemyStats.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetHp_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "EnemyStats",
+      "method": "GetHp",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory/Stats/EnemyStats.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetSpeed_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemyStats",
+      "method": "GetSpeed",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory/Stats/EnemyStats.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetSpeed_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "EnemyStats",
+      "method": "GetSpeed",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory/Stats/EnemyStats.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetKnockbackResistance_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemyStats",
+      "method": "GetKnockbackResistance",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory/Stats/EnemyStats.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetKnockbackResistance_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "EnemyStats",
+      "method": "GetKnockbackResistance",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory/Stats/EnemyStats.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetStageHpMultiplier_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "CombatScaling",
+      "method": "GetStageHpMultiplier",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/CombatScaling.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetStageHpMultiplier_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "CombatScaling",
+      "method": "GetStageHpMultiplier",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/CombatScaling.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetMultiplier_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "BaseSummoner",
+      "method": "GetMultiplier",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Spawning/New/BaseSummoner.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetMultiplier_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "BaseSummoner",
+      "method": "GetMultiplier",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Spawning/New/BaseSummoner.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetNumTargetEnemies_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "StageSummoner",
+      "method": "GetNumTargetEnemies",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Spawning/New/Summoners/StageSummoner.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetNumTargetEnemies_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "StageSummoner",
+      "method": "GetNumTargetEnemies",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Spawning/New/Summoners/StageSummoner.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetSummonInterval_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "StageSummoner",
+      "method": "GetSummonInterval",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Spawning/New/Summoners/StageSummoner.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetSummonInterval_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "StageSummoner",
+      "method": "GetSummonInterval",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Spawning/New/Summoners/StageSummoner.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetNumTargetEnemies_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "SwarmSummoner",
+      "method": "GetNumTargetEnemies",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Spawning/New/Summoners/SwarmSummoner.cs"
+      ]
+    },
+    {
+      "patch": "TeamDifficulty.cs",
+      "handler": "GetNumTargetEnemies_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "SwarmSummoner",
+      "method": "GetNumTargetEnemies",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Spawning/New/Summoners/SwarmSummoner.cs"
+      ]
+    },
+    {
+      "patch": "ChestWindowUI.cs",
+      "handler": "OpenChest_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "ChestOpening",
+      "method": "OpenChest",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ChestOpening.cs"
+      ]
+    },
+    {
+      "patch": "ChestWindowUI.cs",
+      "handler": "Open_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ChestWindowUi",
+      "method": "Open",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ChestWindowUi.cs"
+      ]
+    },
+    {
+      "patch": "ChestWindowUI.cs",
+      "handler": "Open_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "ChestWindowUi",
+      "method": "Open",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ChestWindowUi.cs"
+      ]
+    },
+    {
+      "patch": "ChestWindowUI.cs",
+      "handler": "OpeningFinished_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "ChestWindowUi",
+      "method": "OpeningFinished",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ChestWindowUi.cs"
+      ]
+    },
+    {
+      "patch": "ChestWindowUI.cs",
+      "handler": "OnClose_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "ChestWindowUi",
+      "method": "OnClose",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ChestWindowUi.cs"
+      ]
+    },
+    {
+      "patch": "SteamStatsManager.cs",
+      "handler": "QueueUpload_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "SteamStatsManager",
+      "method": "QueueUpload",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Steam/SteamStatsManager.cs"
+      ]
+    },
+    {
+      "patch": "SteamStatsManager.cs",
+      "handler": "TryUploadStats_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "SteamStatsManager",
+      "method": "TryUploadStats",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Steam/SteamStatsManager.cs"
+      ]
+    },
+    {
+      "patch": "RandomObjectSpawner.cs",
+      "handler": "RandomObjectSpawner_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "RandomObjectPlacer",
+      "method": "RandomObjectSpawner",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/RandomObjectPlacer.cs"
+      ]
+    },
+    {
+      "patch": "RandomObjectSpawner.cs",
+      "handler": "RandomObjectSpawner_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "RandomObjectPlacer",
+      "method": "RandomObjectSpawner",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/RandomObjectPlacer.cs"
+      ]
+    },
+    {
+      "patch": "CinematicBars.cs",
+      "handler": "Hide_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "CinematicBars",
+      "method": "Hide",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/CinematicBars.cs"
+      ]
+    },
+    {
+      "patch": "FinalFightController.cs",
+      "handler": "StartPylons_Postfix",
+      "kind": "HarmonyPrefix",
+      "type": "FinalFightController",
+      "method": "StartPylons",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/FinalFightController.cs"
+      ]
+    },
+    {
+      "patch": "FinalFightController.cs",
+      "handler": "StartPylons_Prefix",
+      "kind": "HarmonyPostfix",
+      "type": "FinalFightController",
+      "method": "StartPylons",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/FinalFightController.cs"
+      ]
+    },
+    {
+      "patch": "FinalFightController.cs",
+      "handler": "SpawnBoss_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "FinalFightController",
+      "method": "SpawnBoss",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/FinalFightController.cs"
+      ]
+    },
+    {
+      "patch": "FinalFightController.cs",
+      "handler": "SpecialAttacks_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "FinalFightController",
+      "method": "SpecialAttacks",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/FinalFightController.cs"
+      ]
+    },
+    {
+      "patch": "FinalFightController.cs",
+      "handler": "SpawnOrbsBleed_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "FinalFightController",
+      "method": "SpawnOrbsBleed",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/FinalFightController.cs"
+      ]
+    },
+    {
+      "patch": "FinalFightController.cs",
+      "handler": "SpawnOrbsFollowing_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "FinalFightController",
+      "method": "SpawnOrbsFollowing",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/FinalFightController.cs"
+      ]
+    },
+    {
+      "patch": "FinalFightController.cs",
+      "handler": "SpawnOrbsShooty_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "FinalFightController",
+      "method": "SpawnOrbsShooty",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/FinalFightController.cs"
+      ]
+    },
+    {
+      "patch": "FinalFightController.cs",
+      "handler": "SpawnOrbsBleed_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "FinalFightController",
+      "method": "SpawnOrbsBleed",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/FinalFightController.cs"
+      ]
+    },
+    {
+      "patch": "FinalFightController.cs",
+      "handler": "SpawnOrbsFollowing_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "FinalFightController",
+      "method": "SpawnOrbsFollowing",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/FinalFightController.cs"
+      ]
+    },
+    {
+      "patch": "FinalFightController.cs",
+      "handler": "SpawnOrbsShooty_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "FinalFightController",
+      "method": "SpawnOrbsShooty",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/FinalFightController.cs"
+      ]
+    },
+    {
+      "patch": "Pickup.cs",
+      "handler": "ApplyPickup_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Pickup",
+      "method": "ApplyPickup",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Pickup.cs"
+      ]
+    },
+    {
+      "patch": "Pickup.cs",
+      "handler": "ApplyPickup_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "Pickup",
+      "method": "ApplyPickup",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Pickup.cs"
+      ]
+    },
+    {
+      "patch": "Pickup.cs",
+      "handler": "StartFollowingPlayer_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Pickup",
+      "method": "StartFollowingPlayer",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Pickup.cs"
+      ]
+    },
+    {
+      "patch": "OpenChest.cs",
+      "handler": "OnTriggerStay_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "OpenChest",
+      "method": "OnTriggerStay",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Interactables/OpenChest.cs"
+      ]
+    },
+    {
+      "patch": "EncounterChoiceGuard.cs",
+      "handler": "ShowLevelupScreen_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "LevelupScreen",
+      "method": "ShowLevelupScreen",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LevelupScreen.cs"
+      ]
+    },
+    {
+      "patch": "EncounterChoiceGuard.cs",
+      "handler": "Banish_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "LevelupScreen",
+      "method": "Banish",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LevelupScreen.cs"
+      ]
+    },
+    {
+      "patch": "EncounterChoiceGuard.cs",
+      "handler": "Skip_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "LevelupScreen",
+      "method": "Skip",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LevelupScreen.cs"
+      ]
+    },
+    {
+      "patch": "EncounterChoiceGuard.cs",
+      "handler": "Leave_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "LevelupScreen",
+      "method": "Leave",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LevelupScreen.cs"
+      ]
+    },
+    {
+      "patch": "EncounterChoiceGuard.cs",
+      "handler": "SelectUpgrade_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "UpgradeButton",
+      "method": "SelectUpgrade",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/UpgradeButton.cs"
+      ]
+    },
+    {
+      "patch": "EncounterChoiceGuard.cs",
+      "handler": "OpeningFinished_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "ChestWindowUi",
+      "method": "OpeningFinished",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ChestWindowUi.cs"
+      ]
+    },
+    {
+      "patch": "EncounterChoiceGuard.cs",
+      "handler": "TakeButton_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ChestWindowUi",
+      "method": "TakeButton",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ChestWindowUi.cs"
+      ]
+    },
+    {
+      "patch": "EncounterChoiceGuard.cs",
+      "handler": "BanishButton_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ChestWindowUi",
+      "method": "BanishButton",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ChestWindowUi.cs"
+      ]
+    },
+    {
+      "patch": "EncounterChoiceGuard.cs",
+      "handler": "DiscardButton_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ChestWindowUi",
+      "method": "DiscardButton",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ChestWindowUi.cs"
+      ]
+    },
+    {
+      "patch": "RunStats.cs",
+      "handler": "OnEnemyDamaged_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Assets.Scripts.Saves___Serialization.Progression.Stats.RunStats",
+      "method": "OnEnemyDamaged",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Saves___Serialization/Progression/Stats/RunStats.cs"
+      ]
+    },
+    {
+      "patch": "TargetOfInterestPrefab.cs",
+      "handler": "Update_Prefix",
+      "kind": "HarmonyPostfix",
+      "type": "TargetOfInterestPrefab",
+      "method": "SetEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/TargetOfInterestPrefab.cs"
+      ]
+    },
+    {
+      "patch": "Player/MyPlayer.cs",
+      "handler": "GetFeetPosition_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "MyPlayer",
+      "method": "GetFeetPosition",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Player/MyPlayer.cs"
+      ]
+    },
+    {
+      "patch": "Player/PlayerRenderer.cs",
+      "handler": "SetHat_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "PlayerRenderer",
+      "method": "SetHat",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/PlayerRenderer.cs"
+      ]
+    },
+    {
+      "patch": "Unity/UnityComponent.cs",
+      "handler": "get_transform_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Component",
+      "method": "get_transform",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "Unity/UnityComponent.cs",
+      "handler": "get_position_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Transform",
+      "method": "get_position",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "Unity/UnityComponent.cs",
+      "handler": "get_rotation_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Transform",
+      "method": "get_rotation",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "Unity/UnityObject.cs",
+      "handler": "Instantiate_Postfix",
+      "kind": "HarmonyPrefix",
+      "type": "UnityEngine.Object",
+      "method": "Instantiate",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "Unity/UnityObject.cs",
+      "handler": "Instantiate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "UnityEngine.Object",
+      "method": "Instantiate",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "Unity/UnityObject.cs",
+      "handler": "Instantiate_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "UnityEngine.Object",
+      "method": "Instantiate",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "Unity/UnityObject.cs",
+      "handler": "Destroy_Postfix",
+      "kind": "HarmonyPrefix",
+      "type": "UnityEngine.Object",
+      "method": "Destroy",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "Unity/MinimapCamera.cs",
+      "handler": "UpdateArrows_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "MinimapCamera",
+      "method": "UpdateArrows",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Camera/MinimapCamera.cs"
+      ]
+    },
+    {
+      "patch": "Unity/MinimapCamera.cs",
+      "handler": "AddArrow_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "MinimapCamera",
+      "method": "AddArrow",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Camera/MinimapCamera.cs"
+      ]
+    },
+    {
+      "patch": "Unity/UnityLocalizedString.cs",
+      "handler": "GetLocalizedString_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "LocalizedString",
+      "method": "GetLocalizedString",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "Unity/UnityLocalizedString.cs",
+      "handler": "GetLocalizedString_WithArgs_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "LocalizedString",
+      "method": "GetLocalizedString",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "Inventories/PlayerInventory.cs",
+      "handler": "PhysicsTick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PlayerInventory",
+      "method": "PhysicsTick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/PlayerInventory.cs"
+      ]
+    },
+    {
+      "patch": "Inventories/PlayerInventory.cs",
+      "handler": "ChangeGold_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "PlayerInventory",
+      "method": "ChangeGold",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/PlayerInventory.cs"
+      ]
+    },
+    {
+      "patch": "Inventories/WeaponInventory.cs",
+      "handler": "AddWeapon_Post",
+      "kind": "HarmonyPostfix",
+      "type": "WeaponInventory",
+      "method": "AddWeapon",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponInventory.cs"
+      ]
+    },
+    {
+      "patch": "Inventories/WeaponInventory.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "WeaponInventory",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponInventory.cs"
+      ]
+    },
+    {
+      "patch": "Inventories/WeaponInventory.cs",
+      "handler": "ToggleWeapon_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "WeaponInventory",
+      "method": "ToggleWeapon",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponInventory.cs"
+      ]
+    },
+    {
+      "patch": "Inventories/TomeInventory.cs",
+      "handler": "AddTome_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "TomeInventory",
+      "method": "AddTome",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/TomeInventory.cs"
+      ]
+    },
+    {
+      "patch": "Inventories/ItemInventory.cs",
+      "handler": "AddItem_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "ItemInventory",
+      "method": "AddItem",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemInventory.cs"
+      ]
+    },
+    {
+      "patch": "Inventories/ItemInventory.cs",
+      "handler": "RemoveItem_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "ItemInventory",
+      "method": "RemoveItem",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemInventory.cs"
+      ]
+    },
+    {
+      "patch": "MapGeneration/MapGenerator.cs",
+      "handler": "GenerateMap_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "MapGenerator",
+      "method": "GenerateMap",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/MapGenerator.cs"
+      ]
+    },
+    {
+      "patch": "MapGeneration/MapGenerationFinalBoss.cs",
+      "handler": "MoveNext_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "_GenerateMap_d__15",
+      "method": "MoveNext",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "MapGeneration/RsgController.cs",
+      "handler": "MoveNext_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "RsgController._GenerateMap_d__41",
+      "method": "MoveNext",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "MapGeneration/MapGenerationController.cs",
+      "handler": "MoveNext_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "_GenerateMap_d__39",
+      "method": "MoveNext",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "MapGeneration/MapGenerationController.cs",
+      "handler": "MoveNext_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "_GenerateMap_d__39",
+      "method": "MoveNext",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "MapGeneration/MazeHeightGenerator.cs",
+      "handler": "GenerateHeights_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "MazeHeightGenerator",
+      "method": "GenerateHeight",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/MapGeneration/ProceduralTiles/MazeHeightGenerator.cs"
+      ]
+    },
+    {
+      "patch": "MapGeneration/MazeHeightGenerator.cs",
+      "handler": "GenerateHeightHein_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "MazeHeightGenerator",
+      "method": "GenerateHeightHein",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/MapGeneration/ProceduralTiles/MazeHeightGenerator.cs"
+      ]
+    },
+    {
+      "patch": "MapGeneration/MazeHeightGenerator.cs",
+      "handler": "GenerateHeightMe_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "MazeHeightGenerator",
+      "method": "GenerateHeightMe",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/MapGeneration/ProceduralTiles/MazeHeightGenerator.cs"
+      ]
+    },
+    {
+      "patch": "MapGeneration/Maze.cs",
+      "handler": "Generate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Maze",
+      "method": "Generate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/MapGeneration/ProceduralTiles/Maze.cs"
+      ]
+    },
+    {
+      "patch": "SpecialAttack/EnemySpecialAttackHitscanMultiple.cs",
+      "handler": "MoveNext_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "_DoAttack_d__7",
+      "method": "MoveNext",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "SpecialAttack/EnemySpecialAttackHitscanMultiple.cs",
+      "handler": "MoveNext_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "_DoAttack_d__7",
+      "method": "MoveNext",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "SpecialAttack/EnemySpecialAttackManyRandom.cs",
+      "handler": "MoveNext_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "_DoAttack_d__8",
+      "method": "MoveNext",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "SpecialAttack/EnemySpecialAttackManyRandom.cs",
+      "handler": "MoveNext_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "_DoAttack_d__8",
+      "method": "MoveNext",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "SpecialAttack/EnemySpecialAttackFollowing.cs",
+      "handler": "MoveNext_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "_DoAttack_d__5",
+      "method": "MoveNext",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "SpecialAttack/EnemySpecialAttackFollowing.cs",
+      "handler": "MoveNext_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "_DoAttack_d__5",
+      "method": "MoveNext",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "SpecialAttack/EnemySpecialAttackPrefabMulti.cs",
+      "handler": "MoveNext_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "_DoAttack_d__7",
+      "method": "MoveNext",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "SpecialAttack/EnemySpecialAttackPrefabMulti.cs",
+      "handler": "MoveNext_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "_DoAttack_d__7",
+      "method": "MoveNext",
+      "outcome": "type not in game source (external or absent)",
+      "candidateFiles": []
+    },
+    {
+      "patch": "SpecialAttack/EnemySpecialAttackTargetLaser.cs",
+      "handler": "FixedUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemySpecialAttackTargetLaser",
+      "method": "FixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EnemySpecialAttackTargetLaser.cs"
+      ]
+    },
+    {
+      "patch": "SpecialAttack/EnemySpecialAttackTargetLaser.cs",
+      "handler": "FixedUpdate_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "EnemySpecialAttackTargetLaser",
+      "method": "FixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EnemySpecialAttackTargetLaser.cs"
+      ]
+    },
+    {
+      "patch": "SpecialAttack/EnemySpecialAttackCactusProjectile.cs",
+      "handler": "Init_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemySpecialAttackCactusProjectile",
+      "method": "Init",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EnemySpecialAttackCactusProjectile.cs"
+      ]
+    },
+    {
+      "patch": "SpecialAttack/EnemySpecialAttackCactusProjectile.cs",
+      "handler": "Init_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "EnemySpecialAttackCactusProjectile",
+      "method": "Init",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EnemySpecialAttackCactusProjectile.cs"
+      ]
+    },
+    {
+      "patch": "SpecialAttack/EnemyProjectileMud.cs",
+      "handler": "Init_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemyProjectileMud",
+      "method": "Init",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/EnemySpecialAttacks/EnemyProjectileMud.cs"
+      ]
+    },
+    {
+      "patch": "SpecialAttack/EnemyProjectileMud.cs",
+      "handler": "Init_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "EnemyProjectileMud",
+      "method": "Init",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/EnemySpecialAttacks/EnemyProjectileMud.cs"
+      ]
+    },
+    {
+      "patch": "SpecialAttack/EnemySpecialAttackPrefabSingle.cs",
+      "handler": "Init_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemySpecialAttackPrefabSingle",
+      "method": "Init",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/EnemySpecialAttacks/Implementations/EnemySpecialAttackPrefabSingle.cs"
+      ]
+    },
+    {
+      "patch": "SpecialAttack/EnemySpecialAttackPrefabSingle.cs",
+      "handler": "Init_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "EnemySpecialAttackPrefabSingle",
+      "method": "Init",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/EnemySpecialAttacks/Implementations/EnemySpecialAttackPrefabSingle.cs"
+      ]
+    },
+    {
+      "patch": "Weapons/WeaponUtility.cs",
+      "handler": "GetAttackQuantity_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "WeaponUtility",
+      "method": "GetAttackQuantity",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Weapons/WeaponUtility.cs",
+      "handler": "GetAttackSizeMultiplier_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "WeaponUtility",
+      "method": "GetAttackSizeMultiplier",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Weapons/WeaponUtility.cs",
+      "handler": "GetProjectileBounces_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "WeaponUtility",
+      "method": "GetProjectileBounces",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemObjectVisualPatches.cs",
+      "handler": "Set_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "Firefield",
+      "method": "Set",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Firefield.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemObjectVisualPatches.cs",
+      "handler": "CheckDamage_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Firefield",
+      "method": "CheckDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Firefield.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemObjectVisualPatches.cs",
+      "handler": "TryPopDamage_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Firefield",
+      "method": "TryPopDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Firefield.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemObjectVisualPatches.cs",
+      "handler": "Set_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "Borgar",
+      "method": "Set",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Borgar.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemObjectVisualPatches.cs",
+      "handler": "OnCollisionEnter_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Borgar",
+      "method": "OnCollisionEnter",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Borgar.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemObjectVisualPatches.cs",
+      "handler": "OnCollisionEnter_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "Borgar",
+      "method": "OnCollisionEnter",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Borgar.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemObjectVisualPatches.cs",
+      "handler": "DestroyBorgar_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Borgar",
+      "method": "DestroyBorgar",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Borgar.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemObjectVisualPatches.cs",
+      "handler": "StartFire_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Campfire",
+      "method": "StartFire",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Campfire.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemObjectVisualPatches.cs",
+      "handler": "EndFire_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Campfire",
+      "method": "EndFire",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Campfire.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemVisualPatches.cs",
+      "handler": "OnTakeFromPool_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "PoolManager",
+      "method": "OnTakeFromPool",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Objects/Pooling/PoolManager.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemVisualPatches.cs",
+      "handler": "OnReturnedToPool_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "PoolManager",
+      "method": "OnReturnedToPool",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Objects/Pooling/PoolManager.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemVisualPatches.cs",
+      "handler": "WeaponOverload_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EffectManager",
+      "method": "EnemyHitEffect",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemVisualPatches.cs",
+      "handler": "WeaponOverload_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "EffectManager",
+      "method": "EnemyHitEffect",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemVisualPatches.cs",
+      "handler": "StringOverload_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EffectManager",
+      "method": "EnemyHitEffect",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemVisualPatches.cs",
+      "handler": "StringOverload_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "EffectManager",
+      "method": "EnemyHitEffect",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemVisualPatches.cs",
+      "handler": "ZapEffect_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EffectManager",
+      "method": "ZapEffect",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemVisualPatches.cs",
+      "handler": "SpawnMirrorFx_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EffectManager",
+      "method": "SpawnMirrorFx",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemVisualPatches.cs",
+      "handler": "ElectricalPlugEffect_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "EffectManager",
+      "method": "ElectricalPlugEffect",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/EffectManager.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemVisualPatches.cs",
+      "handler": "Set_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "Rocket",
+      "method": "Set",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Rocket.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemVisualPatches.cs",
+      "handler": "CheckCollision_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Rocket",
+      "method": "CheckCollision",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Rocket.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemVisualPatches.cs",
+      "handler": "ProjectileDone_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Rocket",
+      "method": "ProjectileDone",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Rocket.cs"
+      ]
+    },
+    {
+      "patch": "Items/TomeUtility.cs",
+      "handler": "CheckSpecialTomes_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "TomeUtility",
+      "method": "CheckSpecialTomes",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/TomeUtility.cs"
+      ]
+    },
+    {
+      "patch": "Items/EventListenerOwnership.cs",
+      "handler": "OnEnemyDamaged_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PlayerHealth",
+      "method": "OnEnemyDamaged",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/PlayerHealth.cs"
+      ]
+    },
+    {
+      "patch": "Items/EventListenerOwnership.cs",
+      "handler": "TryLifestealHit_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PlayerHealth",
+      "method": "TryLifestealHit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/PlayerHealth.cs"
+      ]
+    },
+    {
+      "patch": "Items/EventListenerOwnership.cs",
+      "handler": "Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemDemonBlade",
+      "method": "OnEnemyDamaged",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemDemonBlade.cs"
+      ]
+    },
+    {
+      "patch": "Items/EventListenerOwnership.cs",
+      "handler": "Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemKevin",
+      "method": "OnEnemyDamaged",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemKevin.cs"
+      ]
+    },
+    {
+      "patch": "Items/EventListenerOwnership.cs",
+      "handler": "Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemDemonicSoul",
+      "method": "OnEnemyDied",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemDemonicSoul.cs"
+      ]
+    },
+    {
+      "patch": "Items/EventListenerOwnership.cs",
+      "handler": "Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemDemonicBlood",
+      "method": "OnEnemyDied",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemDemonicBlood.cs"
+      ]
+    },
+    {
+      "patch": "Items/EventListenerOwnership.cs",
+      "handler": "Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemJoesDagger",
+      "method": "OnEnemyDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemJoesDagger.cs"
+      ]
+    },
+    {
+      "patch": "Items/EventListenerOwnership.cs",
+      "handler": "Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemBorgor",
+      "method": "OnEnemyDied",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemBorgor.cs"
+      ]
+    },
+    {
+      "patch": "Items/EventListenerOwnership.cs",
+      "handler": "Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemSoulHarvester",
+      "method": "OnEnemyDied",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemSoulHarvester.cs"
+      ]
+    },
+    {
+      "patch": "Items/EventListenerOwnership.cs",
+      "handler": "Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ItemSoulHarvester",
+      "method": "OnEnemyDied",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemSoulHarvester.cs"
+      ]
+    },
+    {
+      "patch": "Items/EventListenerOwnership.cs",
+      "handler": "Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PassiveAbilityZooma",
+      "method": "OnEnemyDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/AbilitiesPassive/Implementations/PassiveAbilityZooma.cs"
+      ]
+    },
+    {
+      "patch": "Items/EventListenerOwnership.cs",
+      "handler": "Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PassiveAbilityPlague",
+      "method": "OnEnemyDied",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/AbilitiesPassive/Implementations/PassiveAbilityPlague.cs"
+      ]
+    },
+    {
+      "patch": "Items/EventListenerOwnership.cs",
+      "handler": "Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PassiveAbilityBullseye",
+      "method": "OnEnemyDamaged",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/AbilitiesPassive/Implementations/PassiveAbilityBullseye.cs"
+      ]
+    },
+    {
+      "patch": "Items/EventListenerOwnership.cs",
+      "handler": "Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "WeaponPassiveBloodMagic",
+      "method": "OnEnemyDied",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponPassives/WeaponPassiveBloodMagic.cs"
+      ]
+    },
+    {
+      "patch": "Items/EventListenerOwnership.cs",
+      "handler": "Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PassiveAbilityShadowstep",
+      "method": "OnEvade",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/AbilitiesPassive/Implementations/PassiveAbilityShadowstep.cs"
+      ]
+    },
+    {
+      "patch": "Items/EventListenerOwnership.cs",
+      "handler": "Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PassiveAbilityFlex",
+      "method": "OnCheckStopDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/AbilitiesPassive/Implementations/PassiveAbilityFlex.cs"
+      ]
+    },
+    {
+      "patch": "Items/HitItemOwnership.cs",
+      "handler": "PostDamage_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemInventory",
+      "method": "PostDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemInventory.cs"
+      ]
+    },
+    {
+      "patch": "Items/HitItemOwnership.cs",
+      "handler": "PreAttack_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemInventory",
+      "method": "PreAttack",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemInventory.cs"
+      ]
+    },
+    {
+      "patch": "Items/HitItemOwnership.cs",
+      "handler": "GetDamageContainer_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "WeaponUtility",
+      "method": "GetDamageContainer",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Items/HitItemOwnership.cs",
+      "handler": "GetDamageContainer_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "WeaponUtility",
+      "method": "GetDamageContainer",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Items/HitItemOwnership.cs",
+      "handler": "DamageFromPlayerWeapon_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Enemy",
+      "method": "DamageFromPlayerWeapon",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Items/HitItemOwnership.cs",
+      "handler": "DamageFromPlayerWeapon_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "Enemy",
+      "method": "DamageFromPlayerWeapon",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Items/TeammateCombatStats.cs",
+      "handler": "Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Assets.Scripts.Inventory__Items__Pickups.Items.ItemImplementations.ItemSpicyMeatball",
+      "method": "OnInitOrAmountChanged",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemSpicyMeatball.cs"
+      ]
+    },
+    {
+      "patch": "Items/TeammateCombatStats.cs",
+      "handler": "Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "Assets.Scripts.Inventory__Items__Pickups.Items.ItemImplementations.ItemSpicyMeatball",
+      "method": "OnInitOrAmountChanged",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemSpicyMeatball.cs"
+      ]
+    },
+    {
+      "patch": "Items/TeammateCombatStats.cs",
+      "handler": "Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Assets.Scripts.Inventory__Items__Pickups.Items.ItemImplementations.ItemQuinsMask",
+      "method": "OnInitOrAmountChanged",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemQuinsMask.cs"
+      ]
+    },
+    {
+      "patch": "Items/TeammateCombatStats.cs",
+      "handler": "Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "Assets.Scripts.Inventory__Items__Pickups.Items.ItemImplementations.ItemQuinsMask",
+      "method": "OnInitOrAmountChanged",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemQuinsMask.cs"
+      ]
+    },
+    {
+      "patch": "Items/TeammateCombatStats.cs",
+      "handler": "GetStat_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "PlayerStats",
+      "method": "GetStat",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory/Stats/PlayerStats.cs"
+      ]
+    },
+    {
+      "patch": "Items/TeammateCombatStats.cs",
+      "handler": "GetNewDamage_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "WeaponUtility",
+      "method": "GetNewDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Items/TeammateCombatStats.cs",
+      "handler": "GetDamage_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "WeaponUtility",
+      "method": "GetDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Items/TeammateCombatStats.cs",
+      "handler": "GetDamage_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "WeaponUtility",
+      "method": "GetDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Items/TeammateCombatStats.cs",
+      "handler": "GetCritChance_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "WeaponUtility",
+      "method": "GetCritChance",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Items/TeammateCombatStats.cs",
+      "handler": "GetCritChance_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "WeaponUtility",
+      "method": "GetCritChance",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Items/TeammateCombatStats.cs",
+      "handler": "GetCritDamageMultiplier_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "WeaponUtility",
+      "method": "GetCritDamageMultiplier",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Items/TeammateCombatStats.cs",
+      "handler": "GetCritDamageMultiplier_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "WeaponUtility",
+      "method": "GetCritDamageMultiplier",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Items/TeammateCombatStats.cs",
+      "handler": "GetKnockback_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "WeaponUtility",
+      "method": "GetKnockback",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Items/TeammateCombatStats.cs",
+      "handler": "GetKnockback_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "WeaponUtility",
+      "method": "GetKnockback",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Items/TeammateCombatStats.cs",
+      "handler": "GetDamageProjectile_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "WeaponUtility",
+      "method": "GetDamageProjectile",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Items/TeammateCombatStats.cs",
+      "handler": "GetDamageProjectile_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "WeaponUtility",
+      "method": "GetDamageProjectile",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Items/ItemGhost.cs",
+      "handler": "OnInteracted_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemGhost",
+      "method": "OnInteracted",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemGhost.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "OnTakeDamage_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemCactus",
+      "method": "OnTakeDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemCactus.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "OnTakeDamage_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemToxicBarrel",
+      "method": "OnTakeDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemToxicBarrel.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "OnPlayerTakeDamage_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemGoldenShield",
+      "method": "OnPlayerTakeDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemGoldenShield.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "OnTakeDamage_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemSpeedBoi",
+      "method": "OnTakeDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemSpeedBoi.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "OnDamage_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemCowardsCloak",
+      "method": "OnDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemCowardsCloak.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemCowardsCloak",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemCowardsCloak.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "OnCheckStopDamage_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemMirror",
+      "method": "OnCheckStopDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemMirror.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "ReflectDamage_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemMirror",
+      "method": "ReflectDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemMirror.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemMirror",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemMirror.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "OnEvade_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemPhantomShroud",
+      "method": "OnEvade",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemPhantomShroud.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemPhantomShroud",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemPhantomShroud.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "OnJumped_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemFlappyFeathers",
+      "method": "OnJumped",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemFlappyFeathers.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "OnGroundedChange_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemScarf",
+      "method": "OnGroundedChange",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemScarf.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "OnChestWindowOpen_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemCreditCardGreen",
+      "method": "OnChestWindowOpen",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemCreditCardGreen.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "OnChestWindowOpen_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemCreditCardRed",
+      "method": "OnChestWindowOpen",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemCreditCardRed.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "OnLifestealProc_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemBloodyCleaver",
+      "method": "OnLifestealProc",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemBloodyCleaver.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "OnStageStarted_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemGasmask",
+      "method": "OnStageStarted",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemGasmask.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemGasmask",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemGasmask.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemBeefyRing",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemBeefyRing.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemCampfire",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemCampfire.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemIdleJuice",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemIdleJuice.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemRollerblades",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemRollerblades.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemGoldenSneakers",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemGoldenSneakers.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemGamerGoggles",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemGamerGoggles.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Assets.Scripts.Inventory__Items__Pickups.Items.ItemSuckyHoof",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemSuckyHoof.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemSpikyShield",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemSpikyShield.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemKevin",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemKevin.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemDemonicBlood",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemDemonicBlood.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemDemonicSoul",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemDemonicSoul.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemEnergyCore",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemEnergyCore.cs"
+      ]
+    },
+    {
+      "patch": "Items/OwnerOnlyItems.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemBobLantern",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemBobLantern.cs"
+      ]
+    },
+    {
+      "patch": "Items/RemoteItemCopies.cs",
+      "handler": "OnPlayerHit_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemElectricPlug",
+      "method": "OnPlayerHit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemElectricPlug.cs"
+      ]
+    },
+    {
+      "patch": "Items/RemoteItemCopies.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemCursedDoll",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemCursedDoll.cs"
+      ]
+    },
+    {
+      "patch": "Items/RemoteItemCopies.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemBobDead",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemBobDead.cs"
+      ]
+    },
+    {
+      "patch": "Items/RemoteItemCopies.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemHolyBook",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemHolyBook.cs"
+      ]
+    },
+    {
+      "patch": "Items/RemoteItemCopies.cs",
+      "handler": "OnHeal_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemHolyBook",
+      "method": "OnHeal",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemHolyBook.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/InteractableShrineChallenge.cs",
+      "handler": "EnemyDied_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractableShrineChallenge",
+      "method": "EnemyDied",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableShrineChallenge.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/InteractableTumbleWeed.cs",
+      "handler": "OnEnable_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "InteractableTumbleWeed",
+      "method": "OnEnable",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableTumbleWeed.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/InteractableTumbleWeed.cs",
+      "handler": "Despawn_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractableTumbleWeed",
+      "method": "Despawn",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableTumbleWeed.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/InteractableTumbleWeed.cs",
+      "handler": "FixedUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractableTumbleWeed",
+      "method": "FixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableTumbleWeed.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/InteractableDesertGrave.cs",
+      "handler": "Interact_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "InteractableDesertGrave",
+      "method": "Interact",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableDesertGrave.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/InteractableCharacterFight.cs",
+      "handler": "SpawnEnemy_Postfix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractableCharacterFight",
+      "method": "SpawnEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableCharacterFight.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/ChestAnimationSkip.cs",
+      "handler": "OpenChest_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "OpenChest",
+      "method": "OnTriggerStay",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Interactables/OpenChest.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/ChestAnimationSkip.cs",
+      "handler": "OpenChest_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "OpenChest",
+      "method": "OnTriggerStay",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Interactables/OpenChest.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/ChestAnimationSkip.cs",
+      "handler": "Interact_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractableChest",
+      "method": "Interact",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Chests/InteractableChest.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/ChestAnimationSkip.cs",
+      "handler": "Interact_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "InteractableChest",
+      "method": "Interact",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Chests/InteractableChest.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/ChestAnimationSkip.cs",
+      "handler": "OpenChestImplementation_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractableChest",
+      "method": "OpenChestImplementation",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Chests/InteractableChest.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/ChestAnimationSkip.cs",
+      "handler": "OpenChestImplementation_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "InteractableChest",
+      "method": "OpenChestImplementation",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Chests/InteractableChest.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/ChestAnimationSkip.cs",
+      "handler": "OpenChestNoAnimation_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "ChestUtility",
+      "method": "OpenChestNoAnimation",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Interactables/ChestUtility.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/InteractableSkeletonKingStatue.cs",
+      "handler": "Interact_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "InteractableSkeletonKingStatue",
+      "method": "Interact",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableSkeletonKingStatue.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/InteractableShadyGuy.cs",
+      "handler": "Start_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractableShadyGuy",
+      "method": "Start",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableShadyGuy.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/InteractableShadyGuy.cs",
+      "handler": "Start_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "InteractableShadyGuy",
+      "method": "Start",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableShadyGuy.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/InteractableShadyGuy.cs",
+      "handler": "OnShadyGuyDone_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractableShadyGuy",
+      "method": "OnShadyGuyDone",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableShadyGuy.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/InteractableShadyGuy.cs",
+      "handler": "OnShadyGuyDone_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "InteractableShadyGuy",
+      "method": "OnShadyGuyDone",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableShadyGuy.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/InteractableMicroWave.cs",
+      "handler": "Start_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractableMicrowave",
+      "method": "Start",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableMicrowave.cs"
+      ]
+    },
+    {
+      "patch": "Interactables/InteractableMicroWave.cs",
+      "handler": "Start_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "InteractableMicrowave",
+      "method": "Start",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableMicrowave.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectilePoisonFlask.cs",
+      "handler": "HitEnemy_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectilePoisonFlask",
+      "method": "HitEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectilePoisonFlask.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectilePoisonFlask.cs",
+      "handler": "HitOther_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectilePoisonFlask",
+      "method": "HitOther",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectilePoisonFlask.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectilePoisonFlask.cs",
+      "handler": "ExplodeFlask_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectilePoisonFlask",
+      "method": "ExplodeFlask",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectilePoisonFlask.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectilePoisonFlask.cs",
+      "handler": "ExplodeFlask_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "ProjectilePoisonFlask",
+      "method": "ExplodeFlask",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectilePoisonFlask.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileShotgun.cs",
+      "handler": "MyUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileShotgun",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileShotgun.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileShotgun.cs",
+      "handler": "MyUpdate_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileShotgun",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileShotgun.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileShotgun.cs",
+      "handler": "GetAttackDir_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileShotgun",
+      "method": "GetAttackDir",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileShotgun.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileShotgun.cs",
+      "handler": "GetAttackDir_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileShotgun",
+      "method": "GetAttackDir",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileShotgun.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileShotgun.cs",
+      "handler": "GetShootingPosition_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileShotgun",
+      "method": "GetShootingPosition",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileShotgun.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileShotgun.cs",
+      "handler": "GetShootingPosition_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileShotgun",
+      "method": "GetShootingPosition",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileShotgun.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ItemProjectileVisuals.cs",
+      "handler": "Set_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "ItemProjectile",
+      "method": "Set",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ItemProjectile.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ItemProjectileVisuals.cs",
+      "handler": "CheckCollision_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ItemProjectile",
+      "method": "CheckCollision",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ItemProjectile.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ItemProjectileVisuals.cs",
+      "handler": "ProjectileDone_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "ItemProjectile",
+      "method": "ProjectileDone",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ItemProjectile.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileDexecutioner.cs",
+      "handler": "MyUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileDexecutioner",
+      "method": "MyUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileDexecutioner.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileDexecutioner.cs",
+      "handler": "MyUpdate_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileDexecutioner",
+      "method": "MyUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileDexecutioner.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileDexecutioner.cs",
+      "handler": "TryInit_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileDexecutioner",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileDexecutioner.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileDexecutioner.cs",
+      "handler": "TryInit_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileDexecutioner",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileDexecutioner.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileDexecutioner.cs",
+      "handler": "CheckZone_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileDexecutioner",
+      "method": "CheckZone",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileDexecutioner.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileDexecutioner.cs",
+      "handler": "CheckZone_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileDexecutioner",
+      "method": "CheckZone",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileDexecutioner.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileAxe.cs",
+      "handler": "TryInit_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileAxe",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileAxe.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileAxe.cs",
+      "handler": "TryInit_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "ProjectileAxe",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileAxe.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileAxe.cs",
+      "handler": "TryInit_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileAxe",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileAxe.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileHeroSword.cs",
+      "handler": "MyUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileHeroSword",
+      "method": "MyUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileHeroSword.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileHeroSword.cs",
+      "handler": "MyUpdate_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileHeroSword",
+      "method": "MyUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileHeroSword.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileHeroSword.cs",
+      "handler": "MyFixedUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileHeroSword",
+      "method": "MyFixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileHeroSword.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileHeroSword.cs",
+      "handler": "MyFixedUpdate_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileHeroSword",
+      "method": "MyFixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileHeroSword.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileHeroSword.cs",
+      "handler": "TryInit_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileHeroSword",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileHeroSword.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileHeroSword.cs",
+      "handler": "TryInit_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileHeroSword",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileHeroSword.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileMelee.cs",
+      "handler": "MyUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileMelee",
+      "method": "MyUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileMelee.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileMelee.cs",
+      "handler": "MyUpdate_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileMelee",
+      "method": "MyUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileMelee.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileBlackHole.cs",
+      "handler": "MyUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileBlackHole",
+      "method": "MyUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileBlackHole.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileBlackHole.cs",
+      "handler": "MyUpdate_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileBlackHole",
+      "method": "MyUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileBlackHole.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileBlackHole.cs",
+      "handler": "MyFixedUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileBlackHole",
+      "method": "MyFixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileBlackHole.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileBlackHole.cs",
+      "handler": "MyFixedUpdate_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileBlackHole",
+      "method": "MyFixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileBlackHole.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileBlackHole.cs",
+      "handler": "TryInit_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileBlackHole",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileBlackHole.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileBlackHole.cs",
+      "handler": "TryInit_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileBlackHole",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileBlackHole.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/Rocket.cs",
+      "handler": "MyFixedUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Rocket",
+      "method": "FixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Rocket.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/Rocket.cs",
+      "handler": "ProjectileDone_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Rocket",
+      "method": "ProjectileDone",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Rocket.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/Rocket.cs",
+      "handler": "MyFixedUpdate_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "Rocket",
+      "method": "FixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Rocket.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/Rocket.cs",
+      "handler": "TryInit_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileRocket",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileRocket.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/Rocket.cs",
+      "handler": "TryInit_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileRocket",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileRocket.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileBase.cs",
+      "handler": "TryInit_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileBase",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileBase.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileBase.cs",
+      "handler": "HitEnemy_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileBase",
+      "method": "HitEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileBase.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileBase.cs",
+      "handler": "HitEnemy_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileBase",
+      "method": "HitEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileBase.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileBase.cs",
+      "handler": "ProjectileDone_Postfix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileBase",
+      "method": "ProjectileDone",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileBase.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileBase.cs",
+      "handler": "Update_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileBase",
+      "method": "Update",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileBase.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileBluetooth.cs",
+      "handler": "HitTarget_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileBluetooth",
+      "method": "HitTarget",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileBluetooth.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileLightningBolt.cs",
+      "handler": "TryInit_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileLightningBolt",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileLightningBolt.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileLightningBolt.cs",
+      "handler": "TryInit_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileLightningBolt",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileLightningBolt.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileBanana.cs",
+      "handler": "MyFixedUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileBanana",
+      "method": "MyFixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileBanana.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileBanana.cs",
+      "handler": "MyFixedUpdate_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "ProjectileBanana",
+      "method": "MyFixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileBanana.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileCringeSword.cs",
+      "handler": "MyUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileCringeSword",
+      "method": "MyUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileCringeSword.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileCringeSword.cs",
+      "handler": "MyUpdate_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileCringeSword",
+      "method": "MyUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileCringeSword.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileCringeSword.cs",
+      "handler": "MyFixedUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileCringeSword",
+      "method": "MyFixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileCringeSword.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileCringeSword.cs",
+      "handler": "MyFixedUpdate_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileCringeSword",
+      "method": "MyFixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileCringeSword.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileCringeSword.cs",
+      "handler": "TryInit_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileCringeSword",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileCringeSword.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileCringeSword.cs",
+      "handler": "TryInit_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileCringeSword",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileCringeSword.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileScythe.cs",
+      "handler": "MyUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileScythe",
+      "method": "MyUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileScythe.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileScythe.cs",
+      "handler": "MyUpdate_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileScythe",
+      "method": "MyUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileScythe.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileScythe.cs",
+      "handler": "TryInit_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileScythe",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileScythe.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileScythe.cs",
+      "handler": "TryInit_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileScythe",
+      "method": "TryInit",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileScythe.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileScythe.cs",
+      "handler": "CheckZone_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileScythe",
+      "method": "CheckZone",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileScythe.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileScythe.cs",
+      "handler": "CheckZone_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileScythe",
+      "method": "CheckZone",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileScythe.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileMines.cs",
+      "handler": "MyFixedUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileMines",
+      "method": "MyFixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileMines.cs"
+      ]
+    },
+    {
+      "patch": "Projectiles/ProjectileMines.cs",
+      "handler": "Explode_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "ProjectileMines",
+      "method": "Explode",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileMines.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/WeaponHitAttribution.cs",
+      "handler": "GetDamageContainer_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "WeaponUtility",
+      "method": "GetDamageContainer",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/WeaponHitAttribution.cs",
+      "handler": "Damage_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Enemy",
+      "method": "Damage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/WeaponHitAttribution.cs",
+      "handler": "Damage_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "Enemy",
+      "method": "Damage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyManager.cs",
+      "handler": "SpawnEnemy_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemyManager",
+      "method": "SpawnEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Managers/EnemyManager.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyManager.cs",
+      "handler": "SpawnEnemy_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "EnemyManager",
+      "method": "SpawnEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Managers/EnemyManager.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyManager.cs",
+      "handler": "SpawnBoss_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemyManager",
+      "method": "SpawnBoss",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Managers/EnemyManager.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyManager.cs",
+      "handler": "GetNumMaxEnemies",
+      "kind": "HarmonyPostfix",
+      "type": "EnemyManager",
+      "method": "GetNumMaxEnemies",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Managers/EnemyManager.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyManager.cs",
+      "handler": "Coffin_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractableCoffin",
+      "method": "Interact",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableCoffin.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyManager.cs",
+      "handler": "Coffin_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "InteractableCoffin",
+      "method": "Interact",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableCoffin.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyManager.cs",
+      "handler": "DesertGrave_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractableDesertGrave",
+      "method": "SpawnEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableDesertGrave.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyManager.cs",
+      "handler": "DesertGrave_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "InteractableDesertGrave",
+      "method": "SpawnEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableDesertGrave.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyManager.cs",
+      "handler": "CharacterFight_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractableCharacterFight",
+      "method": "SpawnEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableCharacterFight.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyManager.cs",
+      "handler": "CharacterFight_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "InteractableCharacterFight",
+      "method": "SpawnEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableCharacterFight.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyManager.cs",
+      "handler": "SkeletonKingStatue_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "InteractableSkeletonKingStatue",
+      "method": "SpawnEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableSkeletonKingStatue.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyManager.cs",
+      "handler": "SkeletonKingStatue_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "InteractableSkeletonKingStatue",
+      "method": "SpawnEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/InteractableSkeletonKingStatue.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyManager.cs",
+      "handler": "GraveyardBossRoom_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "GraveyardBossRoom",
+      "method": "CheckSpawnBoss",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/GraveyardBossRoom.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyManager.cs",
+      "handler": "GraveyardBossRoom_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "GraveyardBossRoom",
+      "method": "CheckSpawnBoss",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/GraveyardBossRoom.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "init_PostFix",
+      "kind": "HarmonyPostfix",
+      "type": "Enemy",
+      "method": "InitEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "EnemyDied_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "DamageContainer",
+      "method": "EnemyDied",
+      "outcome": "method not declared on matching source type",
+      "candidateFiles": []
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "EnemyDied_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "DamageContainer",
+      "method": "EnemyDied",
+      "outcome": "method not declared on matching source type",
+      "candidateFiles": []
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "EnemyDiedWithoutDc_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Enemy",
+      "method": "EnemyDied",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "EnemyDiedWithoutDc_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "Enemy",
+      "method": "EnemyDied",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "Damage_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Enemy",
+      "method": "Damage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "Damage_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "Enemy",
+      "method": "Damage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "TeleportToPlayer_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Enemy",
+      "method": "TeleportToPlayer",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "StartTeleporting_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Enemy",
+      "method": "StartTeleporting",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "TryTeleport_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Enemy",
+      "method": "TryTeleport",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "Heal_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Enemy",
+      "method": "Heal",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "IsRunningFromPlayer_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Enemy",
+      "method": "IsRunningFromPlayer",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "IsStationary_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Enemy",
+      "method": "IsStationary",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "MyUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Enemy",
+      "method": "MyUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "MyFixedUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Enemy",
+      "method": "MyFixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "EnemyDied_Cleanup",
+      "kind": "HarmonyPostfix",
+      "type": "DamageContainer",
+      "method": "EnemyDied",
+      "outcome": "method not declared on matching source type",
+      "candidateFiles": []
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "ReleaseToPool_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "Enemy",
+      "method": "ReleaseToPool",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "TryDespawn_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Enemy",
+      "method": "TryDespawn",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/Enemy.cs",
+      "handler": "SetSwarmMultiplierHp_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "Enemy",
+      "method": "SetSwarmMultiplierHp",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyStats.cs",
+      "handler": "GetHpPostfix",
+      "kind": "HarmonyPostfix",
+      "type": "EnemyStats",
+      "method": "GetHp",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory/Stats/EnemyStats.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyStats.cs",
+      "handler": "GetDamagePostfix",
+      "kind": "HarmonyPostfix",
+      "type": "EnemyStats",
+      "method": "GetDamage",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory/Stats/EnemyStats.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/DebuffAttribution.cs",
+      "handler": "AddDebuff_Postfix",
+      "kind": "HarmonyPostfix",
+      "type": "Enemy",
+      "method": "AddDebuff",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/DebuffAttribution.cs",
+      "handler": "Tick_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemyDebuff",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/EnemyDebuffs/EnemyDebuff.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/DebuffAttribution.cs",
+      "handler": "Tick_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "EnemyDebuff",
+      "method": "Tick",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/EnemyDebuffs/EnemyDebuff.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/DebuffAttribution.cs",
+      "handler": "OnRemove_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Assets.Scripts.Game.Combat.EnemyDebuffs.Implementations.DebuffBloodmark",
+      "method": "OnRemove",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/EnemyDebuffs/Implementations/DebuffBloodmark.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/DebuffAttribution.cs",
+      "handler": "OnRemove_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "Assets.Scripts.Game.Combat.EnemyDebuffs.Implementations.DebuffBloodmark",
+      "method": "OnRemove",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/EnemyDebuffs/Implementations/DebuffBloodmark.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/DebuffAttribution.cs",
+      "handler": "AddStacks_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Assets.Scripts.Game.Combat.EnemyDebuffs.Implementations.DebuffBloodmark",
+      "method": "AddStacks",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/EnemyDebuffs/Implementations/DebuffBloodmark.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/DebuffAttribution.cs",
+      "handler": "AddStacks_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "Assets.Scripts.Game.Combat.EnemyDebuffs.Implementations.DebuffBloodmark",
+      "method": "AddStacks",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/EnemyDebuffs/Implementations/DebuffBloodmark.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyMovementRb.cs",
+      "handler": "GetTargetPosition_PostFix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemyMovementRb",
+      "method": "GetTargetPosition",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Actors/Enemies/EnemyMovementRb.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyMovementRb.cs",
+      "handler": "FindNextPosition_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemyMovementRb",
+      "method": "FindNextPosition",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Actors/Enemies/EnemyMovementRb.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyMovementRb.cs",
+      "handler": "MyFixedUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemyMovementRb",
+      "method": "MyFixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Actors/Enemies/EnemyMovementRb.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyMovementRb.cs",
+      "handler": "TryClimbWall_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemyMovementRb",
+      "method": "TryClimbWall",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Actors/Enemies/EnemyMovementRb.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyMovementRb.cs",
+      "handler": "CheckGrounded_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemyMovementRb",
+      "method": "CheckGrounded",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Actors/Enemies/EnemyMovementRb.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyMovementRb.cs",
+      "handler": "DashStart_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemyMovementRb",
+      "method": "DashStart",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Actors/Enemies/EnemyMovementRb.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyMovementRb.cs",
+      "handler": "StartMovement_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "EnemyMovementRb",
+      "method": "StartMovement",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Actors/Enemies/EnemyMovementRb.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyDamageWhilePaused.cs",
+      "handler": "DamageFromPlayerWeapon_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Enemy",
+      "method": "DamageFromPlayerWeapon",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyDamageWhilePaused.cs",
+      "handler": "DamageFromPlayerOther_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Enemy",
+      "method": "DamageFromPlayerOther",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "Enemies/EnemyDamageWhilePaused.cs",
+      "handler": "DamageExternal_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "Enemy",
+      "method": "DamageExternal",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Actors/Enemies/Enemy.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/LaserBeamAttack.cs",
+      "handler": "FixedUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "LaserBeamAttack",
+      "method": "Update",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LaserBeamAttack.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/LaserBeamAttack.cs",
+      "handler": "FixedUpdate_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "LaserBeamAttack",
+      "method": "Update",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LaserBeamAttack.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/LaserBeamAttack.cs",
+      "handler": "HitEnemy_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "LaserBeamAttack",
+      "method": "HitEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LaserBeamAttack.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/ProjectileDragonBreath.cs",
+      "handler": "Prefix_Update",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileDragonsBreath",
+      "method": "Update",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileDragonsBreath.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/ProjectileDragonBreath.cs",
+      "handler": "Finalizer_Update",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileDragonsBreath",
+      "method": "Update",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileDragonsBreath.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/AegisAttack.cs",
+      "handler": "FixedUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "AegisAttack",
+      "method": "FixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Game/Combat/ConstantAttacks/AegisAttack.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/CombatAura.cs",
+      "handler": "FixedUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "CombatAura",
+      "method": "FixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/CombatAura.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/CombatAura.cs",
+      "handler": "FixedUpdate_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "CombatAura",
+      "method": "FixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/CombatAura.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/RemoteAttackAttribution.cs",
+      "handler": "HitEnemy_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "RotatingProjectiles",
+      "method": "HitEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/RotatingProjectiles.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/RemoteAttackAttribution.cs",
+      "handler": "HitEnemy_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "RotatingProjectiles",
+      "method": "HitEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/RotatingProjectiles.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/RemoteAttackAttribution.cs",
+      "handler": "FixedUpdate_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "IceAura",
+      "method": "FixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/IceAura.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/RemoteAttackAttribution.cs",
+      "handler": "FixedUpdate_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "IceAura",
+      "method": "FixedUpdate",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/IceAura.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/RemoteAttackAttribution.cs",
+      "handler": "HitEnemy_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "ProjectileDragonsBreath",
+      "method": "HitEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileDragonsBreath.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/RemoteAttackAttribution.cs",
+      "handler": "HitEnemy_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "ProjectileDragonsBreath",
+      "method": "HitEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/ProjectileDragonsBreath.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/RemoteAttackAttribution.cs",
+      "handler": "HitEnemy_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "LaserBeamAttack",
+      "method": "HitEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LaserBeamAttack.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/RemoteAttackAttribution.cs",
+      "handler": "HitEnemy_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "LaserBeamAttack",
+      "method": "HitEnemy",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LaserBeamAttack.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/RemoteAttackAttribution.cs",
+      "handler": "StopLaser_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "LaserBeamAttack",
+      "method": "StopLaser",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LaserBeamAttack.cs"
+      ]
+    },
+    {
+      "patch": "ConstantAttacks/RemoteAttackAttribution.cs",
+      "handler": "StopLaser_Finalizer",
+      "kind": "HarmonyFinalizer",
+      "type": "LaserBeamAttack",
+      "method": "StopLaser",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/LaserBeamAttack.cs"
+      ]
+    },
+    {
+      "patch": "Passives/PassiveAbilityBullseye.cs",
+      "handler": "OnEnemySpawned_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "PassiveAbilityBullseye",
+      "method": "OnEnemySpawned",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/Assets/Scripts/Inventory__Items__Pickups/AbilitiesPassive/Implementations/PassiveAbilityBullseye.cs"
+      ]
+    },
+    {
+      "patch": "BossOrb/BossOrbBleed.cs",
+      "handler": "FloatMovement_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "BossOrbBleed",
+      "method": "FloatMovement",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/BossOrbBleed.cs"
+      ]
+    },
+    {
+      "patch": "BossOrb/BossOrbFollowing.cs",
+      "handler": "FloatMovement_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "BossOrb",
+      "method": "FloatMovement",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/BossOrb.cs"
+      ]
+    },
+    {
+      "patch": "BossOrb/BossOrbShooty.cs",
+      "handler": "FloatMovement_Prefix",
+      "kind": "HarmonyPrefix",
+      "type": "BossOrbShooty",
+      "method": "FloatMovement",
+      "outcome": "name match (signature unverified)",
+      "candidateFiles": [
+        "Assembly-CSharp/BossOrbShooty.cs"
+      ]
+    }
+  ]
+}

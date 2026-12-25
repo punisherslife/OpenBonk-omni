@@ -1,0 +1,3 @@
+Preserved all 270 original source hashes; prepared transport-only bootstrap copy.
+Verified 11 core gameplay/synchronization files remain byte-for-byte unchanged.
+Android compile intentionally blocked: real hook migration and Unity/device verification not complete.

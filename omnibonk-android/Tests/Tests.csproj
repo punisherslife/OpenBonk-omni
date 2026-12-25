@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable></PropertyGroup>
+  <!-- Exercise exactly the netstandard2.1 binaries intended for Unity, not a net8 build of their code. -->
+  <ItemGroup>
+    <Reference Include="OmniBonk.Direct"><HintPath>../Direct/bin/Release/netstandard2.1/OmniBonk.Direct.dll</HintPath></Reference>
+    <Reference Include="OmniBonk.Common"><HintPath>../Direct/bin/Release/netstandard2.1/OmniBonk.Common.dll</HintPath></Reference>
+    <Reference Include="LiteNetLib"><HintPath>../Direct/bin/Release/netstandard2.1/LiteNetLib.dll</HintPath></Reference>
+    <Reference Include="MemoryPack.Core"><HintPath>../Direct/bin/Release/netstandard2.1/MemoryPack.Core.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

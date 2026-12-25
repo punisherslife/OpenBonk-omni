@@ -1,0 +1,17 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+	  <TargetFrameworks>netstandard2.1;net8.0</TargetFrameworks>
+	  <LangVersion>latest</LangVersion>
+	  <AssemblyName>OmniBonk.Common</AssemblyName>
+	  <RootNamespace>OmniBonk.Common</RootNamespace>
+	  <ImplicitUsings>enable</ImplicitUsings>
+	  <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	  <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="MemoryPack" Version="1.21.4" />
+	</ItemGroup>
+
+</Project>

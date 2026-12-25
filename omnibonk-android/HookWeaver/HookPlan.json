@@ -1,0 +1,2997 @@
+{
+  "stats": {
+    "handlerCount": 521,
+    "sourceCandidates": 376,
+    "candidateMethods": 281,
+    "candidateFiles": 155,
+    "needsManualReview": 145
+  },
+  "warning": "Candidate wrappers only, no game compile, patch precedence/access/API compatibility not validated. Missing hook groups must be completed before enabling.",
+  "rows": [
+    {
+      "handler": "OmniBonk.Patches.RigidBodyPatches.Get_position_PostFix",
+      "target": "Rigidbody.get_position",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.WeaponAttackPatches.SuccessfullySpawnedProjectile_Postfix",
+      "target": "WeaponAttack.SuccessfullySpawnedProjectile",
+      "status": "manual-ambiguous or mismatched signature",
+      "candidateCount": 1
+    },
+    {
+      "handler": "OmniBonk.Patches.Unity.UnityComponentPatches.get_transform_Prefix",
+      "target": "Component.get_transform",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.Unity.TransformPatches.get_position_Prefix",
+      "target": "Transform.get_position",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.Unity.TransformPatches.get_rotation_Prefix",
+      "target": "Transform.get_rotation",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.Unity.UnityObjectPatches.Instantiate_Postfix",
+      "target": "UnityEngine.Object.Instantiate",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.Unity.UnityObjectPatches.Instantiate_Prefix",
+      "target": "UnityEngine.Object.Instantiate",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.Unity.UnityObjectPatches.Instantiate_Postfix",
+      "target": "UnityEngine.Object.Instantiate",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.Unity.UnityObjectPatches.Destroy_Postfix",
+      "target": "UnityEngine.Object.Destroy",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.Unity.UnityLocalizedStringPatches.GetLocalizedString_Prefix",
+      "target": "LocalizedString.GetLocalizedString",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.Unity.UnityLocalizedStringPatches.GetLocalizedString_WithArgs_Prefix",
+      "target": "LocalizedString.GetLocalizedString",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.MapGeneration.MapGenerationFinalBossPatches.MoveNext_Postfix",
+      "target": "_GenerateMap_d__15.MoveNext",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.MapGeneration.RsgControllerGenerateMapPatches.MoveNext_Postfix",
+      "target": "RsgController._GenerateMap_d__41.MoveNext",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.MapGeneration.MapGenerationControllerGenMapPatches.MoveNext_Prefix",
+      "target": "_GenerateMap_d__39.MoveNext",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.MapGeneration.MapGenerationControllerGenMapPatches.MoveNext_Postfix",
+      "target": "_GenerateMap_d__39.MoveNext",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttack.EnemySpecialAttackHitscanMultiplePatches.MoveNext_Prefix",
+      "target": "_DoAttack_d__7.MoveNext",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttack.EnemySpecialAttackHitscanMultiplePatches.MoveNext_Finalizer",
+      "target": "_DoAttack_d__7.MoveNext",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttack.EnemySpecialAttackManyRandomPatches.MoveNext_Prefix",
+      "target": "_DoAttack_d__8.MoveNext",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttack.EnemySpecialAttackManyRandomPatches.MoveNext_Finalizer",
+      "target": "_DoAttack_d__8.MoveNext",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttack.EnemySpecialAttackFollowingPatches.MoveNext_Prefix",
+      "target": "_DoAttack_d__5.MoveNext",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttack.EnemySpecialAttackFollowingPatches.MoveNext_Finalizer",
+      "target": "_DoAttack_d__5.MoveNext",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttack.EnemySpecialAttackPrefabMultiPatches.MoveNext_Prefix",
+      "target": "_DoAttack_d__7.MoveNext",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttack.EnemySpecialAttackPrefabMultiPatches.MoveNext_Finalizer",
+      "target": "_DoAttack_d__7.MoveNext",
+      "status": "manual-runtime/coroutine target"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.WeaponHitAttributionScopePatches.Damage_Prefix",
+      "target": "Enemy.Damage",
+      "status": "manual-ambiguous or mismatched signature",
+      "candidateCount": 1
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.Damage_Prefix",
+      "target": "Enemy.Damage",
+      "status": "manual-ambiguous or mismatched signature",
+      "candidateCount": 1
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.Damage_Postfix",
+      "target": "Enemy.Damage",
+      "status": "manual-ambiguous or mismatched signature",
+      "candidateCount": 1
+    },
+    {
+      "handler": "OmniBonk.Patches.StealWeaponWuiPatches.Update_Prefix",
+      "target": "StealWeaponWui.Update",
+      "status": "candidate-direct original-call wrapper",
+      "source": "StealWeaponWui.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.StealWeaponWuiPatches.Update_Finalizer",
+      "target": "StealWeaponWui.Update",
+      "status": "candidate-direct original-call wrapper",
+      "source": "StealWeaponWui.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.LeaderBoardsPatches.UploadScore_Prefix",
+      "target": "Leaderboards.UploadScore",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Steam/Leaderboards.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.DetectInteractablesPatches.TryInteract_Prefix",
+      "target": "DetectInteractables.TryInteract",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Interactables/DetectInteractables.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.DesertStormPatches.FadeIn_Postfix",
+      "target": "DesertStorm.FadeIn",
+      "status": "candidate-direct original-call wrapper",
+      "source": "DesertStorm.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.DesertStormPatches.FadeIn_Postfix",
+      "target": "DesertStorm.FadeIn",
+      "status": "candidate-direct original-call wrapper",
+      "source": "DesertStorm.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.DesertStormPatches.FadeOut_Prefix",
+      "target": "DesertStorm.FadeOut",
+      "status": "candidate-direct original-call wrapper",
+      "source": "DesertStorm.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.DesertStormPatches.FadeOut_Postfix",
+      "target": "DesertStorm.FadeOut",
+      "status": "candidate-direct original-call wrapper",
+      "source": "DesertStorm.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PlayerMovementPatches.TeleportPlayerBackToBounds_Prefix",
+      "target": "PlayerMovement.TeleportPlayerBackToBounds",
+      "status": "candidate-direct original-call wrapper",
+      "source": "PlayerMovement.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PlayerMovementPatches.MovementTick_Prefix",
+      "target": "PlayerMovement.MovementTick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "PlayerMovement.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.MoneyUtilityPatches.OnEnemyDied_Prefix",
+      "target": "MoneyUtility.OnEnemyDied",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/GoldAndMoney/MoneyUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SaveManagerPatches.SaveGame_Prefix",
+      "target": "SaveManager.SaveStats",
+      "status": "candidate-direct original-call wrapper",
+      "source": "SaveManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SaveManagerPatches.SaveProgression_Prefix",
+      "target": "SaveManager.SaveProgression",
+      "status": "candidate-direct original-call wrapper",
+      "source": "SaveManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SaveManagerPatches.SaveConfig_Prefix",
+      "target": "SaveManager.SaveConfig",
+      "status": "candidate-direct original-call wrapper",
+      "source": "SaveManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SaveManagerPatches.SaveTemp_Prefix",
+      "target": "SaveManager.SaveTemp",
+      "status": "candidate-direct original-call wrapper",
+      "source": "SaveManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PlayerHealthPatches.PlayerDied_Postfix",
+      "target": "PlayerHealth.PlayerDied",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/PlayerHealth.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PlayerHealthPatches.Tick_Prefix",
+      "target": "PlayerHealth.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/PlayerHealth.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EncounterWindowPatches.PopReward_Prefix",
+      "target": "EncounterWindows.PopReward",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/UI/InGame/Levelup/EncounterWindows.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EncounterWindowPatches.PopReward_Postfix",
+      "target": "EncounterWindows.PopReward",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/UI/InGame/Levelup/EncounterWindows.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EncounterWindowPatches.AddEncounter_Prefix",
+      "target": "EncounterWindows.AddEncounter",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/UI/InGame/Levelup/EncounterWindows.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EncounterWindowPatches.LateUpdate_Prefix",
+      "target": "EncounterWindows.LateUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/UI/InGame/Levelup/EncounterWindows.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EncounterWindowPatches.RewardFinished_Prefix",
+      "target": "EncounterWindows.RewardFinished",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/UI/InGame/Levelup/EncounterWindows.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.MapControllerPatches.StartNewMap_Prefix",
+      "target": "MapController.StartNewMap",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.MapControllerPatches.StartNewMap",
+      "target": "MapController.StartNewMap",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.EndlessStageLoadPatches.StartNewMap_Prefix",
+      "target": "MapController.StartNewMap",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.EndlessStageLoadPatches.StartNewMap_Finalizer",
+      "target": "MapController.StartNewMap",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.MapControllerPatches.RestartRun_Prefix",
+      "target": "MapController.RestartRun",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Managers/MapController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpawnInteractablesPatches.SpawnChests_Prefix",
+      "target": "SpawnInteractables.SpawnChests",
+      "status": "candidate-direct original-call wrapper",
+      "source": "SpawnInteractables.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpawnInteractablesPatches.SpawnChests_Postfix",
+      "target": "SpawnInteractables.SpawnChests",
+      "status": "candidate-direct original-call wrapper",
+      "source": "SpawnInteractables.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpawnInteractablesPatches.SpawnRails_Prefix",
+      "target": "SpawnInteractables.SpawnRails",
+      "status": "candidate-direct original-call wrapper",
+      "source": "SpawnInteractables.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpawnInteractablesPatches.SpawnRails_Postfix",
+      "target": "SpawnInteractables.SpawnRails",
+      "status": "candidate-direct original-call wrapper",
+      "source": "SpawnInteractables.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpawnInteractablesPatches.SpawnShrines_Prefix",
+      "target": "SpawnInteractables.SpawnShrines",
+      "status": "candidate-direct original-call wrapper",
+      "source": "SpawnInteractables.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpawnInteractablesPatches.SpawnShrines_Postfix",
+      "target": "SpawnInteractables.SpawnShrines",
+      "status": "candidate-direct original-call wrapper",
+      "source": "SpawnInteractables.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.MainMenuPatches.Start_Postfix",
+      "target": "MainMenu.Start",
+      "status": "manual-native Android main menu replaces PC lobby UI"
+    },
+    {
+      "handler": "OmniBonk.Patches.MainMenuPatches.GoToMapSelection_Prefix",
+      "target": "MainMenu.GoToMapSelection",
+      "status": "candidate-direct original-call wrapper",
+      "source": "MainMenu.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.MainMenuPatches.GoToMenu_Postfix",
+      "target": "MainMenu.GoToMenu",
+      "status": "manual-native Android main menu replaces PC lobby UI"
+    },
+    {
+      "handler": "OmniBonk.Patches.GraveyardBossRoomPatches.Activate_Prefix",
+      "target": "GraveyardBossRoom.Activate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "GraveyardBossRoom.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.GraveyardBossRoomPatches.CheckSpawnBoss_Prefix",
+      "target": "GraveyardBossRoom.CheckSpawnBoss",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.ObjectBossSpawns.GraveyardBossRoom_Prefix",
+      "target": "GraveyardBossRoom.CheckSpawnBoss",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.ObjectBossSpawns.GraveyardBossRoom_Finalizer",
+      "target": "GraveyardBossRoom.CheckSpawnBoss",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.ReturnWeaponWuiPatches.Update_Prefix",
+      "target": "ReturnWeaponWui.Update",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ReturnWeaponWui.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ReturnWeaponWuiPatches.Update_Finalizer",
+      "target": "ReturnWeaponWui.Update",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ReturnWeaponWui.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.TomeInventoryPatches.AddTome_Postfix",
+      "target": "TomeInventory.AddTome",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/TomeInventory.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Inventories.TomeInventoryPatches.AddTome_Prefix",
+      "target": "TomeInventory.AddTome",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/TomeInventory.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.GameManagerPatches.GetPlayerInventory_Prefix",
+      "target": "GameManager.GetPlayerInventory",
+      "status": "candidate-direct original-call wrapper",
+      "source": "GameManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.GameManagerPatches.StartDungeon_Prefix",
+      "target": "GameManager.StartDungeon",
+      "status": "candidate-direct original-call wrapper",
+      "source": "GameManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.GameManagerPatches.StopDungeon_Prefix",
+      "target": "GameManager.StopDungeon",
+      "status": "candidate-direct original-call wrapper",
+      "source": "GameManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.GameManagerPatches.Update_Prefix",
+      "target": "GameManager.Update",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.EndlessGraveyardArrivalPatches.Update_Postfix",
+      "target": "GameManager.Update",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.EnemyHitEffectPatches.EnemyHitEffect_Prefix",
+      "target": "EffectManager.EnemyHitEffect",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemHitSparkPatches.WeaponOverload_Prefix",
+      "target": "EffectManager.EnemyHitEffect",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemHitSparkPatches.WeaponOverload_Finalizer",
+      "target": "EffectManager.EnemyHitEffect",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.AegisHitEffectScopePatches.FixedUpdate_Prefix",
+      "target": "AegisAttack.FixedUpdate",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.AegisHitEffectScopePatches.FixedUpdate_Finalizer",
+      "target": "AegisAttack.FixedUpdate",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.AegisAttackPatches.FixedUpdate_Prefix",
+      "target": "AegisAttack.FixedUpdate",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.LaserHitEffectScopePatches.HitEnemy_Prefix",
+      "target": "LaserBeamAttack.HitEnemy",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.LaserHitEffectScopePatches.HitEnemy_Finalizer",
+      "target": "LaserBeamAttack.HitEnemy",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.LaserBeamAttackPatches.HitEnemy_Prefix",
+      "target": "LaserBeamAttack.HitEnemy",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.LaserBeamAttributionPatches.HitEnemy_Prefix",
+      "target": "LaserBeamAttack.HitEnemy",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.LaserBeamAttributionPatches.HitEnemy_Finalizer",
+      "target": "LaserBeamAttack.HitEnemy",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.LaserHitEffectScopePatches.StopLaser_Prefix",
+      "target": "LaserBeamAttack.StopLaser",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.LaserHitEffectScopePatches.StopLaser_Finalizer",
+      "target": "LaserBeamAttack.StopLaser",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.LaserBeamAttributionPatches.StopLaser_Prefix",
+      "target": "LaserBeamAttack.StopLaser",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.LaserBeamAttributionPatches.StopLaser_Finalizer",
+      "target": "LaserBeamAttack.StopLaser",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.VersionNumberPatches.Start_Postfix",
+      "target": "VersionNumber.Start",
+      "status": "candidate-direct original-call wrapper",
+      "source": "VersionNumber.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.VersionNumberPatches.Refresh_Postfix",
+      "target": "VersionNumber.Refresh",
+      "status": "candidate-direct original-call wrapper",
+      "source": "VersionNumber.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.RarityPatches.GetShadyGuyRarity_Postfix",
+      "target": "Rarity.GetShadyGuyRarity",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Rarity.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EndlessStageLoadPatches.LoadNextStage_Prefix",
+      "target": "MapController.LoadNextStage",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Managers/MapController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EndlessStageLoadPatches.LoadFinalStage_Prefix",
+      "target": "MapController.LoadFinalStage",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Managers/MapController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EndlessPortalPatches.CanSpawnPortal_Postfix",
+      "target": "InteractableBossSpawner.CanSpawnPortal",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableBossSpawner.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EndlessFinalPortalPatches.Interact_Prefix",
+      "target": "InteractablePortalFinal.Interact",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractablePortalFinal.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EndlessGraveyardArrivalPatches.StartPortal_Prefix",
+      "target": "SpawnPlayerPortal.StartPortal",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpawnPlayerPortalPatches.StartPortal_Prefix",
+      "target": "SpawnPlayerPortal.StartPortal",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.EndlessGraveyardArrivalPatches.BossRoomUpdate_Prefix",
+      "target": "GraveyardBossRoom.Update",
+      "status": "candidate-direct original-call wrapper",
+      "source": "GraveyardBossRoom.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EndlessGraveyardExitPatches.CryptLeave_Prefix",
+      "target": "InteractableCryptLeave.Interact",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableCryptLeave.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EndlessGraveyardExitPatches.KeyDoor_Prefix",
+      "target": "InteractableCrypt.Interact",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableCrypt.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EndlessGraveyardExitPatches.GhostBossLeave_Prefix",
+      "target": "InteractableGhostBossLeave.Interact",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableGhostBossLeave.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EndlessRunContinuityPatches.Start_Prefix",
+      "target": "GameManager.Start",
+      "status": "candidate-direct original-call wrapper",
+      "source": "GameManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EndlessRunContinuityPatches.Start_Finalizer",
+      "target": "GameManager.Start",
+      "status": "candidate-direct original-call wrapper",
+      "source": "GameManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EndlessRunContinuityPatches.IsFirstStage_Postfix",
+      "target": "MapController.IsFirstStage",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Managers/MapController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.DeathStatsUiPatches.Start_Postfix",
+      "target": "DeathStatsUi.Start",
+      "status": "candidate-direct original-call wrapper",
+      "source": "DeathStatsUi.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PickupOrbPatches.OnCollisionEnter_Prefix",
+      "target": "PickupOrb.OnCollisionEnter",
+      "status": "candidate-direct original-call wrapper",
+      "source": "PickupOrb.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PickupOrbPatches.OnCollisionEnter_Postfix",
+      "target": "PickupOrb.OnCollisionEnter",
+      "status": "candidate-direct original-call wrapper",
+      "source": "PickupOrb.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SkinSelectionPatches.OnSkinSelected_Postfix",
+      "target": "SkinSelection.OnSkinHover",
+      "status": "candidate-direct original-call wrapper",
+      "source": "SkinSelection.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.UiFocusManagerPatches.Update_Prefix",
+      "target": "UiFocusManager.Update",
+      "status": "candidate-direct original-call wrapper",
+      "source": "UiFocusManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.WindowManagerPatches.WindowOpened_Postfix",
+      "target": "WindowManager.WindowOpened",
+      "status": "candidate-direct original-call wrapper",
+      "source": "WindowManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.WindowManagerPatches.WindowClosed_Postfix",
+      "target": "WindowManager.WindowClosed",
+      "status": "candidate-direct original-call wrapper",
+      "source": "WindowManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.WindowManagerPatches.Update_Postix",
+      "target": "WindowManager.Update",
+      "status": "candidate-direct original-call wrapper",
+      "source": "WindowManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.TrackStatsPatches.OnEnemyDied_Prefix",
+      "target": "TrackStats.OnEnemyDied",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Saves___Serialization/Progression/Stats/TrackStats.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.WeaponAttackPatches.SpawnProjectile_Prefix",
+      "target": "WeaponAttack.SpawnProjectile",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/Attacks/WeaponAttack.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.WeaponAttackPatches.SpawnProjectile_Finalizer",
+      "target": "WeaponAttack.SpawnProjectile",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/Attacks/WeaponAttack.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.NoProjectileCapPatches.SetAttack_Postfix",
+      "target": "WeaponAttack.SetAttack",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/Attacks/WeaponAttack.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.CharacterMenuPatches.TryInit_Postfix",
+      "target": "CharacterMenu.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "CharacterMenu.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PoolManagerPatches.GetAttack_Postfix",
+      "target": "PoolManager.GetAttack",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Objects/Pooling/PoolManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PickupManagerPatches.SpawnPickup_Prefix",
+      "target": "PickupManager.SpawnPickup",
+      "status": "candidate-direct original-call wrapper",
+      "source": "PickupManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PickupManagerPatches.SpawnPickup_Postfix",
+      "target": "PickupManager.SpawnPickup",
+      "status": "candidate-direct original-call wrapper",
+      "source": "PickupManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PickupManagerPatches.PickupAllXp_Postfix",
+      "target": "PickupManager.PickupAllXp",
+      "status": "candidate-direct original-call wrapper",
+      "source": "PickupManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ChallengeSummonerPatches.SpendCredits_Prefix",
+      "target": "ChallengeSummoner.SpendCredits",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Spawning/New/Summoners/ChallengeSummoner.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EffectManagerPatches.CheckChestSpawn_Prefix",
+      "target": "EffectManager.CheckChestSpawn",
+      "status": "candidate-direct original-call wrapper",
+      "source": "EffectManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EffectManagerPatches.SpawnPickupOrb_Prefix",
+      "target": "EffectManager.SpawnPickupOrb",
+      "status": "candidate-direct original-call wrapper",
+      "source": "EffectManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EffectManagerPatches.SpawnPickupOrb_Postfix",
+      "target": "EffectManager.SpawnPickupOrb",
+      "status": "candidate-direct original-call wrapper",
+      "source": "EffectManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EffectManagerPatches.ExploderEnemy_Prefix",
+      "target": "EffectManager.ExploderEnemy",
+      "status": "candidate-direct original-call wrapper",
+      "source": "EffectManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EffectManagerPatches.ExploderEnemy_Postfix",
+      "target": "EffectManager.ExploderEnemy",
+      "status": "candidate-direct original-call wrapper",
+      "source": "EffectManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EffectManagerPatches.OnMapGenerationComplete_Prefix",
+      "target": "EffectManager.OnMapGenerationComplete",
+      "status": "candidate-direct original-call wrapper",
+      "source": "EffectManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EffectManagerPatches.SpawnTornadoes_Prefix",
+      "target": "EffectManager.SpawnTornadoes",
+      "status": "candidate-direct original-call wrapper",
+      "source": "EffectManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EffectManagerPatches.SpawnTornadoes_Postfix",
+      "target": "EffectManager.SpawnTornadoes",
+      "status": "candidate-direct original-call wrapper",
+      "source": "EffectManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EffectManagerPatches.SpawnTumbleWeeds_Prefix",
+      "target": "EffectManager.SpawnTumbleWeeds",
+      "status": "candidate-direct original-call wrapper",
+      "source": "EffectManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.MyTimePatches.Pause_Postfix",
+      "target": "MyTime.Pause",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Utility/MyTime.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.FullMapPatches.FixedUpdate_Postfix",
+      "target": "FullMap.FixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "FullMap.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ChargeShrinePatches.OnTriggerEnter_Prefix",
+      "target": "ChargeShrine.OnTriggerEnter",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ChargeShrine.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ChargeShrinePatches.Complete_Prefix",
+      "target": "ChargeShrine.Complete",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ChargeShrine.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ChargeShrinePatches.Complete_Postfix",
+      "target": "ChargeShrine.Complete",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ChargeShrine.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ChargeShrinePatches.OnTriggerExit_Prefix",
+      "target": "ChargeShrine.OnTriggerExit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ChargeShrine.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpawnPositionsPatches.GetEnemySpawnPosition_Prefix",
+      "target": "SpawnPositions.GetEnemySpawnPosition",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Spawning/SpawnPositions.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.BossPylonPatches.OnTriggerEnter_Prefix",
+      "target": "BossPylon.OnTriggerEnter",
+      "status": "candidate-direct original-call wrapper",
+      "source": "BossPylon.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.BossPylonPatches.OnTriggerExit_Prefix",
+      "target": "BossPylon.OnTriggerExit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "BossPylon.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.RunEndReportPatches.Start_Postfix",
+      "target": "GameOverDamageSourcesUi.Start",
+      "status": "candidate-direct original-call wrapper",
+      "source": "GameOverDamageSourcesUi.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SummonerControllerPatches.TickTimeline_Prefix",
+      "target": "SummonerController.TickTimeline",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Spawning/New/SummonerController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SummonerControllerPatches.TickTimeline_Postfix",
+      "target": "SummonerController.TickTimeline",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Spawning/New/SummonerController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.GenerateTileObjectsPatches.Generate_Prefix",
+      "target": "GenerateTileObjects.Generate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "GenerateTileObjects.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.GenerateTileObjectsPatches.Generate_Postfix",
+      "target": "GenerateTileObjects.Generate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "GenerateTileObjects.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.BossLampPatches.Awake_Postfix",
+      "target": "BossLamp.Awake",
+      "status": "candidate-direct original-call wrapper",
+      "source": "BossLamp.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.BossLampPatches.OnTriggerEnter_Prefix",
+      "target": "BossLamp.OnTriggerEnter",
+      "status": "candidate-direct original-call wrapper",
+      "source": "BossLamp.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.BossLampPatches.OnTriggerExit_Prefix",
+      "target": "BossLamp.OnTriggerExit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "BossLamp.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttackControllerPatches.UseSpecialAttack_Prefix",
+      "target": "SpecialAttackController.UseSpecialAttack",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Combat/EnemySpecialAttacks/SpecialAttackController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttackControllerPatches.UseSpecialAttack_Postfix",
+      "target": "SpecialAttackController.UseSpecialAttack",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Combat/EnemySpecialAttacks/SpecialAttackController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.WeaponUtilityPatches.LightningStrike_Postfix",
+      "target": "WeaponUtility.LightningStrike",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PlayerCameraPatches.CameraInput_Prefix",
+      "target": "PlayerCamera.CameraInput",
+      "status": "candidate-direct original-call wrapper",
+      "source": "PlayerCamera.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PlayerXpPatches.AddXp_Prefix",
+      "target": "PlayerXp.AddXp",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Inventory__Items__Pickups/Xp_and_Levels/PlayerXp.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PlayerXpPatches.AddXp_Postfix",
+      "target": "PlayerXp.AddXp",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Inventory__Items__Pickups/Xp_and_Levels/PlayerXp.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PauseUiPatches.OnEnable_Postfix",
+      "target": "PauseUi.OnEnable",
+      "status": "candidate-direct original-call wrapper",
+      "source": "PauseUi.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.LevelUpScreenPatches.ShowLevelupScreen_Postfix",
+      "target": "LevelupScreen.ShowLevelupScreen",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.LevelupScreenChoiceGuardPatches.ShowLevelupScreen_Postfix",
+      "target": "LevelupScreen.ShowLevelupScreen",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.LevelUpScreenPatches.OnClose_Postfix",
+      "target": "LevelupScreen.OnClose",
+      "status": "candidate-direct original-call wrapper",
+      "source": "LevelupScreen.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PlayerStatsNewPatches.GetStat_Prefix",
+      "target": "PlayerStatsNew.GetStat",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Stats/PlayerStatsNew.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PlayerStatsNewTeamDifficultyPatches.GetStat_Postfix",
+      "target": "PlayerStatsNew.GetStat",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Stats/PlayerStatsNew.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EnemyStatsTeamDifficultyPatches.GetHp_Prefix",
+      "target": "EnemyStats.GetHp",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.EnemyStatsTeamDifficultyPatches.GetHp_Finalizer",
+      "target": "EnemyStats.GetHp",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyStatsPatches.GetHpPostfix",
+      "target": "EnemyStats.GetHp",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.EnemyStatsTeamDifficultyPatches.GetSpeed_Prefix",
+      "target": "EnemyStats.GetSpeed",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory/Stats/EnemyStats.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EnemyStatsTeamDifficultyPatches.GetSpeed_Finalizer",
+      "target": "EnemyStats.GetSpeed",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory/Stats/EnemyStats.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EnemyStatsTeamDifficultyPatches.GetKnockbackResistance_Prefix",
+      "target": "EnemyStats.GetKnockbackResistance",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory/Stats/EnemyStats.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.EnemyStatsTeamDifficultyPatches.GetKnockbackResistance_Finalizer",
+      "target": "EnemyStats.GetKnockbackResistance",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory/Stats/EnemyStats.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.CombatScalingTeamDifficultyPatches.GetStageHpMultiplier_Prefix",
+      "target": "CombatScaling.GetStageHpMultiplier",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Combat/CombatScaling.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.CombatScalingTeamDifficultyPatches.GetStageHpMultiplier_Finalizer",
+      "target": "CombatScaling.GetStageHpMultiplier",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Combat/CombatScaling.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.BaseSummonerTeamDifficultyPatches.GetMultiplier_Prefix",
+      "target": "BaseSummoner.GetMultiplier",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Spawning/New/BaseSummoner.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.BaseSummonerTeamDifficultyPatches.GetMultiplier_Finalizer",
+      "target": "BaseSummoner.GetMultiplier",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Spawning/New/BaseSummoner.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.StageSummonerTeamDifficultyPatches.GetNumTargetEnemies_Prefix",
+      "target": "StageSummoner.GetNumTargetEnemies",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Spawning/New/Summoners/StageSummoner.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.StageSummonerTeamDifficultyPatches.GetNumTargetEnemies_Finalizer",
+      "target": "StageSummoner.GetNumTargetEnemies",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Spawning/New/Summoners/StageSummoner.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.StageSummonerTeamDifficultyPatches.GetSummonInterval_Prefix",
+      "target": "StageSummoner.GetSummonInterval",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Spawning/New/Summoners/StageSummoner.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.StageSummonerTeamDifficultyPatches.GetSummonInterval_Finalizer",
+      "target": "StageSummoner.GetSummonInterval",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Spawning/New/Summoners/StageSummoner.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SwarmSummonerTeamDifficultyPatches.GetNumTargetEnemies_Prefix",
+      "target": "SwarmSummoner.GetNumTargetEnemies",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Spawning/New/Summoners/SwarmSummoner.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SwarmSummonerTeamDifficultyPatches.GetNumTargetEnemies_Finalizer",
+      "target": "SwarmSummoner.GetNumTargetEnemies",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Spawning/New/Summoners/SwarmSummoner.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ChestOpeningPatches.OpenChest_Postfix",
+      "target": "ChestOpening.OpenChest",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ChestOpening.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ChestWindowUiPatches.Open_Prefix",
+      "target": "ChestWindowUi.Open",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ChestWindowUi.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ChestWindowUiPatches.Open_Postfix",
+      "target": "ChestWindowUi.Open",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ChestWindowUi.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ChestWindowUiPatches.OpeningFinished_Postfix",
+      "target": "ChestWindowUi.OpeningFinished",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.ChestWindowChoiceGuardPatches.OpeningFinished_Postfix",
+      "target": "ChestWindowUi.OpeningFinished",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.ChestWindowUiPatches.OnClose_Postfix",
+      "target": "ChestWindowUi.OnClose",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ChestWindowUi.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SteamStatsManagerPatches.QueueUpload_Prefix",
+      "target": "SteamStatsManager.QueueUpload",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Steam/SteamStatsManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SteamStatsManagerPatches.TryUploadStats_Prefix",
+      "target": "SteamStatsManager.TryUploadStats",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Steam/SteamStatsManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.RandomObjectPlacerPatches.RandomObjectSpawner_Prefix",
+      "target": "RandomObjectPlacer.RandomObjectSpawner",
+      "status": "candidate-direct original-call wrapper",
+      "source": "RandomObjectPlacer.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.RandomObjectPlacerPatches.RandomObjectSpawner_Postfix",
+      "target": "RandomObjectPlacer.RandomObjectSpawner",
+      "status": "candidate-direct original-call wrapper",
+      "source": "RandomObjectPlacer.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.CinematicBarsPatches.Hide_Postfix",
+      "target": "CinematicBars.Hide",
+      "status": "candidate-direct original-call wrapper",
+      "source": "CinematicBars.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.FinalFightControllerPatches.StartPylons_Postfix",
+      "target": "FinalFightController.StartPylons",
+      "status": "candidate-direct original-call wrapper",
+      "source": "FinalFightController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.FinalFightControllerPatches.StartPylons_Prefix",
+      "target": "FinalFightController.StartPylons",
+      "status": "candidate-direct original-call wrapper",
+      "source": "FinalFightController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.FinalFightControllerPatches.SpawnBoss_Prefix",
+      "target": "FinalFightController.SpawnBoss",
+      "status": "candidate-direct original-call wrapper",
+      "source": "FinalFightController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.FinalFightControllerPatches.SpecialAttacks_Prefix",
+      "target": "FinalFightController.SpecialAttacks",
+      "status": "candidate-direct original-call wrapper",
+      "source": "FinalFightController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.FinalFightControllerPatches.SpawnOrbsBleed_Prefix",
+      "target": "FinalFightController.SpawnOrbsBleed",
+      "status": "candidate-direct original-call wrapper",
+      "source": "FinalFightController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.FinalFightControllerPatches.SpawnOrbsBleed_Postfix",
+      "target": "FinalFightController.SpawnOrbsBleed",
+      "status": "candidate-direct original-call wrapper",
+      "source": "FinalFightController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.FinalFightControllerPatches.SpawnOrbsFollowing_Prefix",
+      "target": "FinalFightController.SpawnOrbsFollowing",
+      "status": "candidate-direct original-call wrapper",
+      "source": "FinalFightController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.FinalFightControllerPatches.SpawnOrbsFollowing_Postfix",
+      "target": "FinalFightController.SpawnOrbsFollowing",
+      "status": "candidate-direct original-call wrapper",
+      "source": "FinalFightController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.FinalFightControllerPatches.SpawnOrbsShooty_Prefix",
+      "target": "FinalFightController.SpawnOrbsShooty",
+      "status": "candidate-direct original-call wrapper",
+      "source": "FinalFightController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.FinalFightControllerPatches.SpawnOrbsShooty_Postfix",
+      "target": "FinalFightController.SpawnOrbsShooty",
+      "status": "candidate-direct original-call wrapper",
+      "source": "FinalFightController.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PickupPatches.ApplyPickup_Prefix",
+      "target": "Pickup.ApplyPickup",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Pickup.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PickupPatches.ApplyPickup_Postfix",
+      "target": "Pickup.ApplyPickup",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Pickup.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.PickupPatches.StartFollowingPlayer_Prefix",
+      "target": "Pickup.StartFollowingPlayer",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Pickup.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.OpenChestPatches.OnTriggerStay_Postfix",
+      "target": "OpenChest.OnTriggerStay",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Interactables/OpenChest.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.ChestAnimationSkipPatches.OpenChest_Prefix",
+      "target": "OpenChest.OnTriggerStay",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Interactables/OpenChest.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.ChestAnimationSkipPatches.OpenChest_Finalizer",
+      "target": "OpenChest.OnTriggerStay",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Interactables/OpenChest.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.LevelupScreenChoiceGuardPatches.Banish_Prefix",
+      "target": "LevelupScreen.Banish",
+      "status": "candidate-direct original-call wrapper",
+      "source": "LevelupScreen.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.LevelupScreenChoiceGuardPatches.Skip_Prefix",
+      "target": "LevelupScreen.Skip",
+      "status": "candidate-direct original-call wrapper",
+      "source": "LevelupScreen.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.LevelupScreenChoiceGuardPatches.Leave_Prefix",
+      "target": "LevelupScreen.Leave",
+      "status": "candidate-direct original-call wrapper",
+      "source": "LevelupScreen.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.UpgradeButtonChoiceGuardPatches.SelectUpgrade_Prefix",
+      "target": "UpgradeButton.SelectUpgrade",
+      "status": "manual-generated syntax rejected"
+    },
+    {
+      "handler": "OmniBonk.Patches.ChestWindowChoiceGuardPatches.TakeButton_Prefix",
+      "target": "ChestWindowUi.TakeButton",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ChestWindowUi.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ChestWindowChoiceGuardPatches.BanishButton_Prefix",
+      "target": "ChestWindowUi.BanishButton",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ChestWindowUi.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ChestWindowChoiceGuardPatches.DiscardButton_Prefix",
+      "target": "ChestWindowUi.DiscardButton",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ChestWindowUi.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.RunStatsPatches.OnEnemyDamaged_Prefix",
+      "target": "Assets.Scripts.Saves___Serialization.Progression.Stats.RunStats.OnEnemyDamaged",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Saves___Serialization/Progression/Stats/RunStats.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.TargetOfInterestPrefabPatches.Update_Prefix",
+      "target": "TargetOfInterestPrefab.SetEnemy",
+      "status": "candidate-direct original-call wrapper",
+      "source": "TargetOfInterestPrefab.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Player.MyPlayerPatches.GetFeetPosition_Prefix",
+      "target": "MyPlayer.GetFeetPosition",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Player/MyPlayer.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Player.PlayerRendererPatches.SetHat_Postfix",
+      "target": "PlayerRenderer.SetHat",
+      "status": "candidate-direct original-call wrapper",
+      "source": "PlayerRenderer.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Unity.MinimapCameraPatches.UpdateArrows_Prefix",
+      "target": "MinimapCamera.UpdateArrows",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Camera/MinimapCamera.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Unity.MinimapCameraPatches.AddArrow_Prefix",
+      "target": "MinimapCamera.AddArrow",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Camera/MinimapCamera.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Inventories.PlayerInventoryPatches.PhysicsTick_Prefix",
+      "target": "PlayerInventory.PhysicsTick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "PlayerInventory.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Inventories.PlayerInventoryPatches.ChangeGold_Postfix",
+      "target": "PlayerInventory.ChangeGold",
+      "status": "candidate-direct original-call wrapper",
+      "source": "PlayerInventory.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.WeaponInventoryPatches.AddWeapon_Post",
+      "target": "WeaponInventory.AddWeapon",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponInventory.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.WeaponInventoryPatches.Tick_Prefix",
+      "target": "WeaponInventory.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponInventory.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.WeaponInventoryPatches.ToggleWeapon_Postfix",
+      "target": "WeaponInventory.ToggleWeapon",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponInventory.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Inventories.ItemInventoryPatches.AddItem_Postfix",
+      "target": "ItemInventory.AddItem",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemInventory.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Inventories.ItemInventoryPatches.RemoveItem_Postfix",
+      "target": "ItemInventory.RemoveItem",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemInventory.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.MapGeneration.MapGeneratorPatches.GenerateMap_Prefix",
+      "target": "MapGenerator.GenerateMap",
+      "status": "candidate-direct original-call wrapper",
+      "source": "MapGenerator.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.MapGeneration.MazeHeightGeneratorPatches.GenerateHeights_Prefix",
+      "target": "MazeHeightGenerator.GenerateHeight",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/MapGeneration/ProceduralTiles/MazeHeightGenerator.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.MapGeneration.MazeHeightGeneratorPatches.GenerateHeightHein_Prefix",
+      "target": "MazeHeightGenerator.GenerateHeightHein",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/MapGeneration/ProceduralTiles/MazeHeightGenerator.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.MapGeneration.MazeHeightGeneratorPatches.GenerateHeightMe_Prefix",
+      "target": "MazeHeightGenerator.GenerateHeightMe",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/MapGeneration/ProceduralTiles/MazeHeightGenerator.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.MapGeneration.MazePatches.Generate_Prefix",
+      "target": "Maze.Generate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/MapGeneration/ProceduralTiles/Maze.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttack.EnemySpecialAttackTargetLaserPatches.FixedUpdate_Prefix",
+      "target": "EnemySpecialAttackTargetLaser.FixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "EnemySpecialAttackTargetLaser.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttack.EnemySpecialAttackTargetLaserPatches.FixedUpdate_Finalizer",
+      "target": "EnemySpecialAttackTargetLaser.FixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "EnemySpecialAttackTargetLaser.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttack.EnemySpecialAttackCactusProjectilePatches.Init_Prefix",
+      "target": "EnemySpecialAttackCactusProjectile.Init",
+      "status": "candidate-direct original-call wrapper",
+      "source": "EnemySpecialAttackCactusProjectile.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttack.EnemySpecialAttackCactusProjectilePatches.Init_Finalizer",
+      "target": "EnemySpecialAttackCactusProjectile.Init",
+      "status": "candidate-direct original-call wrapper",
+      "source": "EnemySpecialAttackCactusProjectile.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttack.EnemyProjectileMudPatches.Init_Prefix",
+      "target": "EnemyProjectileMud.Init",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Combat/EnemySpecialAttacks/EnemyProjectileMud.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttack.EnemyProjectileMudPatches.Init_Finalizer",
+      "target": "EnemyProjectileMud.Init",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Combat/EnemySpecialAttacks/EnemyProjectileMud.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttack.EnemySpecialAttackPrefabSinglePatches.Init_Prefix",
+      "target": "EnemySpecialAttackPrefabSingle.Init",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Combat/EnemySpecialAttacks/Implementations/EnemySpecialAttackPrefabSingle.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.SpecialAttack.EnemySpecialAttackPrefabSinglePatches.Init_Finalizer",
+      "target": "EnemySpecialAttackPrefabSingle.Init",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Combat/EnemySpecialAttacks/Implementations/EnemySpecialAttackPrefabSingle.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Weapons.WeaponUtilityPatches.GetAttackQuantity_Postfix",
+      "target": "WeaponUtility.GetAttackQuantity",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Weapons.WeaponUtilityPatches.GetAttackSizeMultiplier_Postfix",
+      "target": "WeaponUtility.GetAttackSizeMultiplier",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Weapons.WeaponUtilityPatches.GetProjectileBounces_Postfix",
+      "target": "WeaponUtility.GetProjectileBounces",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.FirefieldVisualPatches.Set_Postfix",
+      "target": "Firefield.Set",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.FirefieldVisualPatches.CheckDamage_Prefix",
+      "target": "Firefield.CheckDamage",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.FirefieldVisualPatches.TryPopDamage_Prefix",
+      "target": "Firefield.TryPopDamage",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.BorgorPatches.Set_Postfix",
+      "target": "Borgar.Set",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.BorgorPatches.OnCollisionEnter_Prefix",
+      "target": "Borgar.OnCollisionEnter",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.BorgorPatches.OnCollisionEnter_Postfix",
+      "target": "Borgar.OnCollisionEnter",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.BorgorPatches.DestroyBorgar_Prefix",
+      "target": "Borgar.DestroyBorgar",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.CampfireVisualPatches.StartFire_Prefix",
+      "target": "Campfire.StartFire",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.CampfireVisualPatches.EndFire_Prefix",
+      "target": "Campfire.EndFire",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.BobLanternVisualPatches.Postfix",
+      "target": "ItemBobLantern.Explode",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.Bonker.Prefix",
+      "target": "ItemBonker.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.Bonker.Finalizer",
+      "target": "ItemBonker.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.IceCube.Prefix",
+      "target": "ItemIceCube.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.IceCube.Finalizer",
+      "target": "ItemIceCube.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.GrandmaTonic.Prefix",
+      "target": "ItemGrandmasSecretTonic.LateFixedUpdate",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.GrandmaTonic.Finalizer",
+      "target": "ItemGrandmasSecretTonic.LateFixedUpdate",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.QuinMask.Prefix",
+      "target": "ItemQuinsMask.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.QuinMask.Finalizer",
+      "target": "ItemQuinsMask.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.SpicyMeatball.Prefix",
+      "target": "ItemSpicyMeatball.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.SpicyMeatball.Finalizer",
+      "target": "ItemSpicyMeatball.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.Snek.Prefix",
+      "target": "ItemSnek.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.Snek.Finalizer",
+      "target": "ItemSnek.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.Plague.Prefix",
+      "target": "PassiveAbilityPlague.OnEnemyDied",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.Plague.Finalizer",
+      "target": "PassiveAbilityPlague.OnEnemyDied",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.PassiveAbilityPlagueListenerPatches.Prefix",
+      "target": "PassiveAbilityPlague.OnEnemyDied",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.Bullseye.Prefix",
+      "target": "PassiveAbilityBullseye.OnEnemyDamaged",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.Bullseye.Finalizer",
+      "target": "PassiveAbilityBullseye.OnEnemyDamaged",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.PassiveAbilityBullseyeListenerPatches.Prefix",
+      "target": "PassiveAbilityBullseye.OnEnemyDamaged",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.Cactus.Prefix",
+      "target": "ItemCactus.OnTakeDamage",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.Cactus.Finalizer",
+      "target": "ItemCactus.OnTakeDamage",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemCactusOwnerPatches.OnTakeDamage_Prefix",
+      "target": "ItemCactus.OnTakeDamage",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.CursedDoll.Prefix",
+      "target": "ItemCursedDoll.Tick",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPoolScopePatches.CursedDoll.Finalizer",
+      "target": "ItemCursedDoll.Tick",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemCursedDollPatches.Tick_Prefix",
+      "target": "ItemCursedDoll.Tick",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.PoolManagerItemVisualPatches.OnTakeFromPool_Postfix",
+      "target": "PoolManager.OnTakeFromPool",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.PoolManagerItemVisualPatches.OnReturnedToPool_Postfix",
+      "target": "PoolManager.OnReturnedToPool",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemHitSparkPatches.StringOverload_Prefix",
+      "target": "EffectManager.EnemyHitEffect",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemHitSparkPatches.StringOverload_Finalizer",
+      "target": "EffectManager.EnemyHitEffect",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemHitSparkPatches.ZapEffect_Prefix",
+      "target": "EffectManager.ZapEffect",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemHitSparkPatches.SpawnMirrorFx_Prefix",
+      "target": "EffectManager.SpawnMirrorFx",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemHitSparkPatches.ElectricalPlugEffect_Postfix",
+      "target": "EffectManager.ElectricalPlugEffect",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemProjectileDoneScopePatches.Prefix",
+      "target": "ItemProjectile.ProjectileDone",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemProjectileDoneScopePatches.Finalizer",
+      "target": "ItemProjectile.ProjectileDone",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ItemProjectileVisualPatches.ProjectileDone_Postfix",
+      "target": "ItemProjectile.ProjectileDone",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.GlovePatches.Lightning.Prefix",
+      "target": "ItemGlovesLightning.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.GlovePatches.Lightning.Finalizer",
+      "target": "ItemGlovesLightning.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.GlovePatches.Poison.Prefix",
+      "target": "ItemGlovesPoison.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.GlovePatches.Poison.Finalizer",
+      "target": "ItemGlovesPoison.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.GlovePatches.Blood.Prefix",
+      "target": "ItemGlovesBlood.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.GlovePatches.Blood.Finalizer",
+      "target": "ItemGlovesBlood.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.GlovePatches.Cursed.Prefix",
+      "target": "ItemGlovesCursed.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.GlovePatches.Cursed.Finalizer",
+      "target": "ItemGlovesCursed.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.GlovePatches.Power.Prefix",
+      "target": "ItemGlovesPower.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.GlovePatches.Power.Finalizer",
+      "target": "ItemGlovesPower.ProcOnHitEffects",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.EffectPlayerItemVisualPatches.Prefix",
+      "target": "EffectPlayer.Play",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ToxicBarrelVisualPatches.Postfix",
+      "target": "ItemToxicBarrel.Activate",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemRocketVisualPatches.Set_Postfix",
+      "target": "Rocket.Set",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemRocketVisualPatches.CheckCollision_Prefix",
+      "target": "Rocket.CheckCollision",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemRocketVisualPatches.ProjectileDone_Prefix",
+      "target": "Rocket.ProjectileDone",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.RocketPatches.ProjectileDone_Prefix",
+      "target": "Rocket.ProjectileDone",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.DamageZoneReplayPatches.Prefix",
+      "target": "DamageZone.FixedUpdate",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.TomeUtilityPatches.CheckSpecialTomes_Prefix",
+      "target": "TomeUtility.CheckSpecialTomes",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/TomeUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.PlayerHealthListenerPatches.OnEnemyDamaged_Prefix",
+      "target": "PlayerHealth.OnEnemyDamaged",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/PlayerHealth.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.PlayerHealthListenerPatches.TryLifestealHit_Prefix",
+      "target": "PlayerHealth.TryLifestealHit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/PlayerHealth.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemDemonBladeListenerPatches.Prefix",
+      "target": "ItemDemonBlade.OnEnemyDamaged",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemDemonBlade.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemKevinListenerPatches.Prefix",
+      "target": "ItemKevin.OnEnemyDamaged",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemKevin.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemDemonicSoulListenerPatches.Prefix",
+      "target": "ItemDemonicSoul.OnEnemyDied",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemDemonicSoul.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemDemonicBloodListenerPatches.Prefix",
+      "target": "ItemDemonicBlood.OnEnemyDied",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemDemonicBlood.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemJoesDaggerListenerPatches.Prefix",
+      "target": "ItemJoesDagger.OnEnemyDamage",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemJoesDagger.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemBorgorListenerPatches.Prefix",
+      "target": "ItemBorgor.OnEnemyDied",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemBorgor.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemSoulHarvesterListenerPatches.Prefix",
+      "target": "ItemSoulHarvester.OnEnemyDied",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemSoulHarvester.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemSoulHarvesterListenerPatches.Finalizer",
+      "target": "ItemSoulHarvester.OnEnemyDied",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemSoulHarvester.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.PassiveAbilityZoomaListenerPatches.Prefix",
+      "target": "PassiveAbilityZooma.OnEnemyDamage",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/AbilitiesPassive/Implementations/PassiveAbilityZooma.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.WeaponPassiveBloodMagicListenerPatches.Prefix",
+      "target": "WeaponPassiveBloodMagic.OnEnemyDied",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponPassives/WeaponPassiveBloodMagic.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.PassiveAbilityShadowstepListenerPatches.Prefix",
+      "target": "PassiveAbilityShadowstep.OnEvade",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/AbilitiesPassive/Implementations/PassiveAbilityShadowstep.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.PassiveAbilityFlexListenerPatches.Prefix",
+      "target": "PassiveAbilityFlex.OnCheckStopDamage",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/AbilitiesPassive/Implementations/PassiveAbilityFlex.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemInventoryOwnershipPatches.PostDamage_Prefix",
+      "target": "ItemInventory.PostDamage",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemInventory.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemInventoryOwnershipPatches.PreAttack_Prefix",
+      "target": "ItemInventory.PreAttack",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemInventory.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.DamageContainerOwnerPatches.GetDamageContainer_Prefix",
+      "target": "WeaponUtility.GetDamageContainer",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.DamageContainerOwnerPatches.GetDamageContainer_Finalizer",
+      "target": "WeaponUtility.GetDamageContainer",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.WeaponHitAttributionNotePatches.GetDamageContainer_Postfix",
+      "target": "WeaponUtility.GetDamageContainer",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.DamageFromPlayerWeaponScopePatches.DamageFromPlayerWeapon_Prefix",
+      "target": "Enemy.DamageFromPlayerWeapon",
+      "status": "manual-explicit Harmony order requires review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.DamageFromPlayerWeaponScopePatches.DamageFromPlayerWeapon_Finalizer",
+      "target": "Enemy.DamageFromPlayerWeapon",
+      "status": "manual-explicit Harmony order requires review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyDamageWhilePausedPatches.DamageFromPlayerWeapon_Prefix",
+      "target": "Enemy.DamageFromPlayerWeapon",
+      "status": "manual-explicit Harmony order requires review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemSpicyMeatballInitPatches.Prefix",
+      "target": "Assets.Scripts.Inventory__Items__Pickups.Items.ItemImplementations.ItemSpicyMeatball.OnInitOrAmountChanged",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemSpicyMeatball.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemSpicyMeatballInitPatches.Finalizer",
+      "target": "Assets.Scripts.Inventory__Items__Pickups.Items.ItemImplementations.ItemSpicyMeatball.OnInitOrAmountChanged",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemSpicyMeatball.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemQuinsMaskInitPatches.Prefix",
+      "target": "Assets.Scripts.Inventory__Items__Pickups.Items.ItemImplementations.ItemQuinsMask.OnInitOrAmountChanged",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemQuinsMask.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemQuinsMaskInitPatches.Finalizer",
+      "target": "Assets.Scripts.Inventory__Items__Pickups.Items.ItemImplementations.ItemQuinsMask.OnInitOrAmountChanged",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemQuinsMask.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.PlayerStatsTeammatePatches.GetStat_Postfix",
+      "target": "PlayerStats.GetStat",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory/Stats/PlayerStats.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.WeaponUtilityTeammatePatches.GetNewDamage_Postfix",
+      "target": "WeaponUtility.GetNewDamage",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.WeaponUtilityTeammatePatches.GetDamage_Prefix",
+      "target": "WeaponUtility.GetDamage",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.WeaponUtilityTeammatePatches.GetDamage_Finalizer",
+      "target": "WeaponUtility.GetDamage",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.WeaponUtilityTeammatePatches.GetCritChance_Prefix",
+      "target": "WeaponUtility.GetCritChance",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.WeaponUtilityTeammatePatches.GetCritChance_Finalizer",
+      "target": "WeaponUtility.GetCritChance",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.WeaponUtilityTeammatePatches.GetCritDamageMultiplier_Prefix",
+      "target": "WeaponUtility.GetCritDamageMultiplier",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.WeaponUtilityTeammatePatches.GetCritDamageMultiplier_Finalizer",
+      "target": "WeaponUtility.GetCritDamageMultiplier",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.WeaponUtilityTeammatePatches.GetKnockback_Prefix",
+      "target": "WeaponUtility.GetKnockback",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.WeaponUtilityTeammatePatches.GetKnockback_Finalizer",
+      "target": "WeaponUtility.GetKnockback",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.WeaponUtilityTeammatePatches.GetDamageProjectile_Prefix",
+      "target": "WeaponUtility.GetDamageProjectile",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.WeaponUtilityTeammatePatches.GetDamageProjectile_Finalizer",
+      "target": "WeaponUtility.GetDamageProjectile",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/WeaponUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemGhostPatches.OnInteracted_Prefix",
+      "target": "ItemGhost.OnInteracted",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemGhost.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemToxicBarrelOwnerPatches.OnTakeDamage_Prefix",
+      "target": "ItemToxicBarrel.OnTakeDamage",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemToxicBarrel.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemGoldenShieldOwnerPatches.OnPlayerTakeDamage_Prefix",
+      "target": "ItemGoldenShield.OnPlayerTakeDamage",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemGoldenShield.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemSpeedBoiOwnerPatches.OnTakeDamage_Prefix",
+      "target": "ItemSpeedBoi.OnTakeDamage",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemSpeedBoi.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemCowardsCloakOwnerPatches.OnDamage_Prefix",
+      "target": "ItemCowardsCloak.OnDamage",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemCowardsCloak.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemCowardsCloakOwnerPatches.Tick_Prefix",
+      "target": "ItemCowardsCloak.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemCowardsCloak.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemMirrorOwnerPatches.OnCheckStopDamage_Prefix",
+      "target": "ItemMirror.OnCheckStopDamage",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemMirror.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemMirrorOwnerPatches.ReflectDamage_Prefix",
+      "target": "ItemMirror.ReflectDamage",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemMirror.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemMirrorOwnerPatches.Tick_Prefix",
+      "target": "ItemMirror.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemMirror.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPhantomShroudOwnerPatches.OnEvade_Prefix",
+      "target": "ItemPhantomShroud.OnEvade",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemPhantomShroud.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemPhantomShroudOwnerPatches.Tick_Prefix",
+      "target": "ItemPhantomShroud.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemPhantomShroud.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemFlappyFeathersOwnerPatches.OnJumped_Prefix",
+      "target": "ItemFlappyFeathers.OnJumped",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemFlappyFeathers.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemScarfOwnerPatches.OnGroundedChange_Prefix",
+      "target": "ItemScarf.OnGroundedChange",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemScarf.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemCreditCardGreenOwnerPatches.OnChestWindowOpen_Prefix",
+      "target": "ItemCreditCardGreen.OnChestWindowOpen",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemCreditCardGreen.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemCreditCardRedOwnerPatches.OnChestWindowOpen_Prefix",
+      "target": "ItemCreditCardRed.OnChestWindowOpen",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemCreditCardRed.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemBloodyCleaverOwnerPatches.OnLifestealProc_Prefix",
+      "target": "ItemBloodyCleaver.OnLifestealProc",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemBloodyCleaver.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemGasmaskOwnerPatches.OnStageStarted_Prefix",
+      "target": "ItemGasmask.OnStageStarted",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemGasmask.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemGasmaskOwnerPatches.Tick_Prefix",
+      "target": "ItemGasmask.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemGasmask.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemBeefyRingOwnerPatches.Tick_Prefix",
+      "target": "ItemBeefyRing.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemBeefyRing.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemCampfireOwnerPatches.Tick_Prefix",
+      "target": "ItemCampfire.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemCampfire.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemIdleJuiceOwnerPatches.Tick_Prefix",
+      "target": "ItemIdleJuice.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemIdleJuice.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemRollerbladesOwnerPatches.Tick_Prefix",
+      "target": "ItemRollerblades.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemRollerblades.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemGoldenSneakersOwnerPatches.Tick_Prefix",
+      "target": "ItemGoldenSneakers.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemGoldenSneakers.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemGamerGogglesOwnerPatches.Tick_Prefix",
+      "target": "ItemGamerGoggles.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemGamerGoggles.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemSuckyHoofOwnerPatches.Tick_Prefix",
+      "target": "Assets.Scripts.Inventory__Items__Pickups.Items.ItemSuckyHoof.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemSuckyHoof.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemSpikyShieldOwnerPatches.Tick_Prefix",
+      "target": "ItemSpikyShield.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemSpikyShield.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemKevinOwnerPatches.Tick_Prefix",
+      "target": "ItemKevin.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemKevin.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemDemonicBloodOwnerPatches.Tick_Prefix",
+      "target": "ItemDemonicBlood.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemDemonicBlood.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemDemonicSoulOwnerPatches.Tick_Prefix",
+      "target": "ItemDemonicSoul.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemDemonicSoul.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemEnergyCoreOwnerPatches.Tick_Prefix",
+      "target": "ItemEnergyCore.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemEnergyCore.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemBobLanternOwnerPatches.Tick_Prefix",
+      "target": "ItemBobLantern.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemBobLantern.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemElectricPlugPatches.OnPlayerHit_Prefix",
+      "target": "ItemElectricPlug.OnPlayerHit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemElectricPlug.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemBobDeadPatches.Tick_Prefix",
+      "target": "ItemBobDead.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemBobDead.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemHolyBookPatches.Tick_Prefix",
+      "target": "ItemHolyBook.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemHolyBook.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Items.ItemHolyBookPatches.OnHeal_Prefix",
+      "target": "ItemHolyBook.OnHeal",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Items/ItemImplementations/ItemHolyBook.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.InteractableShrineChallengePatches.EnemyDied_Prefix",
+      "target": "InteractableShrineChallenge.EnemyDied",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableShrineChallenge.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.InteractableTumbleWeedPatches.OnEnable_Postfix",
+      "target": "InteractableTumbleWeed.OnEnable",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableTumbleWeed.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.InteractableTumbleWeedPatches.Despawn_Prefix",
+      "target": "InteractableTumbleWeed.Despawn",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableTumbleWeed.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.InteractableTumbleWeedPatches.FixedUpdate_Prefix",
+      "target": "InteractableTumbleWeed.FixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableTumbleWeed.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.InteractableDesertGravePatches.Interact_Postfix",
+      "target": "InteractableDesertGrave.Interact",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableDesertGrave.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.InteractableCharacterFightPatches.SpawnEnemy_Postfix",
+      "target": "InteractableCharacterFight.SpawnEnemy",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.ObjectBossSpawns.CharacterFight_Prefix",
+      "target": "InteractableCharacterFight.SpawnEnemy",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.ObjectBossSpawns.CharacterFight_Finalizer",
+      "target": "InteractableCharacterFight.SpawnEnemy",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.ChestAnimationSkipPatches.Interact_Prefix",
+      "target": "InteractableChest.Interact",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Chests/InteractableChest.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.ChestAnimationSkipPatches.Interact_Finalizer",
+      "target": "InteractableChest.Interact",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Chests/InteractableChest.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.ChestAnimationSkipPatches.OpenChestImplementation_Prefix",
+      "target": "InteractableChest.OpenChestImplementation",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Chests/InteractableChest.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.ChestAnimationSkipPatches.OpenChestImplementation_Finalizer",
+      "target": "InteractableChest.OpenChestImplementation",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Chests/InteractableChest.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.ChestAnimationSkipPatches.OpenChestNoAnimation_Postfix",
+      "target": "ChestUtility.OpenChestNoAnimation",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Interactables/ChestUtility.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.InteractableSkeletonKingStatuePatches.Interact_Postfix",
+      "target": "InteractableSkeletonKingStatue.Interact",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableSkeletonKingStatue.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.InteractableShadyGuyPatches.Start_Prefix",
+      "target": "InteractableShadyGuy.Start",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableShadyGuy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.InteractableShadyGuyPatches.Start_Postfix",
+      "target": "InteractableShadyGuy.Start",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableShadyGuy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.InteractableShadyGuyPatches.OnShadyGuyDone_Prefix",
+      "target": "InteractableShadyGuy.OnShadyGuyDone",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableShadyGuy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.InteractableShadyGuyPatches.OnShadyGuyDone_Postfix",
+      "target": "InteractableShadyGuy.OnShadyGuyDone",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableShadyGuy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.InteractableMicroWavePatches.Start_Prefix",
+      "target": "InteractableMicrowave.Start",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableMicrowave.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Interactables.InteractableMicroWavePatches.Start_Postfix",
+      "target": "InteractableMicrowave.Start",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableMicrowave.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectilePoisonFlaskPatches.HitEnemy_Prefix",
+      "target": "ProjectilePoisonFlask.HitEnemy",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectilePoisonFlaskPatches.HitOther_Prefix",
+      "target": "ProjectilePoisonFlask.HitOther",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectilePoisonFlaskPatches.ExplodeFlask_Prefix",
+      "target": "ProjectilePoisonFlask.ExplodeFlask",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectilePoisonFlaskPatches.ExplodeFlask_Postfix",
+      "target": "ProjectilePoisonFlask.ExplodeFlask",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileShotgunPatches.MyUpdate_Prefix",
+      "target": "ProjectileShotgun.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileShotgun.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileShotgunPatches.MyUpdate_Finalizer",
+      "target": "ProjectileShotgun.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileShotgun.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileShotgunPatches.GetAttackDir_Prefix",
+      "target": "ProjectileShotgun.GetAttackDir",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileShotgun.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileShotgunPatches.GetAttackDir_Finalizer",
+      "target": "ProjectileShotgun.GetAttackDir",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileShotgun.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileShotgunPatches.GetShootingPosition_Prefix",
+      "target": "ProjectileShotgun.GetShootingPosition",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileShotgun.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileShotgunPatches.GetShootingPosition_Finalizer",
+      "target": "ProjectileShotgun.GetShootingPosition",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileShotgun.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ItemProjectileVisualPatches.Set_Postfix",
+      "target": "ItemProjectile.Set",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ItemProjectile.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ItemProjectileVisualPatches.CheckCollision_Prefix",
+      "target": "ItemProjectile.CheckCollision",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ItemProjectile.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileDexecutionerPatches.MyUpdate_Prefix",
+      "target": "ProjectileDexecutioner.MyUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileDexecutioner.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileDexecutionerPatches.MyUpdate_Finalizer",
+      "target": "ProjectileDexecutioner.MyUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileDexecutioner.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileDexecutionerPatches.TryInit_Prefix",
+      "target": "ProjectileDexecutioner.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileDexecutioner.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileDexecutionerPatches.TryInit_Finalizer",
+      "target": "ProjectileDexecutioner.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileDexecutioner.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileDexecutionerPatches.CheckZone_Prefix",
+      "target": "ProjectileDexecutioner.CheckZone",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileDexecutioner.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileDexecutionerPatches.CheckZone_Finalizer",
+      "target": "ProjectileDexecutioner.CheckZone",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileDexecutioner.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileAxePatches.TryInit_Prefix",
+      "target": "ProjectileAxe.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileAxe.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileAxePatches.TryInit_Postfix",
+      "target": "ProjectileAxe.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileAxe.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileAxePatches.TryInit_Finalizer",
+      "target": "ProjectileAxe.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileAxe.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileHeroSwordPatches.MyUpdate_Prefix",
+      "target": "ProjectileHeroSword.MyUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileHeroSword.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileHeroSwordPatches.MyUpdate_Finalizer",
+      "target": "ProjectileHeroSword.MyUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileHeroSword.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileHeroSwordPatches.MyFixedUpdate_Prefix",
+      "target": "ProjectileHeroSword.MyFixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileHeroSword.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileHeroSwordPatches.MyFixedUpdate_Finalizer",
+      "target": "ProjectileHeroSword.MyFixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileHeroSword.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileHeroSwordPatches.TryInit_Prefix",
+      "target": "ProjectileHeroSword.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileHeroSword.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileHeroSwordPatches.TryInit_Finalizer",
+      "target": "ProjectileHeroSword.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileHeroSword.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileMeleePatches.MyUpdate_Prefix",
+      "target": "ProjectileMelee.MyUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileMelee.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileMeleePatches.MyUpdate_Finalizer",
+      "target": "ProjectileMelee.MyUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileMelee.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileBlackHolePatches.MyUpdate_Prefix",
+      "target": "ProjectileBlackHole.MyUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileBlackHole.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileBlackHolePatches.MyUpdate_Finalizer",
+      "target": "ProjectileBlackHole.MyUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileBlackHole.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileBlackHolePatches.MyFixedUpdate_Prefix",
+      "target": "ProjectileBlackHole.MyFixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileBlackHole.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileBlackHolePatches.MyFixedUpdate_Finalizer",
+      "target": "ProjectileBlackHole.MyFixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileBlackHole.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileBlackHolePatches.TryInit_Prefix",
+      "target": "ProjectileBlackHole.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileBlackHole.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileBlackHolePatches.TryInit_Finalizer",
+      "target": "ProjectileBlackHole.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileBlackHole.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.RocketPatches.MyFixedUpdate_Prefix",
+      "target": "Rocket.FixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Rocket.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.RocketPatches.MyFixedUpdate_Finalizer",
+      "target": "Rocket.FixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Rocket.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileRocketPatches.TryInit_Prefix",
+      "target": "ProjectileRocket.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileRocket.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileRocketPatches.TryInit_Finalizer",
+      "target": "ProjectileRocket.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileRocket.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileBasePatches.TryInit_Prefix",
+      "target": "ProjectileBase.TryInit",
+      "status": "manual-special native signature/body"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileBasePatches.HitEnemy_Prefix",
+      "target": "ProjectileBase.HitEnemy",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileBase.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileBasePatches.HitEnemy_Finalizer",
+      "target": "ProjectileBase.HitEnemy",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileBase.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileBasePatches.ProjectileDone_Postfix",
+      "target": "ProjectileBase.ProjectileDone",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileBase.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileBasePatches.Update_Prefix",
+      "target": "ProjectileBase.Update",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Inventory__Items__Pickups/Weapons/Projectiles/ProjectileBase.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileBluetoothPatches.HitTarget_Prefix",
+      "target": "ProjectileBluetooth.HitTarget",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileLightningBoltPatches.TryInit_Prefix",
+      "target": "ProjectileLightningBolt.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileLightningBolt.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileLightningBoltPatches.TryInit_Finalizer",
+      "target": "ProjectileLightningBolt.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileLightningBolt.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileBananaPatches.MyFixedUpdate_Prefix",
+      "target": "ProjectileBanana.MyFixedUpdate",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileBananaPatches.MyFixedUpdate_Postfix",
+      "target": "ProjectileBanana.MyFixedUpdate",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileCringeSwordPatches.MyUpdate_Prefix",
+      "target": "ProjectileCringeSword.MyUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileCringeSword.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileCringeSwordPatches.MyUpdate_Finalizer",
+      "target": "ProjectileCringeSword.MyUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileCringeSword.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileCringeSwordPatches.MyFixedUpdate_Prefix",
+      "target": "ProjectileCringeSword.MyFixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileCringeSword.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileCringeSwordPatches.MyFixedUpdate_Finalizer",
+      "target": "ProjectileCringeSword.MyFixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileCringeSword.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileCringeSwordPatches.TryInit_Prefix",
+      "target": "ProjectileCringeSword.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileCringeSword.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileCringeSwordPatches.TryInit_Finalizer",
+      "target": "ProjectileCringeSword.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileCringeSword.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileScythePatches.MyUpdate_Prefix",
+      "target": "ProjectileScythe.MyUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileScythe.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileScythePatches.MyUpdate_Finalizer",
+      "target": "ProjectileScythe.MyUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileScythe.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileScythePatches.TryInit_Prefix",
+      "target": "ProjectileScythe.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileScythe.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileScythePatches.TryInit_Finalizer",
+      "target": "ProjectileScythe.TryInit",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileScythe.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileScythePatches.CheckZone_Prefix",
+      "target": "ProjectileScythe.CheckZone",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileScythe.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileScythePatches.CheckZone_Finalizer",
+      "target": "ProjectileScythe.CheckZone",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileScythe.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileMinesPatches.MyFixedUpdate_Prefix",
+      "target": "ProjectileMines.MyFixedUpdate",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Projectiles.ProjectileMinesPatches.Explode_Postfix",
+      "target": "ProjectileMines.Explode",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.WeaponHitAttributionScopePatches.Damage_Finalizer",
+      "target": "Enemy.Damage",
+      "status": "manual-state pairing not proven"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyManagerPatches.SpawnEnemy_Prefix",
+      "target": "EnemyManager.SpawnEnemy",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Managers/EnemyManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyManagerPatches.SpawnEnemy_Postfix",
+      "target": "EnemyManager.SpawnEnemy",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Managers/EnemyManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyManagerPatches.SpawnBoss_Prefix",
+      "target": "EnemyManager.SpawnBoss",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Managers/EnemyManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyManagerPatches.GetNumMaxEnemies",
+      "target": "EnemyManager.GetNumMaxEnemies",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Managers/EnemyManager.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.ObjectBossSpawns.Coffin_Prefix",
+      "target": "InteractableCoffin.Interact",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableCoffin.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.ObjectBossSpawns.Coffin_Finalizer",
+      "target": "InteractableCoffin.Interact",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableCoffin.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.ObjectBossSpawns.DesertGrave_Prefix",
+      "target": "InteractableDesertGrave.SpawnEnemy",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableDesertGrave.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.ObjectBossSpawns.DesertGrave_Finalizer",
+      "target": "InteractableDesertGrave.SpawnEnemy",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableDesertGrave.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.ObjectBossSpawns.SkeletonKingStatue_Prefix",
+      "target": "InteractableSkeletonKingStatue.SpawnEnemy",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableSkeletonKingStatue.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.ObjectBossSpawns.SkeletonKingStatue_Finalizer",
+      "target": "InteractableSkeletonKingStatue.SpawnEnemy",
+      "status": "candidate-direct original-call wrapper",
+      "source": "InteractableSkeletonKingStatue.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.init_PostFix",
+      "target": "Enemy.InitEnemy",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.EnemyDied_Prefix",
+      "target": "Enemy.EnemyDied",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.EnemyDied_Postfix",
+      "target": "Enemy.EnemyDied",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.EnemyDied_Cleanup",
+      "target": "Enemy.EnemyDied",
+      "status": "manual-multiple same-kind hooks require order review"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.EnemyDiedWithoutDc_Prefix",
+      "target": "Enemy.EnemyDied",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.EnemyDiedWithoutDc_Postfix",
+      "target": "Enemy.EnemyDied",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.TeleportToPlayer_Prefix",
+      "target": "Enemy.TeleportToPlayer",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.StartTeleporting_Prefix",
+      "target": "Enemy.StartTeleporting",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.TryTeleport_Prefix",
+      "target": "Enemy.TryTeleport",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.Heal_Prefix",
+      "target": "Enemy.Heal",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.IsRunningFromPlayer_Prefix",
+      "target": "Enemy.IsRunningFromPlayer",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.IsStationary_Prefix",
+      "target": "Enemy.IsStationary",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.MyUpdate_Prefix",
+      "target": "Enemy.MyUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.MyFixedUpdate_Prefix",
+      "target": "Enemy.MyFixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.ReleaseToPool_Postfix",
+      "target": "Enemy.ReleaseToPool",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.TryDespawn_Prefix",
+      "target": "Enemy.TryDespawn",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyPatch.SetSwarmMultiplierHp_Postfix",
+      "target": "Enemy.SetSwarmMultiplierHp",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyStatsPatches.GetDamagePostfix",
+      "target": "EnemyStats.GetDamage",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyAddDebuffAttributionPatches.AddDebuff_Postfix",
+      "target": "Enemy.AddDebuff",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyDebuffTickAttributionPatches.Tick_Prefix",
+      "target": "EnemyDebuff.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Combat/EnemyDebuffs/EnemyDebuff.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyDebuffTickAttributionPatches.Tick_Finalizer",
+      "target": "EnemyDebuff.Tick",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Combat/EnemyDebuffs/EnemyDebuff.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.DebuffBloodmarkAttributionPatches.OnRemove_Prefix",
+      "target": "Assets.Scripts.Game.Combat.EnemyDebuffs.Implementations.DebuffBloodmark.OnRemove",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Combat/EnemyDebuffs/Implementations/DebuffBloodmark.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.DebuffBloodmarkAttributionPatches.OnRemove_Finalizer",
+      "target": "Assets.Scripts.Game.Combat.EnemyDebuffs.Implementations.DebuffBloodmark.OnRemove",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Combat/EnemyDebuffs/Implementations/DebuffBloodmark.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.DebuffBloodmarkAttributionPatches.AddStacks_Prefix",
+      "target": "Assets.Scripts.Game.Combat.EnemyDebuffs.Implementations.DebuffBloodmark.AddStacks",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Combat/EnemyDebuffs/Implementations/DebuffBloodmark.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.DebuffBloodmarkAttributionPatches.AddStacks_Finalizer",
+      "target": "Assets.Scripts.Game.Combat.EnemyDebuffs.Implementations.DebuffBloodmark.AddStacks",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Game/Combat/EnemyDebuffs/Implementations/DebuffBloodmark.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyMovementRbPatch.GetTargetPosition_PostFix",
+      "target": "EnemyMovementRb.GetTargetPosition",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Actors/Enemies/EnemyMovementRb.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyMovementRbPatch.FindNextPosition_Prefix",
+      "target": "EnemyMovementRb.FindNextPosition",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Actors/Enemies/EnemyMovementRb.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyMovementRbPatch.MyFixedUpdate_Prefix",
+      "target": "EnemyMovementRb.MyFixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Actors/Enemies/EnemyMovementRb.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyMovementRbPatch.TryClimbWall_Prefix",
+      "target": "EnemyMovementRb.TryClimbWall",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Actors/Enemies/EnemyMovementRb.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyMovementRbPatch.CheckGrounded_Prefix",
+      "target": "EnemyMovementRb.CheckGrounded",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Actors/Enemies/EnemyMovementRb.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyMovementRbPatch.DashStart_Prefix",
+      "target": "EnemyMovementRb.DashStart",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Actors/Enemies/EnemyMovementRb.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyMovementRbPatch.StartMovement_Prefix",
+      "target": "EnemyMovementRb.StartMovement",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Actors/Enemies/EnemyMovementRb.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyDamageWhilePausedPatches.DamageFromPlayerOther_Prefix",
+      "target": "Enemy.DamageFromPlayerOther",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Enemies.EnemyDamageWhilePausedPatches.DamageExternal_Prefix",
+      "target": "Enemy.DamageExternal",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Assets/Scripts/Actors/Enemies/Enemy.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.LaserBeamAttackPatches.FixedUpdate_Prefix",
+      "target": "LaserBeamAttack.Update",
+      "status": "candidate-direct original-call wrapper",
+      "source": "LaserBeamAttack.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.LaserBeamAttackPatches.FixedUpdate_Finalizer",
+      "target": "LaserBeamAttack.Update",
+      "status": "candidate-direct original-call wrapper",
+      "source": "LaserBeamAttack.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.ProjectileDragonBreathPatches.Prefix_Update",
+      "target": "ProjectileDragonsBreath.Update",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileDragonsBreath.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.ProjectileDragonBreathPatches.Finalizer_Update",
+      "target": "ProjectileDragonsBreath.Update",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileDragonsBreath.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.CombatAuraPatches.FixedUpdate_Prefix",
+      "target": "CombatAura.FixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "CombatAura.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.CombatAuraPatches.FixedUpdate_Finalizer",
+      "target": "CombatAura.FixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "CombatAura.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.RotatingProjectilesAttributionPatches.HitEnemy_Prefix",
+      "target": "RotatingProjectiles.HitEnemy",
+      "status": "candidate-direct original-call wrapper",
+      "source": "RotatingProjectiles.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.RotatingProjectilesAttributionPatches.HitEnemy_Finalizer",
+      "target": "RotatingProjectiles.HitEnemy",
+      "status": "candidate-direct original-call wrapper",
+      "source": "RotatingProjectiles.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.IceAuraAttributionPatches.FixedUpdate_Prefix",
+      "target": "IceAura.FixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "IceAura.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.IceAuraAttributionPatches.FixedUpdate_Finalizer",
+      "target": "IceAura.FixedUpdate",
+      "status": "candidate-direct original-call wrapper",
+      "source": "IceAura.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.DragonsBreathAttributionPatches.HitEnemy_Prefix",
+      "target": "ProjectileDragonsBreath.HitEnemy",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileDragonsBreath.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.ConstantAttacks.DragonsBreathAttributionPatches.HitEnemy_Finalizer",
+      "target": "ProjectileDragonsBreath.HitEnemy",
+      "status": "candidate-direct original-call wrapper",
+      "source": "ProjectileDragonsBreath.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.Passives.PassiveAbilityBullseyePatches.OnEnemySpawned_Prefix",
+      "target": "PassiveAbilityBullseye.OnEnemySpawned",
+      "status": "manual-patch access needs explicit exposure"
+    },
+    {
+      "handler": "OmniBonk.Patches.BossOrbPatch.BossOrbBleedPatches.FloatMovement_Prefix",
+      "target": "BossOrbBleed.FloatMovement",
+      "status": "candidate-direct original-call wrapper",
+      "source": "BossOrbBleed.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.BossOrbPatch.BossOrbFollowingPatches.FloatMovement_Prefix",
+      "target": "BossOrb.FloatMovement",
+      "status": "candidate-direct original-call wrapper",
+      "source": "BossOrb.cs"
+    },
+    {
+      "handler": "OmniBonk.Patches.BossOrbPatch.BossOrbShootyPatches.FloatMovement_Prefix",
+      "target": "BossOrbShooty.FloatMovement",
+      "status": "candidate-direct original-call wrapper",
+      "source": "BossOrbShooty.cs"
+    }
+  ]
+}

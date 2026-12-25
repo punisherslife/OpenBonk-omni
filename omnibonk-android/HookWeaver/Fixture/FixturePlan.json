@@ -1,0 +1,36 @@
+{
+  "stats": {
+    "handlerCount": 4,
+    "sourceCandidates": 4,
+    "candidateMethods": 2,
+    "candidateFiles": 1,
+    "needsManualReview": 0
+  },
+  "warning": "Candidate wrappers only, no game compile, patch precedence/access/API compatibility not validated. Missing hook groups must be completed before enabling.",
+  "rows": [
+    {
+      "handler": "WorkHooks.Prefix",
+      "target": "Counter.Work",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Counter.cs"
+    },
+    {
+      "handler": "WorkHooks.Postfix",
+      "target": "Counter.Work",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Counter.cs"
+    },
+    {
+      "handler": "WorkHooks.Finalizer",
+      "target": "Counter.Work",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Counter.cs"
+    },
+    {
+      "handler": "WorkHooks.OtherPostfix",
+      "target": "Counter.Other",
+      "status": "candidate-direct original-call wrapper",
+      "source": "Counter.cs"
+    }
+  ]
+}

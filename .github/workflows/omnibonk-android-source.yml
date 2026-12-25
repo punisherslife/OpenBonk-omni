@@ -1,0 +1,75 @@
+name: OmniBonk Android source build (not APK)
+
+on:
+  push:
+    branches: [omnibonk-android]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: omnibonk-source-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - name: Compile direct networking and run real loopback tests
+        working-directory: omnibonk-android
+        run: |
+          set -euo pipefail
+          dotnet build Direct/OmniBonk.Direct.csproj -c Release
+          dotnet build Tests/Tests.csproj -c Release
+          dotnet Tests/bin/Release/net8.0/Tests.dll | tee "$RUNNER_TEMP/network-results.txt"
+      - name: Verify native source patch and candidate hook generation
+        run: |
+          set -euo pipefail
+          python -m pip install tree-sitter==0.25.2 tree-sitter-c-sharp==0.23.1
+          git worktree add --detach "$RUNNER_TEMP/openbonk-pinned" 6442264a1cee71f5057ecf1aca5fbb09e8c396e1
+          cd omnibonk-android
+          python OpenBonkIntegration/apply.py "$RUNNER_TEMP/openbonk-pinned" --check
+          python OpenBonkIntegration/apply.py "$RUNNER_TEMP/openbonk-pinned"
+          python OpenBonkIntegration/verify.py "$RUNNER_TEMP/openbonk-pinned" | tee "$RUNNER_TEMP/touch-results.txt"
+          dotnet build HookWeaver/HookWeaver.csproj -c Release
+          dotnet HookWeaver/bin/Release/net8.0/HookWeaver.dll "$RUNNER_TEMP/openbonk-pinned/unity/OpenBonk/Assets/Scripts/Assembly-CSharp" UpstreamOmniBonk/plugin/Patches "$RUNNER_TEMP/hook-plan.json" "$RUNNER_TEMP/hook-candidates"
+          dotnet build HookWeaver/Fixture/Fixture.csproj -c Release
+          dotnet HookWeaver/Fixture/bin/Release/net8.0/Fixture.dll | tee "$RUNNER_TEMP/wrapper-results.txt"
+      - name: Verify original source and managed compatibility fixture
+        working-directory: omnibonk-android
+        run: |
+          set -euo pipefail
+          python GameplayIntegration/prepare_original.py "$RUNNER_TEMP/private-source-candidate" | tee "$RUNNER_TEMP/preservation-results.txt"
+          dotnet build GameplayIntegration/ManagedFixture/ManagedFixture.csproj -c Release
+          dotnet GameplayIntegration/ManagedFixture/bin/Release/net8.0/ManagedFixture.dll | tee "$RUNNER_TEMP/managed-results.txt"
+      - name: Report build scope
+        if: always()
+        run: |
+          echo '### Source checks only — not a playable APK' >> "$GITHUB_STEP_SUMMARY"
+          echo 'This runner compiles the original-protocol .NET Standard direct transport, validates source hook candidates and runs the fixtures. It does not have the Unity Android environment or authorized game data. The remaining gameplay hooks are not yet a complete port. No game assets or APK are downloaded, built or uploaded.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload source test reports only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: omnibonk-source-checks
+          path: |
+            ${{ runner.temp }}/network-results.txt
+            ${{ runner.temp }}/touch-results.txt
+            ${{ runner.temp }}/hook-plan.json
+            ${{ runner.temp }}/wrapper-results.txt
+            ${{ runner.temp }}/preservation-results.txt
+            ${{ runner.temp }}/managed-results.txt
+          if-no-files-found: warn
+          retention-days: 7

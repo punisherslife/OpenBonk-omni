@@ -1,0 +1,93 @@
+using System.Net;
+using System.Net.Sockets;
+using System.Security.Cryptography;
+using LiteNetLib;
+using MemoryPack;
+using OmniBonk.Direct;
+using OmniBonk.Services;
+using OmniBonk.Common.Messages;
+using OmniBonk.Common.Messages.GameNetworkMessages;
+
+int checks=0;
+void Check(bool ok,string name){if(!ok)throw new Exception("FAIL: "+name);Console.WriteLine("PASS: "+name);checks++;}
+int Port(){using var s=new UdpClient(0);return ((IPEndPoint)s.Client.LocalEndPoint!).Port;}
+void Pump(Func<bool> done,params DirectSession[] sessions){var deadline=DateTime.UtcNow.AddSeconds(5);while(!done()&&DateTime.UtcNow<deadline){foreach(var s in sessions)s.Poll();Thread.Sleep(5);}}
+var key=RandomNumberGenerator.GetBytes(32);var cn=RandomNumberGenerator.GetBytes(32);var hn=RandomNumberGenerator.GetBytes(32);
+using(var tx=new PacketCipher(key,cn,hn,true))using(var rx=new PacketCipher(key,cn,hn,true))using(var reverse=new PacketCipher(key,cn,hn,false)){
+    var packet=tx.Seal(1,new byte[]{1,2,3});var altered=(byte[])packet.Clone();altered[30]^=1;
+    Check(!rx.TryOpen(1,altered,out _),"modified ciphertext rejected");
+    Check(!rx.TryOpen(2,packet,out _),"wrong delivery lane rejected");
+    Check(!reverse.TryOpen(1,packet,out _),"reflection rejected by directional keys");
+    Check(rx.TryOpen(1,packet,out var plain)&&plain!.SequenceEqual(new byte[]{1,2,3}),"authenticated decryption");
+    Check(!rx.TryOpen(1,packet,out _),"replay rejected");
+    using var other=new PacketCipher(key,cn,RandomNumberGenerator.GetBytes(32),true);
+    Check(!other.TryOpen(1,packet,out _),"old session packet rejected");
+    var first=tx.Seal(1,new byte[]{4});var second=tx.Seal(1,new byte[]{5});
+    Check(rx.TryOpen(1,second,out _)&&rx.TryOpen(1,first,out _),"bounded out-of-order datagrams accepted");
+    var delayed=tx.Seal(1,new byte[]{9});for(int k=0;k<200;k++){var later=tx.Seal(1,new byte[]{10});if(!rx.TryOpen(1,later,out _))throw new Exception("later datagram not accepted");}
+    Check(rx.TryOpen(1,delayed,out _)&&!rx.TryOpen(1,delayed,out _),"reliable unordered datagram survives more than 64 intervening packets without replay");
+}
+var invite=DirectSession.CreateInviteSecret();int port=Port();
+using var host=new DirectSession(true,invite,"Host");host.StartHost(port,false);
+Check(host.LocalPort==port&&host.Connected&&host.LocalId==1,"host bound exact forwarded UDP port");
+using var guest=new DirectSession(false,invite,"Guest");guest.Join("127.0.0.1",port);
+Pump(()=>guest.Connected,host,guest);
+Check(guest.Connected,"secure direct UDP host and guest connected (loopback)");
+Check(guest.LocalId>=2&&guest.Seed==host.Seed&&host.ConnectedPeers.SequenceEqual(new[]{guest.LocalId}),"same run seed and assigned distinct game ID");
+Check(!guest.SharedExperience&&guest.HostName=="Host"&&host.GetMatchInfo().Peers.Any(p=>p.Name=="Guest"),"host options and player names delivered");
+IGameNetworkMessage? received=null;uint sender=0;host.Received+=(id,m)=>{received=m;sender=id;};
+Check(guest.Send(1,new Introduced{ConnectionId=guest.LocalId,Name="Guest"}),"send real OmniBonk message");
+Pump(()=>received!=null,host,guest);
+Check(received is Introduced i&&i.Name=="Guest"&&sender==guest.LocalId,"real MemoryPack union message round-trip");
+IGameNetworkMessage? guestReceived=null;guest.Received+=(id,m)=>guestReceived=m;
+host.Broadcast(new PlayerUpdate{ConnectionId=1,Position=new System.Numerics.Vector3(1,2,3)},DeliveryMethod.Sequenced);
+Pump(()=>guestReceived!=null,host,guest);
+Check(guestReceived is PlayerUpdate update&&update.Position.Y==2,"native player-state message via sequenced UDP");
+using var outsider=new DirectSession(false,DirectSession.CreateInviteSecret(),"Wrong invite");outsider.Join("127.0.0.1",port);
+Pump(()=>false,host,guest,outsider);Check(!outsider.Connected&&host.ConnectedPeers.Count==1,"wrong invite cannot join");
+using var secondGuest=new DirectSession(false,invite,"Second");secondGuest.Join("127.0.0.1",port);Pump(()=>secondGuest.Connected,host,guest,secondGuest);
+Check(secondGuest.Connected&&secondGuest.LocalId!=guest.LocalId&&host.ConnectedPeers.Count==2,"multiple independently authenticated guests");
+host.AcceptingPlayers=false;using var late=new DirectSession(false,invite,"Late");late.Join("127.0.0.1",port);Pump(()=>false,host,guest,secondGuest,late);
+Check(!late.Connected&&host.ConnectedPeers.Count==2,"lobby locked rejects new joins");
+secondGuest.Dispose();Pump(()=>host.ConnectedPeers.Count==1,host,guest);Check(host.ConnectedPeers.Count==1,"disconnect removes exact peer");
+host.Dispose();Pump(()=>!guest.Connected,guest);Check(!guest.Connected,"host close disconnects guest");
+// Full upstream INetTransport boundary on actual UDP, with a game-service fixture
+// in place of Unity. Exercise buffered startup, roles, selection, sender identity and cleanup.
+var key2=DirectSession.CreateInviteSecret();var port2=Port();
+using var h2=new DirectSession(true,key2,"NativeHost");h2.MaxGuests=1;h2.StartHost(port2,false);
+using var g2=new DirectSession(false,key2,"NativeGuest");g2.Join("127.0.0.1",port2);Pump(()=>g2.Connected,h2,g2);
+Check(h2.ConnectedPeers.Count==1&&g2.Connected,"two-device bridge connection");
+var hostBinding=new GameBinding();var guestBinding=new GameBinding();using var hostBridge=new DirectGameTransport();using var guestBridge=new DirectGameTransport();
+hostBridge.Attach(h2,hostBinding);
+INetTransport hostApi=hostBridge, guestApi=guestBridge;
+Check(hostApi.IsHost()==true&&hostApi.HasAllPeersConnected()&&!hostApi.AreAllPeersReady(),"host role and unselected guest gate");
+// Sends are buffered by the remote session until its native services initialize.
+hostApi.SendToClient(g2.LocalId,new ProtocolHello{ConnectionId=1,ProtocolVersion=1,ModVersion="fixture"});Pump(()=>false,h2,g2);
+guestBridge.Attach(g2,guestBinding);
+Check(guestBinding.Messages.OfType<ProtocolHello>().Count()==1&&guestBinding.LocalId==g2.LocalId,"early real protocol hello delivered only after match init");
+Check(hostBinding.Match!.Seed==guestBinding.Match!.Seed&&!guestBinding.Match.EnabledSharedExperience,"same registered seed and host options in both game bindings");
+guestApi.SendToHost(new SelectedCharacter{ConnectionId=g2.LocalId,Character=5,Skin=""},NetDelivery.ReliableOrdered);Pump(()=>hostApi.AreAllPeersReady(),h2,g2);
+Check(hostApi.AreAllPeersReady()&&hostApi.GetCurrentReadyPeersCount()==1&&hostBinding.Selected?.Character==5,"real selected-character message unlocks host readiness");
+guestApi.SendToHost(new PlayerUpdate{ConnectionId=g2.LocalId,Position=new System.Numerics.Vector3(5,6,7)},NetDelivery.ReliableSequenced);Pump(()=>hostBinding.Messages.OfType<PlayerUpdate>().Any(),h2,g2);
+Check(hostBinding.Messages.OfType<PlayerUpdate>().Single().Position.Y==6,"native player update routed by original transport seam");
+guestApi.SendToHost(new PlayerUpdate{ConnectionId=1,Position=new System.Numerics.Vector3(99,99,99)},NetDelivery.ReliableOrdered);
+guestApi.SendToHost(new RunStarted{MapData=1,StageData="forged",ChallengeName=""},NetDelivery.ReliableOrdered);Pump(()=>hostBinding.Warnings.Count>=2,h2,g2);
+Check(hostBinding.Messages.OfType<PlayerUpdate>().Count()==1&&!hostBinding.Messages.OfType<RunStarted>().Any()&&hostBinding.Warnings.Count>=2,"host-only commands and impersonation rejected");
+var state=MemoryPackSerializer.Serialize<IGameNetworkMessage>(new LobbyUpdates{Players=new[]{new OmniBonk.Common.Models.Player{ConnectionId=1}}});hostApi.SendToAllClients(state,NetDelivery.ReliableOrdered,"LobbyUpdates");Pump(()=>guestBinding.Messages.OfType<LobbyUpdates>().Any(),h2,g2);
+Check(guestBinding.Messages.OfType<LobbyUpdates>().Count()==1,"pre-serialized native state broadcast routed");
+var helloLarge=new ProtocolHello{ConnectionId=1,ProtocolVersion=1,ModVersion=new string('x',1600)};hostApi.SendToAllClients(helloLarge,NetDelivery.Unreliable);Pump(()=>guestBinding.Messages.OfType<ProtocolHello>().Count()==2,h2,g2);
+Check(guestBinding.Messages.OfType<ProtocolHello>().Last().ModVersion.Length==1600,"oversized encrypted datagram promoted to reliable delivery");
+Check(!GameMessageGuard.ClientMaySend(g2.LocalId,new GoldChanged{OwnerId=1})&&!GameMessageGuard.ClientMaySend(g2.LocalId,new PlayerUpdate{ConnectionId=g2.LocalId,Position=new System.Numerics.Vector3(float.NaN,0,0)}),"guest identity and non-finite position rejected");
+guestBridge.Dispose();Pump(()=>!hostApi.HasAllPeersConnected(),h2);Check(!hostApi.AreAllPeersReady()&&hostBinding.Disconnected.Contains(g2.LocalId),"disconnect clears native readiness and notifies game binding");
+Console.WriteLine($"{checks} checks passed; desktop network and service-boundary fixture, not Android gameplay.");
+
+sealed class GameBinding:IDirectGameBindings
+{
+    public MatchInfo? Match;public uint LocalId;public SelectedCharacter? Selected;public List<IGameNetworkMessage> Messages=new();public List<string> Warnings=new();public List<uint> Disconnected=new();
+    public void InitializeMatch(MatchInfo m,uint id,bool host){Match=m;LocalId=id;}
+    public bool ApplyGuestCharacter(SelectedCharacter c){Selected=c;return true;}
+    public bool Route(IGameNetworkMessage m,bool host){if(Match==null)throw new Exception("route before init");Messages.Add(m);return true;}
+    public void GuestSelectionChanged(){}
+    public void PeerDisconnected(uint id)=>Disconnected.Add(id);
+    public void Warning(string reason)=>Warnings.Add(reason);
+}

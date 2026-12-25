@@ -1,0 +1,32 @@
+PASS: modified ciphertext rejected
+PASS: wrong delivery lane rejected
+PASS: reflection rejected by directional keys
+PASS: authenticated decryption
+PASS: replay rejected
+PASS: old session packet rejected
+PASS: bounded out-of-order datagrams accepted
+PASS: reliable unordered datagram survives more than 64 intervening packets without replay
+PASS: host bound exact forwarded UDP port
+PASS: secure direct UDP host and guest connected (loopback)
+PASS: same run seed and assigned distinct game ID
+PASS: host options and player names delivered
+PASS: send real OmniBonk message
+PASS: real MemoryPack union message round-trip
+PASS: native player-state message via sequenced UDP
+PASS: wrong invite cannot join
+PASS: multiple independently authenticated guests
+PASS: lobby locked rejects new joins
+PASS: disconnect removes exact peer
+PASS: host close disconnects guest
+PASS: two-device bridge connection
+PASS: host role and unselected guest gate
+PASS: early real protocol hello delivered only after match init
+PASS: same registered seed and host options in both game bindings
+PASS: real selected-character message unlocks host readiness
+PASS: native player update routed by original transport seam
+PASS: host-only commands and impersonation rejected
+PASS: pre-serialized native state broadcast routed
+PASS: oversized encrypted datagram promoted to reliable delivery
+PASS: guest identity and non-finite position rejected
+PASS: disconnect clears native readiness and notifies game binding
+31 checks passed; desktop network and service-boundary fixture, not Android gameplay.
