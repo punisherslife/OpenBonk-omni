@@ -31,6 +31,11 @@ checks={
  'session ownership transferred before scene destruction': lobby.index('session=null;\n            try') < lobby.index('enterGameLobby(candidate)'),
  'no secret saved or written to log': 'PlayerPrefs' not in lobby and 'Debug.Log' not in lobby,
  'no game-player, camera, time or chest-animation source changed': not any(Path(p).name in ['PlayerInput.cs','PlayerCamera.cs','MyTime.cs','ChestWindowUi.cs','ChestOpening.cs'] for p in changed),
+ 'native main-menu PLAY clone, no floating opener': 'Instantiate(menu.btnPlay.gameObject,parent,false)' in lobby and 'openerRoot.transform.SetSiblingIndex(play.GetSiblingIndex() + 1)' in lobby,
+ 'original independent lobby canvas and height scaling': 'new GameObject("MTLobbyCanvas"' in lobby and 'canvasObject.transform.SetParent' not in lobby and 'scaler.matchWidthOrHeight=1f' in lobby,
+ 'original card size, palette and explicit form geometry': 'new Vector2(500,785)' in lobby and '#1B1714' in lobby and 'Top((RectTransform)joinAddress.transform,0,-343,430,54)' in lobby,
+ 'native button and window navigation, no PLAY handlers retained': 'OmniBonkNativeLobbyButton : MyButtonNormal' in lobby and 'b.onClick=new Button.ButtonClickedEvent()' in lobby and 'safePanel.AddComponent<Window>()' in lobby,
+ 'main menu chrome and navigation restored': 'RestoreChrome()' in lobby and 'playButton.navigation=savedPlayNavigation' in lobby,
  'existing Mods panel retains priority': 'GetComponent<AndroidModsMenu>()?.IsOpen != true' in lobby,
 }
 for name,ok in checks.items():
