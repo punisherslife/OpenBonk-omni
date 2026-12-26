@@ -79,6 +79,43 @@ var helloLarge=new ProtocolHello{ConnectionId=1,ProtocolVersion=1,ModVersion=new
 Check(guestBinding.Messages.OfType<ProtocolHello>().Last().ModVersion.Length==1600,"oversized encrypted datagram promoted to reliable delivery");
 Check(!GameMessageGuard.ClientMaySend(g2.LocalId,new GoldChanged{OwnerId=1})&&!GameMessageGuard.ClientMaySend(g2.LocalId,new PlayerUpdate{ConnectionId=g2.LocalId,Position=new System.Numerics.Vector3(float.NaN,0,0)}),"guest identity and non-finite position rejected");
 guestBridge.Dispose();Pump(()=>!hostApi.HasAllPeersConnected(),h2);Check(!hostApi.AreAllPeersReady()&&hostBinding.Disconnected.Contains(g2.LocalId),"disconnect clears native readiness and notifies game binding");
+// End-to-end invite, explicit lobby and reconnect on the same port.
+var durableKey=DirectSession.CreateInviteSecret();int durablePort=Port();
+// The managed test environment restricts non-loopback networking; verify
+// private LAN endpoints round trip independently, and simulate both peers on loopback.
+string lan="127.0.0.1";
+string lanCode=DirectInvite.Encode("192.168.1.50",durablePort,durableKey);
+Check(DirectInvite.TryDecode(lanCode,out string lanIp,out int lanPort,out _)&&lanIp=="192.168.1.50"&&lanPort==durablePort,"LAN private IPv4 invite supported");
+string code=DirectInvite.Encode(lan,durablePort,durableKey);
+Check(DirectInvite.TryDecode(code,out string joinIp,out int joinPort,out string joinKey)&&joinIp==lan&&joinPort==durablePort&&joinKey==durableKey,"invite contains exact endpoint and full 256-bit secret");
+Check(DirectInvite.Encode(lan,durablePort,durableKey)==code&&DirectInvite.Encode(lan,durablePort==65535?65534:durablePort+1,durableKey)!=code,"same endpoint and key produce stable reusable invite");
+Check(!DirectInvite.TryDecode(code[..^1],out _,out _,out _)&&!DirectInvite.TryDecode("OB2-"+code[4..],out _,out _,out _)&&!DirectInvite.IsAddress("224.0.0.1",out _),"invalid or unsupported invite rejected");
+for(int round=0;round<2;round++){
+    using var lobbyHost=new DirectSession(true,durableKey,"Owner"){RequireLobbyStart=true,MaxGuests=1};
+    using var lobbyGuest=new DirectSession(false,joinKey,"Friend"){RequireLobbyStart=true,MaxGuests=1};
+    lobbyHost.StartHost(durablePort,false);lobbyGuest.Join(joinIp,joinPort);
+    Pump(()=>lobbyGuest.Connected,lobbyHost,lobbyGuest);
+    Check(lobbyGuest.Connected&&!lobbyHost.LobbyStarted&&!lobbyHost.TryStartLobby(),$"round {round+1}: authenticated loopback join cannot start before ready");
+    using var premature=new DirectGameTransport();
+    bool denied=false;try{premature.Attach(lobbyHost,new GameBinding());}catch(InvalidOperationException){denied=true;}
+    Check(denied,"native gameplay attachment rejected before host starts");
+    Check(lobbyGuest.SetGuestLobbyReady(true),"guest ready sent");Pump(()=>lobbyHost.GuestLobbyReady,lobbyHost,lobbyGuest);
+    Check(lobbyHost.GuestLobbyReady,"host received readiness");
+    Check(lobbyGuest.SetGuestLobbyReady(false),"guest can unready");Pump(()=>!lobbyHost.GuestLobbyReady,lobbyHost,lobbyGuest);
+    Check(!lobbyHost.TryStartLobby(),"unready guest blocks start");
+    lobbyGuest.SetGuestLobbyReady(true);Pump(()=>lobbyHost.GuestLobbyReady,lobbyHost,lobbyGuest);
+    Check(lobbyHost.TryStartLobby(),"host starts ready lobby");Pump(()=>lobbyGuest.LobbyStarted,lobbyHost,lobbyGuest);
+    Check(lobbyGuest.LobbyStarted&&!lobbyHost.AcceptingPlayers&&!lobbyGuest.SetGuestLobbyReady(false),"authenticated start reaches guest and locks lobby");
+    using var hb=new DirectGameTransport();using var gb=new DirectGameTransport();
+    hb.Attach(lobbyHost,new GameBinding());gb.Attach(lobbyGuest,new GameBinding());
+    gb.SendToHost<IGameNetworkMessage>(new PlayerUpdate{ConnectionId=lobbyGuest.LocalId,Position=new System.Numerics.Vector3(2,3,4)},NetDelivery.Unreliable);
+    Pump(()=>hb.DescribeMovement().Contains("received=1"),lobbyHost,lobbyGuest);
+    Check(hb.DescribeMovement().Contains("routed=1")&&gb.DescribeMovement().Contains("sent=1"),"unreliable guest movement reaches host and counters measure actual routed packet");
+    hb.SendToAllClients(new PlayersStateUpdate {States=new[]{new PlayerState{ConnectionId=1}}},NetDelivery.Unreliable);
+    Pump(()=>gb.DescribeMovement().Contains("received=1"),lobbyHost,lobbyGuest);
+    Check(gb.DescribeMovement().Contains("routed=1")&&hb.DescribeMovement().Contains("sent=1"),"unreliable host player stream reaches guest");
+
+}
 Console.WriteLine($"{checks} checks passed; desktop network and service-boundary fixture, not Android gameplay.");
 
 sealed class GameBinding:IDirectGameBindings

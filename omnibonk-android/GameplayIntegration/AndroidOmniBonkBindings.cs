@@ -1,7 +1,7 @@
 // Integration source to compile together with the ported original OmniBonk
 // gameplay services and the reconstructed OpenBonk Assembly-CSharp. It replaces
 // both original desktop matchmaking services, rather than running a second stack.
-#if UNITY_ANDROID && !UNITY_EDITOR
+#if (UNITY_ANDROID && !UNITY_EDITOR) || OMNIBONK_COMPILE_DIAGNOSTICS
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -25,16 +25,21 @@ namespace OmniBonk.Android
         private readonly ManualLogSource log;
         private readonly DirectGameTransport direct = new DirectGameTransport();
         private int generation;
-        public AndroidUdpService(IPlayerManagerService players,ManualLogSource logger){this.players=players;log=logger;}
+        private bool completedRun;
+        public AndroidUdpService(IPlayerManagerService players,ManualLogSource logger)
+        {
+            this.players=players;log=logger;
+            EventManager.SubscribeGameOverEvents(_=>{if(direct.Attached){completedRun=true;ReportMovement();}});
+        }
         public bool Active=>direct.Attached;
         internal bool EnterVerifiedLobby(DirectSession session)
         {
             var menu=UnityEngine.Object.FindObjectOfType<MainMenu>(true);
             if(menu==null||!menu.gameObject.activeInHierarchy||direct.Attached||Plugin.Instance?.NetworkHandler==null)return false;
-            if(!session.Connected||session.ConnectedPeers.Count!=1)return false;
+            if(!session.Connected||session.ConnectedPeers.Count!=1||!session.LobbyStarted)return false;
             try
             {
-                ++generation;
+                ++generation;completedRun=false;AndroidMovementDiagnostics.Reset();
                 Plugin.Instance.SetMainMenu(menu);
                 direct.Attach(session,this);
                 // The native gameplay service's lifecycle determines when SafeMenu
@@ -84,6 +89,12 @@ namespace OmniBonk.Android
             MainThreadDispatcher.Enqueue(()=>{
                 if(expected!=generation||!direct.Attached)return;
                 log.LogInfo("Direct Android peer left: "+connectionId);
+                if(completedRun)
+                {
+                    // The other player may leave the results screen first. Do not
+                    // dismiss our results; reconnect from the main menu when we leave.
+                    return;
+                }
                 // With exactly two players, host/last-guest loss returns to menu,
                 // like the original UdpClientService. Do not enqueue stale gameplay events after reset.
                 Plugin.Instance.NetworkHandler.ResetNetworking();
@@ -95,7 +106,19 @@ namespace OmniBonk.Android
         public bool Initialize()=>direct.Attached;
         public void Poll()=>direct.Poll();
         public Task<bool> HandleMatch(MatchInfo matchInfo,uint selfConnectionId,string rdvServerHost,uint rdvServerPort,bool enabledSharedExperience)=>Task.FromResult(false);
-        public void Reset(){++generation;direct.Dispose();OmniSafeTouchPolicy.ClearSession();}
+        public void Reset()
+        {
+            if(direct.Attached)
+            {
+                ReportMovement();
+                if(completedRun)OmniBonkAndroidLobby.RequestRematch();else OmniBonkAndroidLobby.ForgetRoom();
+            }
+            ++generation;direct.Dispose();completedRun=false;AndroidMovementDiagnostics.Reset();OmniSafeTouchPolicy.ClearSession();
+        }
+        internal void ReportMovement()
+        {
+            if(direct.Attached)log.LogInfo("[android-movement] "+direct.DescribeMovement()+", "+AndroidMovementDiagnostics.Describe());
+        }
         public int GetNetPeerCount()=>direct.HasAllPeersConnected()?1:0;
         public void UpdateMode(bool isHost){if(direct.IsHost().HasValue&&direct.IsHost()!=isHost)throw new InvalidOperationException("Direct role mismatch");}
         public void CancelAnyNatIntroduction(){} // no rendezvous operations exist in this implementation
@@ -133,6 +156,25 @@ namespace OmniBonk.Android
         internal static Func<bool> Predicate;
         public static bool Enabled=>Predicate!=null&&Predicate();
     }
+    // Tiny counters on existing movement paths, formatted only when a session ends.
+    internal static class AndroidMovementDiagnostics
+    {
+        private static long accepted,changed,applied,noModel,noAnimator;
+        private static Vector3 last;
+        private static bool hasLast;
+        internal static void RecordSnapshot(Vector3 pos)
+        {
+            accepted++;
+            if(!hasLast||(last-pos).sqrMagnitude>.000001f)changed++;
+            last=pos;hasLast=true;
+        }
+        internal static void RecordApplied()=>applied++;
+        internal static void RecordMissingModel()=>noModel++;
+        internal static void RecordMissingAnimator()=>noAnimator++;
+        internal static string Describe()=>$"accepted snapshots={accepted}, position changes={changed}, applied poses={applied}, missing model={noModel}, missing animator={noAnimator}";
+        internal static void Reset(){accepted=changed=applied=noModel=noAnimator=0;last=Vector3.zero;hasLast=false;}
+    }
+
     internal static class AndroidOmniBonkBootstrap
     {
         // Call before service provider is built, in place of the desktop transport registrations.
@@ -149,8 +191,31 @@ namespace OmniBonk.Android
             ModConfig.UseSteamTransport.Value=false;
             var transport=Plugin.Services.GetRequiredService<AndroidUdpService>();
             AndroidHookGate.Predicate=()=>transport.Active;
-            OmniBonkAndroidLobby.Register(transport.EnterVerifiedLobby,()=>ModConfig.PlayerName.Value,()=>ModConfig.EnabledSharedExperience.Value);
+            OmniBonkAndroidLobby.Register(transport.EnterVerifiedLobby,GetNativePlayerName,()=>ModConfig.EnabledSharedExperience.Value);
+        }
+        // OpenBonk's own launcher sets this extra and its leaderboard caches the same
+        // key. Use that name for both handshake and subsequent original player snapshots.
+        private static string GetNativePlayerName()
+        {
+            string name=PlayerPrefs.GetString("openbonk.player_name","Player");
+#if UNITY_ANDROID && !UNITY_EDITOR
+            try
+            {
+                using var unity=new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+                using var activity=unity.GetStatic<AndroidJavaObject>("currentActivity");
+                using var intent=activity.Call<AndroidJavaObject>("getIntent");
+                string launcher=intent.Call<string>("getStringExtra","openbonk_player_name");
+                if(!string.IsNullOrWhiteSpace(launcher))name=launcher.Trim();
+            }
+            catch(Exception){}
+#endif
+            name=(name??"").Trim();if(name.Length==0)name="Player";
+            while(System.Text.Encoding.UTF8.GetByteCount(name)>64)
+                name=name.Substring(0,name.Length-(name.Length>=2&&char.IsSurrogatePair(name,name.Length-2)?2:1));
+            ModConfig.PlayerName.Value=name;
+            return name;
         }
     }
 }
 #endif
+

@@ -23,7 +23,7 @@ public sealed class DirectSession : IDisposable
     const int MaxWireBytes=33000;
     const int MaxHandshakePeers=5;
     const byte ControlChannel=0, GameChannel=1;
-    const byte Welcome=1, Ack=2, Ready=3, Game=4;
+    const byte Welcome=1, Ack=2, Ready=3, Game=4, LobbyReady=5, LobbyStart=6;
     readonly EventBasedNetListener listener = new();
     readonly NetManager manager;
     readonly Dictionary<int,Link> links=new();
@@ -51,6 +51,22 @@ public sealed class DirectSession : IDisposable
     public MatchInfo GetMatchInfo()=>new MatchInfo { Seed=Seed, EnabledSharedExperience=SharedExperience, Peers=host ? new[]{new PeerInfo{ConnectionId=1,IsHost=true,HostConnectionId=1,Name=name}}.Concat(links.Values.Where(l=>l.Ready).Select(l=>new PeerInfo{ConnectionId=l.Id,IsHost=false,HostConnectionId=1,Name=l.Name})).ToArray() : new[]{new PeerInfo{ConnectionId=1,IsHost=true,HostConnectionId=1,Name=HostName},new PeerInfo{ConnectionId=LocalId,IsHost=false,HostConnectionId=1,Name=name}} };
     public bool Connected{get;private set;}
     public bool AcceptingPlayers{get;set;}=true;
+    // Explicit player readiness is separate from the authenticated handshake.
+    public bool RequireLobbyStart{get;set;}
+    public bool GuestLobbyReady{get;private set;}
+    public bool LobbyStarted{get;private set;}
+    public bool SetGuestLobbyReady(bool ready)
+    {
+        if(host||!RequireLobbyStart||!Connected||LobbyStarted)return false;
+        var link=FindReadyLink(1);if(link==null)return false;
+        SendControl(link,LobbyReady,new[]{ready?(byte)1:(byte)0});GuestLobbyReady=ready;return true;
+    }
+    public bool TryStartLobby()
+    {
+        if(!host||!RequireLobbyStart||LobbyStarted||!GuestLobbyReady||ConnectedPeers.Count!=1)return false;
+        var link=FindReadyLink(ConnectedPeers[0]);if(link==null)return false;
+        AcceptingPlayers=false;LobbyStarted=true;SendControl(link,LobbyStart,Array.Empty<byte>());return true;
+    }
     public int MaxGuests{get;set;}=MaxHandshakePeers;
     public int LocalPort=>manager.LocalPort;
     public IReadOnlyList<uint> ConnectedPeers=>readyPeers;
@@ -126,6 +142,16 @@ public sealed class DirectSession : IDisposable
                 var hn=bytes.Take(32).ToArray();if(!PacketCipher.FixedEquals(HostProof(clientNonce,hn),bytes,32))return;
                 links.Add(peer.Id,new Link(peer,1,secret,clientNonce,hn,false));return;
             }
+            // LiteNetLib 1.3.5's bare Unreliable packet header does not carry
+            // channelNumber. On receive it reports 0 even when Send used channel 1.
+            // All unreliable traffic in this protocol is GAME traffic; control
+            // always uses ReliableOrdered. Authenticate the SAME logical lane the
+            // sender sealed, not the library's implicit channel 0.
+            if(delivery==DeliveryMethod.Unreliable)
+            {
+                if(channel!=ControlChannel&&channel!=GameChannel)return;
+                channel=GameChannel;
+            }
             if(!links.TryGetValue(peer.Id,out var link)||channel>GameChannel)return;
             if(!link.Incoming.TryOpen(Lane(channel,delivery),bytes,out var plain)||plain==null||plain.Length==0)return;
             var payload=plain.AsSpan(1).ToArray();
@@ -153,12 +179,16 @@ public sealed class DirectSession : IDisposable
             link.Name=ValidateName(new UTF8Encoding(false,true).GetString(payload));link.Ready=true;RefreshReadyPeers();
             SendControl(link,Ready,Array.Empty<byte>());PeerJoined?.Invoke(link.Id);return;
         }
-        if(!host&&type==Ready&&LocalId>=2&&!link.Ready&&payload.Length==0){link.Ready=true;RefreshReadyPeers();Connected=true;PeerJoined?.Invoke(1);SessionReady?.Invoke();}
+        if(!host&&type==Ready&&LocalId>=2&&!link.Ready&&payload.Length==0){link.Ready=true;RefreshReadyPeers();Connected=true;PeerJoined?.Invoke(1);SessionReady?.Invoke();return;}
+        if(!RequireLobbyStart||!link.Ready||LobbyStarted)return;
+        if(host&&type==LobbyReady&&payload.Length==1&&payload[0]<=1){GuestLobbyReady=payload[0]==1;return;}
+        // Host's accepted start is authoritative even if a guest unready click raced it.
+        if(!host&&link.Id==1&&type==LobbyStart&&payload.Length==0){LobbyStarted=true;AcceptingPlayers=false;}
     }
     void OnDisconnected(NetPeer peer)
     {
         pending.Remove(new IPEndPoint(peer.Address,peer.Port));
-        if(links.TryGetValue(peer.Id,out var link)){links.Remove(peer.Id);RefreshReadyPeers();if(link.Ready)PeerLeft?.Invoke(link.Id);link.Dispose();}
+        if(links.TryGetValue(peer.Id,out var link)){links.Remove(peer.Id);RefreshReadyPeers();GuestLobbyReady=false;if(link.Ready)PeerLeft?.Invoke(link.Id);link.Dispose();}
         if(!host){Connected=false;Failure?.Invoke("Disconnected from host");}
     }
     static byte Lane(byte channel,DeliveryMethod d)=>(byte)(channel*8+(int)d);
@@ -202,3 +232,4 @@ public sealed class DirectSession : IDisposable
         public void Dispose(){Incoming.Dispose();Outgoing.Dispose();}
     }
 }
+

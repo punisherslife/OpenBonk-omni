@@ -30,15 +30,25 @@ public sealed class DirectGameTransport : INetTransport, IDisposable
     private DirectSession? session;
     private IDirectGameBindings? bindings;
     private readonly HashSet<uint> chosenCharacters=new();
+    private long movementSent,movementFailed,movementReceived,movementRouted,movementRejected;
+    public string DescribeMovement()=>$"sent={movementSent}, failed={movementFailed}, received={movementReceived}, routed={movementRouted}, rejected={movementRejected}";
+    private static bool IsMovement(IGameNetworkMessage message)=>message is PlayerUpdate||message is PlayersStateUpdate;
+    private static bool IsMovementLabel(string label)=>label==nameof(PlayerUpdate)||label==nameof(PlayersStateUpdate);
+    private void RouteMessage(IGameNetworkMessage message,bool isHost,IDirectGameBindings game)
+    {
+        bool ok=game.Route(message,isHost);
+        if(IsMovement(message)){if(ok)movementRouted++;else movementRejected++;}
+        if(!ok)OnWarning(isHost?"Unknown guest game message":"Unknown host game message");
+    }
     public uint LocalId=>session?.LocalId??0;
     public bool Attached=>session!=null;
     public void Attach(DirectSession direct, IDirectGameBindings game)
     {
         if(session!=null)throw new InvalidOperationException("Already attached");
-        if(direct==null||game==null||!direct.Connected||direct.ConnectedPeers.Count!=1)throw new InvalidOperationException("Two authenticated Android players required");
+        if(direct==null||game==null||!direct.Connected||direct.ConnectedPeers.Count!=1||(direct.RequireLobbyStart&&!direct.LobbyStarted))throw new InvalidOperationException("Two authenticated Android players required");
         var match=direct.GetMatchInfo();var roster=match.Peers.ToArray();
         if(roster.Length!=2||roster.Select(p=>p.ConnectionId).Distinct().Count()!=2||roster.Count(p=>p.IsHost==true&&p.ConnectionId==1)!=1||!roster.Any(p=>p.ConnectionId==direct.LocalId))throw new InvalidOperationException("Invalid direct roster");
-        session=direct;bindings=game;direct.AcceptingPlayers=false;
+        session=direct;bindings=game;direct.AcceptingPlayers=false;movementSent=movementFailed=movementReceived=movementRouted=movementRejected=0;
         try{
             game.InitializeMatch(match,direct.LocalId,direct.IsHost);
             direct.Received+=Receive;direct.PeerLeft+=OnPeerLeft;direct.Failure+=OnWarning;
@@ -51,15 +61,16 @@ public sealed class DirectGameTransport : INetTransport, IDisposable
     {
         var s=session;var game=bindings;if(s==null||game==null||!s.ConnectedPeers.Contains(sender))return;
         // Clients receive gameplay only from their authenticated host, never from another direct peer.
-        if(!s.IsHost){if(sender==1&&!game.Route(message,false))OnWarning("Unknown host game message");return;}
-        if(!GameMessageGuard.ClientMaySend(sender,message)){OnWarning("Rejected unexpected or mismatched guest message: "+message.GetType().Name);return;}
+        if(IsMovement(message))movementReceived++;
+        if(!s.IsHost){if(sender==1)RouteMessage(message,false,game);return;}
+        if(!GameMessageGuard.ClientMaySend(sender,message)){if(IsMovement(message))movementRejected++;OnWarning("Rejected unexpected or mismatched guest message: "+message.GetType().Name);return;}
         if(message is Introduced)return; // Authenticated welcome already populated identity; never reassign from payload.
         if(message is SelectedCharacter selected){
             // Mirror the original UDP/Steam transport's special host-side handling.
             if(!game.ApplyGuestCharacter(selected))return;
             chosenCharacters.Add(sender);SendToAllClientsExcept(sender,selected);game.GuestSelectionChanged();return;
         }
-        if(!game.Route(message,true))OnWarning("Unknown guest game message");
+        RouteMessage(message,true,game);
     }
     public void Poll()=>session?.Poll();
     public bool DisconnectPeer(uint id)=>session?.DisconnectPeer(id)==true;
@@ -76,7 +87,7 @@ public sealed class DirectGameTransport : INetTransport, IDisposable
         if(IsHost()!=false){OnWarning("Only a guest may send to host");return;}
         var packet=MemoryPackSerializer.Serialize<IGameNetworkMessage>(data);
         // Match original UDP client's 1000-byte promotion rule for sizable state messages.
-        SendRaw(1,packet,packet.Length>=1000?NetDelivery.ReliableOrdered:delivery??NetDelivery.ReliableSequenced,typeof(T).Name);
+        SendRaw(1,packet,packet.Length>=1000?NetDelivery.ReliableOrdered:delivery??NetDelivery.ReliableSequenced,(data is PlayerUpdate?nameof(PlayerUpdate):typeof(T).Name));
     }
     public void SendToClient<T>(uint connectionId,T data)where T:IGameNetworkMessage
     {
@@ -92,7 +103,9 @@ public sealed class DirectGameTransport : INetTransport, IDisposable
     private void SendRaw(uint id,byte[] payload,NetDelivery delivery,string messageType)
     {
         var method=delivery switch{NetDelivery.Unreliable=>DeliveryMethod.Unreliable,NetDelivery.ReliableUnordered=>DeliveryMethod.ReliableUnordered,NetDelivery.ReliableSequenced=>DeliveryMethod.ReliableSequenced,_=>DeliveryMethod.ReliableOrdered};
-        if(session?.SendSerialized(id,payload,method)!=true)OnWarning("Direct send failed for "+messageType);
+        bool sent=session?.SendSerialized(id,payload,method)==true;
+        if(IsMovementLabel(messageType)){if(sent)movementSent++;else movementFailed++;}
+        if(!sent)OnWarning("Direct send failed for "+messageType);
     }
     public int GetLatency(uint connectionId)=>session?.GetLatency(connectionId)??-1;
     public string DescribeLink(uint connectionId)=>GetLatency(connectionId)<0?"Direct UDP disconnected":"Direct UDP "+GetLatency(connectionId)+" ms";
@@ -167,3 +180,4 @@ public static class GameMessageGuard
         };
     }
 }
+
