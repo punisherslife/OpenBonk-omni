@@ -11,11 +11,11 @@ new=[source/'OmniSafeTouchPolicy.cs',source/'OmniBonkAndroidLobby.cs']
 for p in [root/x for x in changed]+new:
     assert not parser.parse(p.read_bytes()).root_node.has_error, str(p)
     print('PASS C# syntax:',p.name)
-print('PASS: parses all ten touched files and two new source files')
+print('PASS: parses all touched files and two new source files')
 read=lambda p:(source/p).read_text()
 policy=read('OmniSafeTouchPolicy.cs'); touch=read('AndroidTouchControls.cs');encounter=read('Assets/Scripts/UI/InGame/Levelup/EncounterWindows.cs');lobby=read('OmniBonkAndroidLobby.cs'); native=read('AndroidNativeInput.cs')
 checks={
- 'active multiplayer run and touch-mode gate': 'IsOmniBonkRun()' in policy and 'touch_controls != 0' in policy and '#if UNITY_ANDROID && !UNITY_EDITOR' in policy,
+ 'active multiplayer run and touch-mode gate': 'IsOmniBonkRun()' in policy and 'touch_controls != 0' in policy and 'UNITY_ANDROID && !UNITY_EDITOR' in policy,
  'visible overlay during reward without altering native pause': '(!UiManager.Instance.encounterWindows.HasEncounter() || OmniSafeTouchPolicy.Active)' in touch and '(!MyTime.paused || AndroidTouchLayoutEditor.Editing || OmniSafeTouchPolicy.Active)' in touch,
  'guard before native opening': encounter.index('OmniSafeTouchPolicy.BeforeOpen(this, activeEncounterWindow)') < encounter.index('activeEncounterWindow?.Open(kind)'),
  'restore on close and destruction': encounter.count('OmniSafeTouchPolicy.End(this)')==2,
@@ -36,6 +36,12 @@ checks={
  'original card size, palette and explicit form geometry': 'new Vector2(500,785)' in lobby and '#1B1714' in lobby and 'Top((RectTransform)joinAddress.transform,0,-343,430,54)' in lobby,
  'native button and window navigation, no PLAY handlers retained': 'OmniBonkNativeLobbyButton : MyButtonNormal' in lobby and 'b.onClick=new Button.ButtonClickedEvent()' in lobby and 'safePanel.AddComponent<Window>()' in lobby,
  'main menu chrome and navigation restored': 'RestoreChrome()' in lobby and 'playButton.navigation=savedPlayNavigation' in lobby,
+ 'settings accessible from original OmniBonk lobby and return without joining': 'BuildSafeSettings();' in lobby and 'if(showingSettings){ShowForm();' in lobby,
+ 'local defaults enabled and no solo config changes': 'GetInt(Prefix+"Enabled", 1)' in policy and 'Enabled && InMultiplayer' in policy,
+ 'touch and native raycast guard unchanged': 'raycaster.Raycast(pointer, nativeHits)' in policy and 'OmniSafeTouchPolicy.RewardOwnsTouch(eventData)' in policy,
+ 'native baseline capture and restore, independent chest layout': 'originalPosition = rect.anchoredPosition' in policy and 'originalScale = rect.localScale' in policy and 'chestLayout = window is ChestWindowUi' in policy and 'layoutRoot.anchoredPosition = originalPosition;' in policy and 'ClampToParent(parent)' in policy,
+ 'three native Unity sliders, preference persistence': lobby.count('=MakeSlider(root,')==3 and 'SetValueWithoutNotify' in lobby and 'PlayerPrefs.SetFloat' in policy,
+ 'suppression only for known reward effects; no chest opening changes': 'OmniSafeTouchPolicy.SetRewardEffect(effects,' in read('LevelupScreen.cs') and 'OmniSafeTouchPolicy.SetRewardEffect(particles, true)' in read('EncounterUi.cs') and 'OmniSafeTouchPolicy.SetRewardEffect(levelupParticles.gameObject, true)' in read('Assets/Scripts/Actors/Player/MyPlayer.cs') and 'StopEmittingAndClear' in policy,
  'existing Mods panel retains priority': 'GetComponent<AndroidModsMenu>()?.IsOpen != true' in lobby,
 }
 for name,ok in checks.items():

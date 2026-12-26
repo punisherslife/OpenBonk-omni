@@ -3,6 +3,7 @@
 Do not apply to a packaged APK. Does not access game assets or install anything.
 """
 from pathlib import Path
+from update_safemenu import REPLACEMENTS
 import argparse, subprocess, shutil
 BASE='6442264a1cee71f5057ecf1aca5fbb09e8c396e1'
 P='unity/OpenBonk/Assets/Scripts/Assembly-CSharp'
@@ -42,7 +43,9 @@ def main():
     add('UpgradePicker.cs',
         ('if (numUpgrades > 0 && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(buttons[0].gameObject);','if (!OmniSafeTouchPolicy.Active && numUpgrades > 0 && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(buttons[0].gameObject);'),
         ('private void KeyboardInput()\n\t{','private void KeyboardInput()\n\t{\n\t\tif (OmniSafeTouchPolicy.Active) return;'))
-    add('EncounterUi.cs',('private void KeyboardInput()\n\t{','private void KeyboardInput()\n\t{\n\t\tif (OmniSafeTouchPolicy.Active) return;'))
+    add('EncounterUi.cs',('private void KeyboardInput()\n\t{','private void KeyboardInput()\n\t{\n\t\tif (OmniSafeTouchPolicy.Active) return;'), *REPLACEMENTS['EncounterUi.cs'])
+    for rel,pairs in REPLACEMENTS.items():
+        if rel!='EncounterUi.cs': add(rel,*pairs)
     add('Window.cs',('private void DelayedButtonFocus()\n\t{','private void DelayedButtonFocus()\n\t{\n\t\tif (OmniSafeTouchPolicy.Active) return;'),('private void RecoverButtonFocus()\n\t{','private void RecoverButtonFocus()\n\t{\n\t\tif (OmniSafeTouchPolicy.Active) return;'))
     add('Assets/Scripts/Managers/ButtonManager.cs',('if (!enabled || btn == null || EventSystem.current == null || !btn.gameObject.activeInHierarchy) return;','if (OmniSafeTouchPolicy.Active || !enabled || btn == null || EventSystem.current == null || !btn.gameObject.activeInHierarchy) return;'))
     add('UiFocusManager.cs',('private void Update()\n\t{','private void Update()\n\t{\n\t\tif (OmniSafeTouchPolicy.Active) return;'))

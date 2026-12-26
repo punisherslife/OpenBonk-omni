@@ -34,6 +34,11 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     private float joinDeadline;
     private bool localHost;
     private Rect lastSafe;
+    private GameObject safeSettings;
+    private TextMeshProUGUI title, subtitle, xValue, yValue, scaleValue;
+    private Button safeButton, enabledButton, effectsButton, groupButton, resetButton;
+    private Slider xSlider, ySlider, scaleSlider;
+    private bool showingSettings, editChest;
     private int lastWidth, lastHeight;
 
     // The full port must register from a bootstrapped game-session adapter.
@@ -101,8 +106,8 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         card.gameObject.AddComponent<Image>().color=Ink("#0A0908");
         var fill=RectChild(card,"Fill");Stretch(fill);fill.offsetMin=new Vector2(3,3);fill.offsetMax=new Vector2(-3,-3);
         fill.gameObject.AddComponent<Image>().color=Ink("#1B1714",.98f);fill.GetComponent<Image>().raycastTarget=false;
-        var title=AddLabel(card,"Your Lobby",30,34);Top(title.rectTransform,0,-16,450,34);title.color=Ink("#F2DFA6");
-        var sub=AddLabel(card,"Direct IP",18,22);Top(sub.rectTransform,0,-54,450,22);sub.color=Ink("#A99C86");
+        title=AddLabel(card,"Your Lobby",30,34);Top(title.rectTransform,0,-16,450,34);title.color=Ink("#F2DFA6");
+        subtitle=AddLabel(card,"Direct IP",18,22);Top(subtitle.rectTransform,0,-54,450,22);subtitle.color=Ink("#A99C86");
         Rule(card,-82);
 
         form=RectChild(card,"Connection options").gameObject;Stretch((RectTransform)form.transform);
@@ -122,12 +127,14 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         waiting.SetActive(false);
         Rule(card,-545);
         status=AddLabel(card,"",20,74);Top(status.rectTransform,0,-555,430,74);status.color=Ink("#E8B94F");status.enableWordWrapping=true;
-        backButton=MakeButton(card,"Back",CancelAndHide);PlaceButton(backButton,0,-671);
+        backButton=MakeButton(card,"Back",Back);PlaceButton(backButton,-115,-671);
+        safeButton=MakeButton(form.transform,"SafeMenu",ShowSafeSettings);PlaceButton(safeButton,115,-671);
+        BuildSafeSettings();
 
         // Same native window registry as the PC lobby: controller focus can't get stuck on PLAY.
         lobbyWindow=safePanel.AddComponent<Window>();lobbyWindow.startBtn=hostButton.GetComponentInParent<MyButton>();
         Link(hostPort,null,hostButton);Link(hostButton,hostPort,joinAddress);Link(joinAddress,hostButton,joinSecret);
-        Link(joinSecret,joinAddress,joinButton);Link(joinButton,joinSecret,backButton);Link(backButton,joinButton,null);
+        Link(joinSecret,joinAddress,joinButton);Link(joinButton,joinSecret,safeButton);Link(safeButton,joinButton,backButton);Link(backButton,safeButton,null);
         Link(copyButton,null,backButton);
         Canvas.ForceUpdateCanvases();FitCard(safe);
         WindowManager.activeWindow?.FindAllButtonsInWindow();
@@ -145,7 +152,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         if (shown && (!atMain || (safePanel!=null&&!safePanel.activeSelf))) { CancelAndHide(); return; }
         openerRoot.SetActive(atMain&&!shown);
         if (!shown) return;
-        if (MyInputManager.GetButtonDown(MyInputManager.UIAbort) && (joinAddress == null || !joinAddress.isFocused) && (joinSecret == null || !joinSecret.isFocused) && (hostPort == null || !hostPort.isFocused)) { CancelAndHide(); return; }
+        if (MyInputManager.GetButtonDown(MyInputManager.UIAbort) && (joinAddress == null || !joinAddress.isFocused) && (joinSecret == null || !joinSecret.isFocused) && (hostPort == null || !hostPort.isFocused)) { Back(); return; }
         if (session == null) return;
         session.Poll();
         if ((!localHost && session.Connected) || (localHost && session.ConnectedPeers.Count > 0))
@@ -174,6 +181,8 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     }
     private void Hide()
     {
+        if(showingSettings)OmniSafeAndroidSettings.Save();
+        showingSettings=false;
         shown=false;if(safePanel!=null)safePanel.SetActive(false);RestoreChrome();
         invite=null;if(inviteText!=null)inviteText.text="";if(joinSecret!=null)joinSecret.text="";
         if(opener!=null&&menu!=null&&menu.tabMenu!=null&&menu.tabMenu.activeInHierarchy)
@@ -197,8 +206,117 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     }
     private void CancelAndHide(){CancelSession();Hide();}
     private void CancelSession(){var current=session;session=null;if(current!=null)current.Dispose();invite=null;}
-    private void ShowForm(){waiting.SetActive(false);form.SetActive(true);if(lobbyWindow!=null){lobbyWindow.startBtn=hostButton.GetComponentInParent<MyButton>();lobbyWindow.FindAllButtonsInWindow();}Link(backButton,joinButton,null);}
-    private void ShowWaiting(bool host){form.SetActive(false);waiting.SetActive(true);copyButton.GetComponentInParent<MyButton>().gameObject.SetActive(host);inviteText.text=host?"Waiting for your friend.\\nShare your reachable IP:port and private invite.":"Connecting…";Link(backButton,host?copyButton:null,null);if(lobbyWindow!=null){lobbyWindow.startBtn=(host?copyButton:backButton).GetComponentInParent<MyButton>();lobbyWindow.FindAllButtonsInWindow();}EventSystem.current?.SetSelectedGameObject((host?copyButton:backButton).gameObject);}
+    private void ShowForm()
+    {
+        if(showingSettings)OmniSafeAndroidSettings.Save();
+        showingSettings=false;safeSettings.SetActive(false);status.gameObject.SetActive(true);
+        title.text="Your Lobby";subtitle.text="Direct IP";
+        waiting.SetActive(false);form.SetActive(true);
+        PlaceButton(backButton,-115,-671);
+        if(lobbyWindow!=null){lobbyWindow.startBtn=hostButton.GetComponentInParent<MyButton>();lobbyWindow.FindAllButtonsInWindow();}
+        Link(backButton,safeButton,null);
+        var nav=backButton.navigation;nav.selectOnRight=safeButton;backButton.navigation=nav;
+        nav=safeButton.navigation;nav.selectOnLeft=backButton;safeButton.navigation=nav;
+    }
+    private void ShowWaiting(bool host){form.SetActive(false);safeSettings.SetActive(false);PlaceButton(backButton,0,-671);waiting.SetActive(true);copyButton.GetComponentInParent<MyButton>().gameObject.SetActive(host);inviteText.text=host?"Waiting for your friend.\\nShare your reachable IP:port and private invite.":"Connecting…";Link(backButton,host?copyButton:null,null);if(lobbyWindow!=null){lobbyWindow.startBtn=(host?copyButton:backButton).GetComponentInParent<MyButton>();lobbyWindow.FindAllButtonsInWindow();}EventSystem.current?.SetSelectedGameObject((host?copyButton:backButton).gameObject);}
+    private void Back()
+    {
+        if(showingSettings){ShowForm();EventSystem.current?.SetSelectedGameObject(safeButton.gameObject);}
+        else CancelAndHide();
+    }
+
+    private void BuildSafeSettings()
+    {
+        safeSettings=RectChild(card,"OmniSafeMenu settings").gameObject;
+        Stretch((RectTransform)safeSettings.transform);
+        var root=safeSettings.transform;
+        var hint=AddLabel(root,"Multiplayer only / Solo unchanged",18,26);
+        Top(hint.rectTransform,0,-95,450,26);hint.color=Ink("#A99C86");
+        enabledButton=MakeButton(root,"SafeMenu: ON",()=>{OmniSafeAndroidSettings.Enabled=!OmniSafeAndroidSettings.Enabled;RefreshSafeSettings();});
+        PlaceButton(enabledButton,0,-127);
+        effectsButton=MakeButton(root,"Hide reward FX: ON",()=>{OmniSafeAndroidSettings.HideEffects=!OmniSafeAndroidSettings.HideEffects;RefreshSafeSettings();});
+        PlaceButton(effectsButton,0,-190);
+        groupButton=MakeButton(root,"Layout: Rewards",()=>{editChest=!editChest;RefreshSafeSettings();});
+        PlaceButton(groupButton,0,-253);
+        xValue=AddLabel(root,"X",20,26);Top(xValue.rectTransform,0,-320,430,26);
+        xSlider=MakeSlider(root,-349,-.25f,.25f,0,v=>ChangeLayout(0,v));
+        yValue=AddLabel(root,"Y",20,26);Top(yValue.rectTransform,0,-390,430,26);
+        ySlider=MakeSlider(root,-419,-.25f,.25f,0,v=>ChangeLayout(1,v));
+        scaleValue=AddLabel(root,"Scale",20,26);Top(scaleValue.rectTransform,0,-460,430,26);
+        scaleSlider=MakeSlider(root,-489,.5f,1f,1,v=>ChangeLayout(2,v));
+        resetButton=MakeButton(root,"Reset layout",()=>{OmniSafeAndroidSettings.SetLayout(editChest,new Vector3(0,0,1));RefreshSafeSettings();});
+        PlaceButton(resetButton,0,-565);
+        Link(enabledButton,null,effectsButton);Link(effectsButton,enabledButton,groupButton);
+        Link(groupButton,effectsButton,xSlider);Link(xSlider,groupButton,ySlider);Link(ySlider,xSlider,scaleSlider);
+        Link(scaleSlider,ySlider,resetButton);Link(resetButton,scaleSlider,backButton);
+        safeSettings.SetActive(false);
+    }
+
+    private void ShowSafeSettings()
+    {
+        if(session!=null)return;
+        showingSettings=true;form.SetActive(false);waiting.SetActive(false);status.gameObject.SetActive(false);
+        title.text="OmniSafeMenu";subtitle.text="Touch and popup layout";
+        safeSettings.SetActive(true);PlaceButton(backButton,0,-671);
+        Link(backButton,resetButton,null);
+        RefreshSafeSettings();
+        if(lobbyWindow!=null){lobbyWindow.startBtn=enabledButton.GetComponentInParent<MyButton>();lobbyWindow.FindAllButtonsInWindow();}
+        EventSystem.current?.SetSelectedGameObject(enabledButton.gameObject);
+    }
+
+    private void SetButtonLabel(Button button,string value)
+    {
+        var native=button.GetComponentInParent<MyButton>();
+        var wrapper=native!=null?native.GetComponent<ButtonTextWrapper>():null;
+        var label=wrapper!=null?wrapper.t_text:button.GetComponentInChildren<TextMeshProUGUI>(true);
+        if(label==null)return;
+        label.text=value;label.fontSize=26;
+        if(wrapper!=null)
+        {
+            label.rectTransform.sizeDelta=new Vector2(Mathf.Min(390,Mathf.Max(1,label.GetPreferredValues(value).x)),40);
+            label.ForceMeshUpdate(false,false);wrapper.Refresh();
+        }
+    }
+
+    private void RefreshSafeSettings()
+    {
+        SetButtonLabel(enabledButton,"SafeMenu: "+(OmniSafeAndroidSettings.Enabled?"ON":"OFF"));
+        SetButtonLabel(effectsButton,"Hide reward FX: "+(OmniSafeAndroidSettings.HideEffects?"ON":"OFF"));
+        SetButtonLabel(groupButton,"Layout: "+(editChest?"Chests":"Rewards"));
+        var value=OmniSafeAndroidSettings.Layout(editChest);
+        xSlider.SetValueWithoutNotify(value.x);ySlider.SetValueWithoutNotify(value.y);scaleSlider.SetValueWithoutNotify(value.z);
+        RefreshLayoutLabels(value);
+    }
+
+    private void RefreshLayoutLabels(Vector3 value)
+    {
+        xValue.text="Horizontal offset: "+Mathf.RoundToInt(value.x*100)+"%";
+        yValue.text="Vertical offset: "+Mathf.RoundToInt(value.y*100)+"%";
+        scaleValue.text="Popup scale: "+Mathf.RoundToInt(value.z*100)+"%";
+    }
+
+    private void ChangeLayout(int axis,float value)
+    {
+        var layout=OmniSafeAndroidSettings.Layout(editChest);
+        if(axis==0)layout.x=value;else if(axis==1)layout.y=value;else layout.z=value;
+        OmniSafeAndroidSettings.SetLayout(editChest,layout);
+        RefreshLayoutLabels(OmniSafeAndroidSettings.Layout(editChest));
+    }
+
+    private static Slider MakeSlider(Transform parent,float y,float min,float max,float initial,UnityEngine.Events.UnityAction<float> onChange)
+    {
+        var rect=RectChild(parent,"Layout slider");Top(rect,0,y,390,36);
+        var bg=RectChild(rect,"Track");Stretch(bg);bg.offsetMin=new Vector2(0,10);bg.offsetMax=new Vector2(0,-10);
+        bg.gameObject.AddComponent<Image>().color=Ink("#2E2721");
+        var fillArea=RectChild(rect,"Fill area");Stretch(fillArea);fillArea.offsetMin=new Vector2(18,10);fillArea.offsetMax=new Vector2(-18,-10);
+        var fill=RectChild(fillArea,"Fill");Stretch(fill);var fi=fill.gameObject.AddComponent<Image>();fi.color=Ink("#A99C86");fi.raycastTarget=false;
+        var handleArea=RectChild(rect,"Handle area");Stretch(handleArea);handleArea.offsetMin=new Vector2(18,0);handleArea.offsetMax=new Vector2(-18,0);
+        var handle=RectChild(handleArea,"Handle");handle.anchorMin=new Vector2(0,0);handle.anchorMax=new Vector2(0,1);handle.sizeDelta=new Vector2(36,0);
+        var image=handle.gameObject.AddComponent<Image>();image.color=Ink("#F2DFA6");
+        var slider=rect.gameObject.AddComponent<Slider>();slider.targetGraphic=image;slider.fillRect=fill;slider.handleRect=handle;
+        slider.minValue=min;slider.maxValue=max;slider.value=initial;slider.onValueChanged.AddListener(onChange);return slider;
+    }
+
     private void SetStatus(string value){if(status!=null)status.text=value;}
 
     private void Host()
@@ -232,7 +350,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         if(split.Length!=2||!IPAddress.TryParse(split[0],out var ip)||ip.AddressFamily!=AddressFamily.InterNetwork||ip.Equals(IPAddress.Any)||ip.Equals(IPAddress.Broadcast)||!int.TryParse(split[1],out port)||port<1||port>65535)return false;
         address=ip.ToString();return true;
     }
-    private void OnDestroy(){CancelSession();RestoreChrome();if(playButton!=null)playButton.navigation=savedPlayNavigation;if(openerRoot!=null)Destroy(openerRoot);if(canvasObject!=null)Destroy(canvasObject);}
+    private void OnDestroy(){if(showingSettings)OmniSafeAndroidSettings.Save();CancelSession();RestoreChrome();if(playButton!=null)playButton.navigation=savedPlayNavigation;if(openerRoot!=null)Destroy(openerRoot);if(canvasObject!=null)Destroy(canvasObject);}
 
     private void RefreshSafeArea(RectTransform safe)
     {
