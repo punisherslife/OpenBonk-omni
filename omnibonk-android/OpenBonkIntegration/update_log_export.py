@@ -503,6 +503,59 @@ def replace_checked(text, old, new, description):
         raise ValueError("Launcher source differs at " + description)
     return text.replace(old, new, 1)
 
+# v3 keeps SAF and adds an explicit Android 10+ Downloads path independent
+# of the device picker. A pending row becomes visible only after a clean close.
+V3_METHOD = V2_METHOD.replace(
+    '    private void chooseGameLogDestination() {',
+    """    private void chooseGameLogDestination() {
+        if (gameLogExportBusy) return;
+        if (android.os.Build.VERSION.SDK_INT < 29) { pickGameLogDestination(); return; }
+        new android.app.AlertDialog.Builder(this)
+            .setTitle(es ? "Exportar registro" : "Export game log")
+            .setMessage(es ? "El registro puede incluir nombres y direcciones de red." :
+                "Logs may include player names and network addresses.")
+            .setPositiveButton(es ? "Descargas" : "Downloads", (dialog, which) -> exportGameLog(null))
+            .setNeutralButton(es ? "Elegir destino" : "Choose location", (dialog, which) -> pickGameLogDestination())
+            .setNegativeButton(android.R.string.cancel, null).show();
+    }
+
+    private void pickGameLogDestination() {"""
+).replace('OpenBonk game diagnostics','OpenBonk game diagnostics / OB32').replace(
+    '            String resultText;',
+    """            String resultText;
+            android.net.Uri pending = null;"""
+).replace(
+    '                OutputStream stream;',
+    """                android.net.Uri target = destination;
+                if (target == null && android.os.Build.VERSION.SDK_INT >= 29) {
+                    android.content.ContentValues meta = new android.content.ContentValues();
+                    meta.put("_display_name", "OpenBonk-game-log-" + System.currentTimeMillis() + ".txt");
+                    meta.put("mime_type", "text/plain");
+                    meta.put("is_pending", 1);
+                    pending = getContentResolver().insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, meta);
+                    target = pending;
+                }
+                if (target == null) throw new IOException("Downloads unavailable");
+                OutputStream stream;"""
+).replace('openOutputStream(destination,','openOutputStream(target,').replace(
+    '                resultText = report.hasGameEntries',
+    """                if (pending != null) {
+                    android.content.ContentValues done = new android.content.ContentValues();
+                    done.put("is_pending", 0);
+                    if (getContentResolver().update(pending, done, null, null) != 1)
+                        throw new IOException("Downloads could not publish the report");
+                    pending = null;
+                }
+                resultText = report.hasGameEntries"""
+).replace(
+    '            } catch (Exception error) {',
+    """            } catch (Exception error) {
+                if (pending != null) {
+                    try { getContentResolver().delete(pending, null, null); }
+                    catch (Exception ignored) {}
+                }"""
+).replace("Choose Downloads and try again.","Try the other save option.").replace("Elegí Descargas e intentá de nuevo.","Probá la otra opción.")
+
 def patch_text(text):
     markers=("private static final int EXPORT_GAME_LOG", "Button exportLog", "if (request == EXPORT_GAME_LOG)")
     for (old,new),marker in zip(CHANGES[:-1],markers):
@@ -511,14 +564,16 @@ def patch_text(text):
         text=replace_checked(text,old,new,old)
     old_method = CHANGES[-1][0]
     v1_method = CHANGES[-1][1]
-    if text.count(V2_METHOD)==1:
+    if text.count(V3_METHOD)==1:
         pass
+    elif text.count(V2_METHOD)==1:
+        text=text.replace(V2_METHOD,V3_METHOD,1)
     elif text.count(v1_method)==1:
-        text=text.replace(v1_method,V2_METHOD,1)
+        text=text.replace(v1_method,V3_METHOD,1)
     else:
         if "private void chooseGameLogDestination" in text or "private void exportGameLog(" in text:
             raise ValueError("Different log export methods already exist")
-        text=replace_checked(text,old_method,V2_METHOD,"export game log methods")
+        text=replace_checked(text,old_method,V3_METHOD,"export game log methods")
     if V2_HELPER.strip() in text:
         if text.count(V2_HELPER.strip())!=1: raise ValueError("Duplicate v2 log export helper")
     elif HELPER.strip() in text:

@@ -96,6 +96,8 @@ for(int round=0;round<2;round++){
     lobbyHost.StartHost(durablePort,false);lobbyGuest.Join(joinIp,joinPort);
     Pump(()=>lobbyGuest.Connected,lobbyHost,lobbyGuest);
     Check(lobbyGuest.Connected&&!lobbyHost.LobbyStarted&&!lobbyHost.TryStartLobby(),$"round {round+1}: authenticated loopback join cannot start before ready");
+    Check(!lobbyGuest.Send(1,new PlayerUpdate{ConnectionId=lobbyGuest.LocalId},DeliveryMethod.Unreliable)
+        &&!lobbyHost.Send(lobbyGuest.LocalId,new PlayersStateUpdate(),DeliveryMethod.Unreliable),"game sends blocked until host start");
     using var premature=new DirectGameTransport();
     bool denied=false;try{premature.Attach(lobbyHost,new GameBinding());}catch(InvalidOperationException){denied=true;}
     Check(denied,"native gameplay attachment rejected before host starts");
@@ -107,7 +109,25 @@ for(int round=0;round<2;round++){
     Check(lobbyHost.TryStartLobby(),"host starts ready lobby");Pump(()=>lobbyGuest.LobbyStarted,lobbyHost,lobbyGuest);
     Check(lobbyGuest.LobbyStarted&&!lobbyHost.AcceptingPlayers&&!lobbyGuest.SetGuestLobbyReady(false),"authenticated start reaches guest and locks lobby");
     using var hb=new DirectGameTransport();using var gb=new DirectGameTransport();
-    hb.Attach(lobbyHost,new GameBinding());gb.Attach(lobbyGuest,new GameBinding());
+    var hostGame=new GameBinding();var guestGame=new GameBinding();
+    hb.Attach(lobbyHost,hostGame);gb.Attach(lobbyGuest,guestGame);
+    // Exercise the run barrier separately from lobby Ready. The host ack is
+    // carried by the full player stream, not the fast PlayersStateUpdate.
+    uint stamp=(uint)round+1;
+    hb.SendToAllClients(new ReadinessRoundStarted{SessionId=stamp,RoundId=1},NetDelivery.ReliableOrdered);
+    Pump(()=>guestGame.Messages.OfType<ReadinessRoundStarted>().Any(),lobbyHost,lobbyGuest);
+    var announced=guestGame.Messages.OfType<ReadinessRoundStarted>().Single();
+    Check(announced.SessionId==stamp&&announced.RoundId==1,"native round announcement");
+    gb.SendToHost<IGameNetworkMessage>(new ClientReadyStamped{ConnectionId=lobbyGuest.LocalId,SessionId=announced.SessionId,RoundId=announced.RoundId},NetDelivery.ReliableOrdered);
+    Pump(()=>hostGame.Messages.OfType<ClientReadyStamped>().Any(),lobbyHost,lobbyGuest);
+    var report=hostGame.Messages.OfType<ClientReadyStamped>().Single();
+    Check(report.ConnectionId==lobbyGuest.LocalId&&report.SessionId==stamp&&report.RoundId==1,"authenticated stamped client ready reaches host");
+    IGameNetworkMessage records=new LobbyUpdates{Players=new[]{
+        new OmniBonk.Common.Models.Player{ConnectionId=1,IsReady=true},
+        new OmniBonk.Common.Models.Player{ConnectionId=report.ConnectionId,IsReady=true}}};
+    hb.SendToAllClients(MemoryPackSerializer.Serialize<IGameNetworkMessage>(records),NetDelivery.Unreliable,"LobbyUpdates(players)");
+    Pump(()=>guestGame.Messages.OfType<LobbyUpdates>().Any(),lobbyHost,lobbyGuest);
+    Check(guestGame.Messages.OfType<LobbyUpdates>().Single().Players.Single(p=>p.ConnectionId==lobbyGuest.LocalId).IsReady,"full unreliable player record carries host readiness acknowledgement");
     gb.SendToHost<IGameNetworkMessage>(new PlayerUpdate{ConnectionId=lobbyGuest.LocalId,Position=new System.Numerics.Vector3(2,3,4)},NetDelivery.Unreliable);
     Pump(()=>hb.DescribeMovement().Contains("received=1"),lobbyHost,lobbyGuest);
     Check(hb.DescribeMovement().Contains("routed=1")&&gb.DescribeMovement().Contains("sent=1"),"unreliable guest movement reaches host and counters measure actual routed packet");

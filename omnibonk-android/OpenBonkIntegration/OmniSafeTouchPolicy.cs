@@ -1,3 +1,4 @@
+using TMPro;
 using System;
 using UnityEngine;
 using Assets.Scripts.Managers;
@@ -43,6 +44,7 @@ internal static class OmniSafeTouchPolicy
     // or delayed source-order race is needed to decide whether UI keys are safe.
     internal static void BeforeOpen(object encounterOwner, BaseEncounterWindow window)
     {
+        MicrowavePanel.Clear();
         RestoreLayout();
         owner = encounterOwner;
         rewardRoot = window != null ? window.transform : null;
@@ -64,6 +66,12 @@ internal static class OmniSafeTouchPolicy
         RefreshRaycasters();
     }
 
+    internal static void InspectItem(MicrowaveItemButton slot,Func<string> text)
+    {
+        if(!Active||rewardRoot==null||!slot.transform.IsChildOf(rewardRoot))return;
+        try { MicrowavePanel.Show(rewardRoot as RectTransform,rewardRoot.GetComponentInChildren<TMPro.TMP_Text>(),text()); }
+        catch(Exception ex){Debug.LogWarning("[OmniBonk OB32] description: "+ex.GetType().Name);}
+    }
     internal static void AfterOpen(object encounterOwner)
     {
         if (ReferenceEquals(owner, encounterOwner))
@@ -76,6 +84,7 @@ internal static class OmniSafeTouchPolicy
     internal static void End(object encounterOwner)
     {
         if (!ReferenceEquals(owner, encounterOwner)) return;
+        MicrowavePanel.Clear();
         RestoreLayout();
         owner = null;
         rewardRoot = null;
@@ -86,6 +95,7 @@ internal static class OmniSafeTouchPolicy
     // Session teardown must call this before the next solo run or lobby scene.
     internal static void ClearSession()
     {
+        MicrowavePanel.Clear();
         RestoreLayout();
         owner = null;
         rewardRoot = null;
@@ -280,4 +290,76 @@ internal static class OmniSafeAndroidSettings
         PlayerPrefs.SetFloat(key+".X",value.x);PlayerPrefs.SetFloat(key+".Y",value.y);PlayerPrefs.SetFloat(key+".Scale",value.z);
     }
     internal static void Save()=>PlayerPrefs.Save();
+}
+
+
+internal static class FreeBand
+{
+    // Rectangles are already projected onto the proposed column.
+    internal static bool Find(List<(float low,float high)> blocks,float bottom,float top,float height,out float y)
+    {
+        blocks.Sort((a,b)=>b.high.CompareTo(a.high));
+        foreach(var b in blocks){
+            if(top-height>=b.high)break;
+            if(b.low<top)top=b.low;
+        }
+        y=top-height/2;
+        return top-height>=bottom;
+    }
+}
+
+
+internal static class MicrowavePanel
+{
+    static TextMeshProUGUI label;
+    internal static void Clear(){
+        if(label!=null){label.gameObject.SetActive(false);UnityEngine.Object.Destroy(label.gameObject);}
+        label=null;
+    }
+    internal static void Hide(){if(label!=null&&label.enabled)label.enabled=false;}
+    internal static void Show(RectTransform root,TMP_Text source,string text){
+        Hide();
+        if(root==null||source==null||string.IsNullOrWhiteSpace(text))return;
+        if(label==null){
+            var obj=new GameObject("OmniSafe.ItemDescription");
+            var r=obj.AddComponent<RectTransform>();
+            r.SetParent(root,false);
+            obj.AddComponent<LayoutElement>().ignoreLayout=true;
+            r.anchorMin=r.anchorMax=root.pivot;
+            r.pivot=new Vector2(.5f,.5f);
+            label=obj.AddComponent<TextMeshProUGUI>();
+            label.raycastTarget=false;label.enabled=false;
+            label.alignment=TextAlignmentOptions.Center;
+            label.enableAutoSizing=true;label.fontSizeMin=18;label.fontSizeMax=32;
+            label.enableWordWrapping=true;label.overflowMode=TextOverflowModes.Truncate;
+        }
+        var box=root.rect;
+        float width=Mathf.Min(740,box.width-24);
+        if(width<180)return;
+        var blocks=new List<(float low,float high)>();
+        void Visit(Transform t){
+            if(!t.gameObject.activeInHierarchy||t==label.transform)return;
+            var rect=t.GetComponent<RectTransform>();
+            if(rect!=null&&(t.GetComponent<Graphic>()!=null||t.GetComponent<MicrowaveItemButton>()!=null||t.GetComponent<Selectable>()!=null)){
+                var q=rect.rect;
+                Vector3 Point(float x,float y)=>root.InverseTransformPoint(rect.TransformPoint(new Vector3(x,y,0)));
+                var a=Point(q.xMin,q.yMin);var b=Point(q.xMax,q.yMax);
+                var c=Point(q.xMin,q.yMax);var d=Point(q.xMax,q.yMin);
+                float left=Mathf.Min(a.x,b.x,c.x,d.x),right=Mathf.Max(a.x,b.x,c.x,d.x);
+                float low=Mathf.Min(a.y,b.y,c.y,d.y),high=Mathf.Max(a.y,b.y,c.y,d.y);
+                // A backdrop wrapping the entire window is behind all content.
+                bool backdrop=left<=box.xMin+1&&right>=box.xMax-1&&low<=box.yMin+1&&high>=box.yMax-1&&t.GetComponent<Image>()!=null&&t.GetComponent<Selectable>()==null&&t.GetComponent<MicrowaveItemButton>()==null;
+                if(!backdrop&&left<box.center.x+width/2&&right>box.center.x-width/2)
+                    blocks.Add((low-6,high+6));
+            }
+            for(int i=0;i<t.childCount;i++)Visit(t.GetChild(i));
+        }
+        for(int i=0;i<root.childCount;i++)Visit(root.GetChild(i));
+        foreach(float height in new[]{138f,96f,66f}){
+            if(!FreeBand.Find(blocks,box.yMin+8,box.yMax-8,height,out float y))continue;
+            label.rectTransform.sizeDelta=new Vector2(width,height);
+            label.rectTransform.anchoredPosition=new Vector2(box.center.x,y);
+            label.font=source.font;label.text=text;label.enabled=true;return;
+        }
+    }
 }

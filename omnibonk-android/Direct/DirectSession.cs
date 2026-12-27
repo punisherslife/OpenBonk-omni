@@ -157,6 +157,9 @@ public sealed class DirectSession : IDisposable
             var payload=plain.AsSpan(1).ToArray();
             if(channel==ControlChannel && delivery==DeliveryMethod.ReliableOrdered){HandleControl(link,plain[0],payload);return;}
             if(channel!=GameChannel||plain[0]!=Game||!link.Ready)return;
+            // Guests cannot legitimately send gameplay before the host starts.
+            // In the other direction gameplay can overtake Start on a different lane.
+            if(host&&RequireLobbyStart&&!LobbyStarted)return;
             var msg=MemoryPackSerializer.Deserialize<IGameNetworkMessage>(payload);
             if(msg!=null){
                 if(Received!=null)Received.Invoke(link.Id,msg);
@@ -198,7 +201,7 @@ public sealed class DirectSession : IDisposable
     // Same serialized OmniBonk payload, no decode/re-encode for broadcast snapshots.
     public bool SendSerialized(uint id,byte[] payload,DeliveryMethod delivery=DeliveryMethod.ReliableOrdered)
     {
-        if(closed||!Connected||payload==null||payload.Length==0||payload.Length>=32768)return false;
+        if(closed||!Connected||(RequireLobbyStart&&!LobbyStarted)||payload==null||payload.Length==0||payload.Length>=32768)return false;
         var link=FindReadyLink(id);if(link==null)return false;
         // Include authenticated framing overhead before choosing the delivery lane.
         int frameSize=57+((payload.Length+1)/16+1)*16;

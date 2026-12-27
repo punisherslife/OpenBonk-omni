@@ -31,8 +31,51 @@ def changes(workspace):
     lobby_path=workspace/ROOT/"OmniBonkAndroidLobby.cs"
     old=read(lobby_path);new=read(HERE/"OmniBonkAndroidLobby.cs")
     if digest(old)!=digest(new):
-        if digest(old)!=OLD_LOBBY:raise ValueError("Lobby source differs from the previously published version. No files updated.")
+        if digest(old) not in (OLD_LOBBY,"469c638c7629c6384d7e82f47a20c621d97e77f61c2183e2354b93d907a26a3d"):raise ValueError("Lobby source differs from the previously published version. No files updated.")
         result[lobby_path]=new
+    policy=workspace/ROOT/"OmniSafeTouchPolicy.cs"
+    old=read(policy);new=read(HERE/policy.name)
+    helper=new[new.index("internal static class FreeBand"):]
+    inspect=new[new.index("    internal static void InspectItem"):new.index("    internal static void AfterOpen")]
+    if not (old.endswith(helper) and old.count("MicrowavePanel.Clear();")==3 and inspect in old):
+        # Keep private compile guards and other local changes intact.
+        for anchor in ("BeforeOpen", "End", "ClearSession"):
+            start=old.index("internal static void "+anchor+"(")
+            at=old.index("        RestoreLayout();",start)
+            if at>old.index("\n    }",start):raise ValueError("Unexpected touch lifecycle")
+            old=old[:at]+"        MicrowavePanel.Clear();\n"+old[at:]
+        insert=inspect
+        if "class MicrowavePanel" in old or "InspectItem(" in old:raise ValueError("Unknown inspection source")
+        old=patch(old,[("    internal static void AfterOpen",insert+"    internal static void AfterOpen")],"touch inspection")
+        result[policy]="using TMPro;\n"+old.rstrip()+"\n\n"+helper
+    slot=workspace/ROOT/"MicrowaveItemButton.cs"
+    old=read(slot)
+    import re
+    match=re.search(r"public\s+override\s+void\s+StartHover\s*\(\s*\)\s*\{",old)
+    if not match or "itemData" not in old:raise ValueError("Unexpected native microwave hover source")
+    hook='\n        if (OmniSafeTouchPolicy.Active && itemData != null) OmniSafeTouchPolicy.InspectItem(this, () => itemData.GetName() + "\\n" + itemData.GetDescription());'
+    if hook not in old:
+        if "OmniSafeTouchPolicy.InspectItem" in old:raise ValueError("Unknown microwave hook")
+        result[slot]=old[:match.end()]+hook+old[match.end():]
+    # ResetNetworking can drop the session predicate before the outgoing
+    # minimap's last UpdateArrows. Restrict cleanup to the same online camera.
+    camera=workspace/OMNI/"Patches/Unity/MinimapCamera.cs"
+    old=read(camera)
+    start=old.index("bool UpdateArrows_Prefix(")
+    end=old.index("PruneDeadArrows(__instance);",start)
+    before=old[start:end]
+    guard="if (!synchronizationService.HasNetplaySessionStarted())"
+    replacement="""if (__instance == null) return false;
+            bool online = synchronizationService.HasNetplaySessionStarted();
+            if (online) lastOnlineCamera = __instance;
+            if (!online && lastOnlineCamera != __instance)"""
+    before=patch(before,[(guard,replacement)],"minimap teardown")
+    new=old[:start]+before+old[end:]
+    marker="static class MinimapCameraPatches"
+    at=new.index("{",new.index(marker))+1
+    field="\n        private static MinimapCamera lastOnlineCamera;"
+    if field not in new:new=new[:at]+field+new[at:]
+    if old!=new:result[camera]=new
     binding_path=workspace/OMNI/"AndroidOmniBonkBindings.cs"
     # Upgrade only reviewed anchors; preserve the user's native compiler fixes,
     # managed logging namespace, build guards and original teardown wrapper.

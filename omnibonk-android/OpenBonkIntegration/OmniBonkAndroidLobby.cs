@@ -84,6 +84,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
 
     private void Start()
     {
+        Debug.Log("[OmniBonk OB32] MainMenu lobby component started");
         menu = GetComponent<MainMenu>();
         if (menu == null || menu.btnPlay == null || enterGameLobby == null) { enabled = false; return; }
         // Match OmniBonk's native MainMenu clone, not a floating screen-space button.
@@ -91,7 +92,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         var column = play.parent;
         opener = ClonePlayButton(column, "OmniBonk", Show, false);
         if (opener == null) { enabled = false; return; }
-        openerRoot=opener.GetComponentInParent<OmniBonkNativeLobbyButton>().gameObject;
+        openerRoot=opener.GetComponentInParent<OmniBonkNativeLobbyButton>(true).gameObject;
         openerRoot.transform.SetSiblingIndex(play.GetSiblingIndex() + 1);
         var playRect = play as RectTransform;
         var openerRect = openerRoot.transform as RectTransform;
@@ -121,7 +122,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         // Only interactive content is inset. The backdrop fills the whole immersive
         // display, including the screen area next to a camera cutoff/notch.
         var backdropRect=RectChild(canvasObject.transform,"Fullscreen backdrop");Stretch(backdropRect);
-        backdrop=backdropRect.gameObject.AddComponent<Image>();backdrop.color=new Color(0f,0f,0f,.78f);backdrop.enabled=false;
+        backdrop=backdropRect.gameObject.AddComponent<Image>();backdrop.color=Color.black;backdrop.enabled=false;
         var safe=RectChild(canvasObject.transform,"Display safe area");safeArea=safe;RefreshSafeArea(safe);
         safePanel=RectChild(safe,"MTLobbyPanel").gameObject;Stretch((RectTransform)safePanel.transform);
         safePanel.SetActive(false);
@@ -133,7 +134,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         var fill=RectChild(card,"Fill");Stretch(fill);fill.offsetMin=new Vector2(3,3);fill.offsetMax=new Vector2(-3,-3);
         fill.gameObject.AddComponent<Image>().color=Ink("#1B1714",.98f);fill.GetComponent<Image>().raycastTarget=false;
         title=AddLabel(card,"Your Lobby",30,34);Top(title.rectTransform,0,-16,450,34);title.color=Ink("#F2DFA6");
-        subtitle=AddLabel(card,"Private multiplayer",18,22);Top(subtitle.rectTransform,0,-54,450,22);subtitle.color=Ink("#A99C86");
+        subtitle=AddLabel(card,"Private multiplayer • OB32",18,22);Top(subtitle.rectTransform,0,-54,450,22);subtitle.color=Ink("#A99C86");
         Rule(card,-82);
 
         form=RectChild(card,"Connection options").gameObject;Stretch((RectTransform)form.transform);
@@ -145,7 +146,11 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         Rule(form.transform,-340);
         var j=AddLabel(form.transform,"Join a lobby",24,36);Top(j.rectTransform,0,-348,450,36);j.color=Ink("#F2DFA6");
         joinSecret=MakeInput(form.transform,"Invitation code",PlayerPrefs.GetString(GuestCodeKey,""),64);Top((RectTransform)joinSecret.transform,0,-389,430,54);joinSecret.contentType=TMP_InputField.ContentType.Password;
-        joinButton=MakeButton(form.transform,"Join",Join);PlaceButton(joinButton,0,-455);
+        joinButton=MakeButton(form.transform,"Join",Join);PlaceButton(joinButton,112,-455);
+        var paste=MakeButton(form.transform,"Paste",PasteInvite);
+        PlaceButton(paste,-112,-455);
+        foreach(var action in new[]{paste,joinButton})
+            Top((RectTransform)action.GetComponentInParent<MyButton>(true).transform,action==paste?-112:112,-455,206,54);
 
         waiting=RectChild(card,"Members").gameObject;Stretch((RectTransform)waiting.transform);
         var well=RectChild(waiting.transform,"Member well");Top(well,0,-110,446,195);well.gameObject.AddComponent<Image>().color=Ink("#0E0C0A",.55f);
@@ -161,7 +166,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         BuildSafeSettings();
 
         // Same native window registry as the PC lobby: controller focus can't get stuck on PLAY.
-        lobbyWindow=safePanel.AddComponent<Window>();lobbyWindow.startBtn=hostButton.GetComponentInParent<MyButton>();
+        lobbyWindow=safePanel.AddComponent<Window>();lobbyWindow.startBtn=hostButton.GetComponentInParent<MyButton>(true);
         Link(hostAddress,null,hostPort);Link(hostPort,hostAddress,hostButton);Link(hostButton,hostPort,joinSecret);
         Link(joinSecret,hostButton,joinButton);Link(joinButton,joinSecret,safeButton);Link(safeButton,joinButton,backButton);Link(backButton,safeButton,null);
         Link(copyButton,null,readyButton);Link(readyButton,copyButton,renewButton);Link(renewButton,readyButton,backButton);
@@ -197,6 +202,12 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
             return;
         }
         session.Poll();
+        // A guest can leave after Start but before the native menu accepts
+        // ownership. The locked host cannot accept another guest in that state.
+        if(localHost && session.LobbyStarted && session.ConnectedPeers.Count==0)
+        {
+            var room=currentRoom;CancelSession();BeginRoom(room,false);return;
+        }
         RefreshMembers();
         if (session.LobbyStarted && session.Connected && session.ConnectedPeers.Count==1)
         {
@@ -208,7 +219,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
             try
             {
                 lastRoom=currentRoom;returnToRoom=false;
-                if (enterGameLobby(candidate)) { reconnecting=false; if(this!=null&&safePanel!=null) Hide(); return; }
+                if (enterGameLobby(candidate)) { candidate.Failure-=OnFailure; Debug.Log("[OmniBonk OB32] native character selection"); reconnecting=false; if(this!=null&&safePanel!=null) Hide(); return; }
                 if(this==null){candidate.Dispose();return;}
                 session=candidate; SetStatus("Game lobby is not ready yet.");
             }
@@ -223,6 +234,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
 
     private void Show()
     {
+        Debug.Log("[OmniBonk OB32] lobby opened");
         shown=true;HideChrome();openerRoot.SetActive(false);ShowForm();SetStatus("");
         backdrop.enabled=true;safePanel.SetActive(true);Canvas.ForceUpdateCanvases();FitCard(safeArea);lobbyWindow?.FindAllButtonsInWindow();
         EventSystem.current?.SetSelectedGameObject(hostButton.gameObject);
@@ -261,7 +273,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         title.text="Your Lobby";subtitle.text="Private multiplayer";
         waiting.SetActive(false);form.SetActive(true);
         SetButtonLabel(backButton,"Back");PlaceButton(backButton,-115,-671);
-        if(lobbyWindow!=null){lobbyWindow.startBtn=hostButton.GetComponentInParent<MyButton>();lobbyWindow.FindAllButtonsInWindow();}
+        if(lobbyWindow!=null){lobbyWindow.startBtn=hostButton.GetComponentInParent<MyButton>(true);lobbyWindow.FindAllButtonsInWindow();}
         Link(backButton,safeButton,null);
         var nav=backButton.navigation;nav.selectOnRight=safeButton;backButton.navigation=nav;
         nav=safeButton.navigation;nav.selectOnLeft=backButton;safeButton.navigation=nav;
@@ -270,7 +282,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     {
         form.SetActive(false);safeSettings.SetActive(false);PlaceButton(backButton,0,-671);waiting.SetActive(true);
         haveRoster=false;RefreshMembers();SetButtonLabel(backButton,"Leave");
-        if(lobbyWindow!=null){lobbyWindow.startBtn=(host?copyButton:readyButton).GetComponentInParent<MyButton>();lobbyWindow.FindAllButtonsInWindow();}
+        if(lobbyWindow!=null){lobbyWindow.startBtn=(host?copyButton:readyButton).GetComponentInParent<MyButton>(true);lobbyWindow.FindAllButtonsInWindow();}
         EventSystem.current?.SetSelectedGameObject((host?copyButton:backButton).gameObject);
     }
 
@@ -355,13 +367,13 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         safeSettings.SetActive(true);PlaceButton(backButton,0,-671);
         Link(backButton,resetButton,null);
         RefreshSafeSettings();
-        if(lobbyWindow!=null){lobbyWindow.startBtn=enabledButton.GetComponentInParent<MyButton>();lobbyWindow.FindAllButtonsInWindow();}
+        if(lobbyWindow!=null){lobbyWindow.startBtn=enabledButton.GetComponentInParent<MyButton>(true);lobbyWindow.FindAllButtonsInWindow();}
         EventSystem.current?.SetSelectedGameObject(enabledButton.gameObject);
     }
 
     private void SetButtonLabel(Button button,string value)
     {
-        var native=button.GetComponentInParent<MyButton>();
+        var native=button.GetComponentInParent<MyButton>(true);
         var wrapper=native!=null?native.GetComponent<ButtonTextWrapper>():null;
         var label=wrapper!=null?wrapper.t_text:button.GetComponentInChildren<TextMeshProUGUI>(true);
         if(label==null)return;
@@ -488,6 +500,15 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         PlayerPrefs.SetString(HostAddressKey,address);PlayerPrefs.SetString(HostPortKey,port.ToString());PlayerPrefs.Save();
         BeginRoom(new RoomPlan(true,address,port,HostSecret()),false);
     }
+    private void PasteInvite()
+    {
+        try {
+            string code=(GUIUtility.systemCopyBuffer??"").Trim();
+            if(!DirectInvite.TryDecode(code,out _,out _,out _)){SetStatus("Copy the complete OB1 invitation first.");return;}
+            joinSecret.SetTextWithoutNotify(code);
+            SetStatus("Invitation pasted. Tap Join.");
+        } catch(Exception){SetStatus("Clipboard unavailable. Paste into the invitation field.");}
+    }
     private void Join()
     {
         if(session!=null)return;
@@ -593,7 +614,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     private static void PlaceButton(Button b,float x,float y)
     {
         // The clone may contain its Button on a child. Position the wrapper root.
-        var native=b.GetComponentInParent<MyButton>();var rect=(RectTransform)(native!=null?native.transform:b.transform);
+        var native=b.GetComponentInParent<MyButton>(true);var rect=(RectTransform)(native!=null?native.transform:b.transform);
         var size=rect.sizeDelta;Top(rect,x,y,Mathf.Min(430,Mathf.Max(80,size.x)),Mathf.Max(52,size.y));
     }
     private TMP_InputField MakeInput(Transform parent,string hint,string value,int limit)
