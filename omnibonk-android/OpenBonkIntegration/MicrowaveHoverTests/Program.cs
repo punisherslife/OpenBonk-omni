@@ -1,0 +1,24 @@
+using UnityEngine.EventSystems;
+using Assets.Scripts.Inventory__Items__Pickups.Items;
+int checks=0;
+void Check(bool ok,string detail){if(!ok)throw new Exception(detail);checks++;}
+var ui=new MicrowaveUi();var a=new MicrowaveItemButton();var b=new MicrowaveItemButton();a.Set(ui,EItem.A);b.Set(ui,EItem.B);
+var e=new PointerEventData();
+((IPointerEnterHandler)a).OnPointerEnter(e);
+Check(OmniSafeTouchPolicy.Text==null,"disabled mode no inspection");
+OmniSafeTouchPolicy.Active=true;
+((IPointerEnterHandler)a).OnPointerEnter(e);
+Check(OmniSafeTouchPolicy.Text=="A\nA localized description","pointer enter without selection");
+((IPointerDownHandler)a).OnPointerDown(e);
+a.StartHover();
+Check(OmniSafeTouchPolicy.shows==1,"native selection and touch deduplicated");
+((IPointerDownHandler)b).OnPointerDown(e);
+Check(OmniSafeTouchPolicy.Text=="B\nB localized description","touch updates actual slot");
+((IPointerExitHandler)a).OnPointerExit(e);
+Check(OmniSafeTouchPolicy.current==b,"old exit does not hide new selection");
+((IPointerExitHandler)b).OnPointerExit(e);
+Check(OmniSafeTouchPolicy.Text==null,"current exit hides");
+Check(ui.selections==0,"inspection never invokes native selection");
+b.SelectUpgrade();
+Check(ui.selections==1,"native selecting remains unchanged");
+Console.WriteLine($"{checks} pointer lifecycle checks passed.");

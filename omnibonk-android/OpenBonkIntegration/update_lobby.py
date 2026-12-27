@@ -37,7 +37,14 @@ def changes(workspace):
     old=read(policy);new=read(HERE/policy.name)
     helper=new[new.index("internal static class FreeBand"):]
     inspect=new[new.index("    internal static void InspectItem"):new.index("    internal static void AfterOpen")]
-    if not (old.endswith(helper) and old.count("MicrowavePanel.Clear();")==3 and inspect in old):
+    upgraded=False
+    if "internal static void EndInspectItem(" in old:
+        # A later incremental pointer-hover repair extends the original helper.
+        # Verify its full reviewed anchors rather than replacing local edits.
+        from update_microwave_hover import patch_policy
+        upgraded=patch_policy(old)==old and old.count("MicrowavePanel.Clear();")==3
+        if not upgraded:raise ValueError("Incomplete microwave inspection update")
+    if not upgraded and not (old.endswith(helper) and old.count("MicrowavePanel.Clear();")==3 and inspect in old):
         # Keep private compile guards and other local changes intact.
         for anchor in ("BeforeOpen", "End", "ClearSession"):
             start=old.index("internal static void "+anchor+"(")
