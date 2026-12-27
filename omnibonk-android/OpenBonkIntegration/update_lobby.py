@@ -31,7 +31,7 @@ def changes(workspace):
     lobby_path=workspace/ROOT/"OmniBonkAndroidLobby.cs"
     old=read(lobby_path);new=read(HERE/"OmniBonkAndroidLobby.cs")
     if digest(old)!=digest(new):
-        if digest(old) not in (OLD_LOBBY,"f041dd9e39f5f5c62eaf1f92b080402c0a4e76e9e9688ddf9b1305f0058768ad","a80b5ab5449a4f8ac3f122ca9664e502f343fb5ccde9e06aed1f9a3e230054d0","469c638c7629c6384d7e82f47a20c621d97e77f61c2183e2354b93d907a26a3d","ee421d12ee6a37a6d8502bfbc4e7e71d806b806c77fadf89ee7a46a8d5ed4d20","c2a0cb32e69ffedd2674580b62facaad60fa4072d2d5e3da456a919d318af5e5"):raise ValueError("Lobby source differs from the previously published version. No files updated.")
+        if digest(old) not in (OLD_LOBBY,"f041dd9e39f5f5c62eaf1f92b080402c0a4e76e9e9688ddf9b1305f0058768ad","a80b5ab5449a4f8ac3f122ca9664e502f343fb5ccde9e06aed1f9a3e230054d0","469c638c7629c6384d7e82f47a20c621d97e77f61c2183e2354b93d907a26a3d","ee421d12ee6a37a6d8502bfbc4e7e71d806b806c77fadf89ee7a46a8d5ed4d20","c2a0cb32e69ffedd2674580b62facaad60fa4072d2d5e3da456a919d318af5e5","1a1c71d72db117c68e25366ed4659e8e61f1adef760c87fe3c5b1e8ec4d13a96"):raise ValueError("Lobby source differs from the previously published version. No files updated.")
         result[lobby_path]=new
     policy=workspace/ROOT/"OmniSafeTouchPolicy.cs"
     old=read(policy);new=read(HERE/policy.name)
@@ -79,7 +79,12 @@ def changes(workspace):
     binding_path=workspace/OMNI/"AndroidOmniBonkBindings.cs"
     # Upgrade only reviewed anchors; preserve the user's native compiler fixes,
     # managed logging namespace, build guards and original teardown wrapper.
-    old=read(binding_path);new=patch(old,BINDING_PAIRS,"native Android bindings")
+    old=read(binding_path)
+    intermediate=old
+    for before,after in MULTI_BINDING_PAIRS:
+        if intermediate.count(after)==1:intermediate=intermediate.replace(after,before,1)
+    intermediate=patch(intermediate,BINDING_PAIRS,"native Android bindings")
+    new=patch(intermediate,MULTI_BINDING_PAIRS,"six-player native Android bindings")
     if new!=old:result[binding_path]=new
     for rel,pairs in PATCHES.items():
         path=workspace/OMNI/rel;old=read(path);new=patch(old,pairs,rel)
@@ -124,6 +129,8 @@ def main():
 
 # Generated reviewed source anchors below. Previously applied changes are accepted.
 OLD_LOBBY = '39c1be8b5dc497d14344bcfd3b5c6ca3070de933b3d07d788e573ce4d9eb4d93'
+MULTI_BINDING_PAIRS=[('if(!session.Connected||session.ConnectedPeers.Count!=1||!session.LobbyStarted)return false;', 'if(!session.CanEnterLobby)return false;'), ('                // With exactly two players, host/last-guest loss returns to menu,\n                // like the original UdpClientService. Do not enqueue stale gameplay events after reset.', '                // Preserve the original native disconnect lifecycle if another\n                // guest remains, or if our authenticated host reports a remote guest leaving.\n                bool host=direct.IsHost()==true;\n                if(connectionId!=1&&(!host||direct.PhysicalPeerCount>0))\n                {\n                    EventManager.OnPlayerDisconnected(new PlayerDisconnected{ConnectionId=connectionId});\n                    if(host)MainThreadDispatcher.Enqueue(()=>{if(expected==generation&&direct.Attached)GuestSelectionChanged();});\n                    return;\n                }\n                // Host loss or last guest loss returns to menu, as before.'), ('public int GetNetPeerCount()=>direct.HasAllPeersConnected()?1:0;', 'public int GetNetPeerCount()=>direct.PhysicalPeerCount;'), ('Use Android OmniBonk Host/Join by IP.', 'Use Android OmniBonk Host/Join by invitation.')]
+
 BINDING_PAIRS=[('// both original desktop matchmaking services, rather than running a second stack.\n'
   '#if UNITY_ANDROID && !UNITY_EDITOR\n'
   'using System;\n',

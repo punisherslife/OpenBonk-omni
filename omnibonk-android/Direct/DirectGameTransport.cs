@@ -42,12 +42,14 @@ public sealed class DirectGameTransport : INetTransport, IDisposable
     }
     public uint LocalId=>session?.LocalId??0;
     public bool Attached=>session!=null;
+    public int PhysicalPeerCount=>session?.ConnectedPeers.Count??0;
+    public int PeerCount=>PhysicalPeerCount;
     public void Attach(DirectSession direct, IDirectGameBindings game)
     {
         if(session!=null)throw new InvalidOperationException("Already attached");
-        if(direct==null||game==null||!direct.Connected||direct.ConnectedPeers.Count!=1||(direct.RequireLobbyStart&&!direct.LobbyStarted))throw new InvalidOperationException("Two authenticated Android players required");
+        if(direct==null||game==null||!direct.CanEnterLobby)throw new InvalidOperationException("Complete authenticated Android lobby required");
         var match=direct.GetMatchInfo();var roster=match.Peers.ToArray();
-        if(roster.Length!=2||roster.Select(p=>p.ConnectionId).Distinct().Count()!=2||roster.Count(p=>p.IsHost==true&&p.ConnectionId==1)!=1||!roster.Any(p=>p.ConnectionId==direct.LocalId))throw new InvalidOperationException("Invalid direct roster");
+        if(roster.Length<2||roster.Length>DirectSession.MaxPlayers||roster.Select(p=>p.ConnectionId).Distinct().Count()!=roster.Length||roster.Count(p=>p.IsHost==true&&p.ConnectionId==1)!=1||!roster.Any(p=>p.ConnectionId==direct.LocalId))throw new InvalidOperationException("Invalid direct roster");
         session=direct;bindings=game;direct.AcceptingPlayers=false;movementSent=movementFailed=movementReceived=movementRouted=movementRejected=0;
         try{
             game.InitializeMatch(match,direct.LocalId,direct.IsHost);
@@ -113,7 +115,7 @@ public sealed class DirectGameTransport : INetTransport, IDisposable
     public bool AreAllPeersReady()=>IsHost()==true&&HasAllPeersConnected()&&session!.ConnectedPeers.All(chosenCharacters.Contains);
     public int GetCurrentReadyPeersCount()=>IsHost()==true?session!.ConnectedPeers.Count(chosenCharacters.Contains):0;
     public bool IsHandlingConnection()=>session!=null&&!HasAllPeersConnected();
-    public bool HasAllPeersConnected()=>session?.Connected==true&&session.ConnectedPeers.Count==1;
+    public bool HasAllPeersConnected()=>session?.Connected==true&&session.LobbyMembers.Count>=2&&(session.IsHost?session.ConnectedPeers.Count==session.LobbyMembers.Count-1:session.ConnectedPeers.Count==1);
     public void Dispose()=>Detach(true);
     private void Detach(bool dispose)
     {

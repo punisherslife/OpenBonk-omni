@@ -1,0 +1,1 @@
+From this folder: `python3 test.py ../..` then `dotnet run --project Check.csproj -c Release`. Extracts canonical source methods and tests lifecycle with managed component stubs. Not a real Android audio test.

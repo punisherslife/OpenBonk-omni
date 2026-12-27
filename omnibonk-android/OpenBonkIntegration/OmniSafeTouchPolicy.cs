@@ -63,6 +63,7 @@ internal static class OmniSafeTouchPolicy
             ButtonManager.SetNull();
             if (SelectionArrow.Instance != null) SelectionArrow.Instance.Hide();
         }
+        AchievementPopup.SetOmniBonkForeground(false, Enabled && InMultiplayer && rewardRoot != null);
         RefreshRaycasters();
     }
 
@@ -84,6 +85,7 @@ internal static class OmniSafeTouchPolicy
     internal static void End(object encounterOwner)
     {
         if (!ReferenceEquals(owner, encounterOwner)) return;
+        AchievementPopup.SetOmniBonkForeground(false,false);
         MicrowavePanel.Clear();
         RestoreLayout();
         owner = null;
@@ -95,6 +97,7 @@ internal static class OmniSafeTouchPolicy
     // Session teardown must call this before the next solo run or lobby scene.
     internal static void ClearSession()
     {
+        AchievementPopup.SetOmniBonkForeground(false,false);
         MicrowavePanel.Clear();
         RestoreLayout();
         owner = null;
@@ -177,6 +180,24 @@ internal static class OmniSafeTouchPolicy
         }
         effect.SetActive(requested);
         return requested;
+    }
+
+    // Keep the native level-up audio source active when it shares the visual
+    // particle root. Stop and clear particles before the next render; native
+    // OnLevelUp still plays its own audio and stops the effect on its native timer.
+    internal static bool SetPlayerLevelupEffect(ParticleSystem particles, AudioSource sound)
+    {
+        if (particles == null) return false;
+        var effect = particles.gameObject;
+        if (HideRewardEffects && sound != null &&
+            (sound.transform == effect.transform || sound.transform.IsChildOf(effect.transform)))
+        {
+            effect.SetActive(true);
+            foreach (var child in effect.GetComponentsInChildren<ParticleSystem>(true))
+                child.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            return false;
+        }
+        return SetRewardEffect(effect, true);
     }
 
     private static void RefreshRaycasters()

@@ -1,0 +1,1 @@
+Against the prepared local OB36 Unity workspace, copy its patched native AchievementPopup.cs into this test folder, then run `dotnet run --project LayerFixture.csproj -c Release`. The fixture executes the actual queue/layer source with small managed Unity stubs; it does not demonstrate physical renderer behavior. Do not commit the copied private game source.

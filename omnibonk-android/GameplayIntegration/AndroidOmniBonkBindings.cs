@@ -36,7 +36,7 @@ namespace OmniBonk.Android
         {
             var menu=UnityEngine.Object.FindObjectOfType<MainMenu>(true);
             if(menu==null||!menu.gameObject.activeInHierarchy||direct.Attached||Plugin.Instance?.NetworkHandler==null)return false;
-            if(!session.Connected||session.ConnectedPeers.Count!=1||!session.LobbyStarted)return false;
+            if(!session.CanEnterLobby)return false;
             try
             {
                 ++generation;completedRun=false;AndroidMovementDiagnostics.Reset();
@@ -95,8 +95,16 @@ namespace OmniBonk.Android
                     // dismiss our results; reconnect from the main menu when we leave.
                     return;
                 }
-                // With exactly two players, host/last-guest loss returns to menu,
-                // like the original UdpClientService. Do not enqueue stale gameplay events after reset.
+                // Preserve the original native disconnect lifecycle if another
+                // guest remains, or if our authenticated host reports a remote guest leaving.
+                bool host=direct.IsHost()==true;
+                if(connectionId!=1&&(!host||direct.PhysicalPeerCount>0))
+                {
+                    EventManager.OnPlayerDisconnected(new PlayerDisconnected{ConnectionId=connectionId});
+                    if(host)MainThreadDispatcher.Enqueue(()=>{if(expected==generation&&direct.Attached)GuestSelectionChanged();});
+                    return;
+                }
+                // Host loss or last guest loss returns to menu, as before.
                 Plugin.Instance.NetworkHandler.ResetNetworking();
                 if(GameManager.Instance!=null&&GameManager.Instance.player!=null&&TransitionUI.Instance!=null)TransitionUI.Instance.LoadMenu();
                 else UnityEngine.Object.FindObjectOfType<MainMenu>(true)?.GoToMenu();
@@ -119,7 +127,7 @@ namespace OmniBonk.Android
         {
             if(direct.Attached)log.LogInfo("[android-movement] "+direct.DescribeMovement()+", "+AndroidMovementDiagnostics.Describe());
         }
-        public int GetNetPeerCount()=>direct.HasAllPeersConnected()?1:0;
+        public int GetNetPeerCount()=>direct.PhysicalPeerCount;
         public void UpdateMode(bool isHost){if(direct.IsHost().HasValue&&direct.IsHost()!=isHost)throw new InvalidOperationException("Direct role mismatch");}
         public void CancelAnyNatIntroduction(){} // no rendezvous operations exist in this implementation
         public bool HasHandledHost()=>direct.Attached;
@@ -146,7 +154,7 @@ namespace OmniBonk.Android
     {
         private readonly AndroidUdpService transport;
         public AndroidNoMatchmakerService(AndroidUdpService transport){this.transport=transport;}
-        public Task ConnectAndMatchAsync(string serverUrl,uint rdvServerPort,NetworkHandler networkHandler)=>Task.FromException(new NotSupportedException("Use Android OmniBonk Host/Join by IP."));
+        public Task ConnectAndMatchAsync(string serverUrl,uint rdvServerPort,NetworkHandler networkHandler)=>Task.FromException(new NotSupportedException("Use Android OmniBonk Host/Join by invitation."));
         public Task Reset()=>Task.CompletedTask;
         public Task SendRunStatistics(int playerCount,string mapName,int stageLevel,List<string> characters)=>Task.CompletedTask;
         public Task<bool> SendGameStarting()=>Task.FromResult(transport.LockGame());
