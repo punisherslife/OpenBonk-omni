@@ -12,6 +12,43 @@ int checks=0;
 void Check(bool ok,string name){if(!ok)throw new Exception("FAIL: "+name);Console.WriteLine("PASS: "+name);checks++;}
 int Port(){using var s=new UdpClient(0);return ((IPEndPoint)s.Client.LocalEndPoint!).Port;}
 void Pump(Func<bool> done,params DirectSession[] sessions){var deadline=DateTime.UtcNow.AddSeconds(5);while(!done()&&DateTime.UtcNow<deadline){foreach(var s in sessions)s.Poll();Thread.Sleep(5);}}
+Check(!LanPairing.Private(IPAddress.Parse("8.8.8.8"))&&LanPairing.Private(IPAddress.Parse("192.168.10.2")),"LAN private IPv4 scope");
+using(var defaults=new LanPairing("127.0.0.1","Test",false,27015,true))
+    Check(defaults.Select("127.0.0.1")&&defaults.GamePort==27015,"IP alone uses default game port");
+int gamePort=Port();
+while(gamePort==27016)gamePort=Port();
+using(var owner=new LanPairing("127.0.0.1","Owner",true,gamePort,true)){
+    double now=0;
+    void PairUntil(LanPairing guest,Func<bool> done){
+        var until=DateTime.UtcNow.AddSeconds(12);
+        while(!done()&&DateTime.UtcNow<until){now+=.05;guest.Poll(now);owner.Poll(now);Thread.Sleep(10);}
+        Check(done(),"pairing step completed");
+    }
+    using(var denied=new LanPairing("127.0.0.1","Guest",false,27015,true)){
+        Check(!denied.Select("8.8.8.8")&&!denied.Select("127.0.0.1:0")&&!denied.Select("127.0.0.1:27016")&&denied.Select("127.0.0.1:"+gamePort),"private endpoint checks");
+        PairUntil(denied,()=>owner.Pending);
+        Check(!owner.Approved&&!denied.Approved,"request cannot bypass approval");
+        bool blocked=false;try{_=denied.RoomSecret;}catch(InvalidOperationException){blocked=true;}
+        Check(blocked,"approval required before session handoff");
+        owner.Decide(false);PairUntil(denied,()=>denied.Declined);
+        Check(!owner.Approved&&!owner.Pending,"declined guest cleared");
+    }
+    using var visitor=new LanPairing("127.0.0.1","Guest",false,27015,true);
+    Check(visitor.Select("127.0.0.1:"+gamePort),"manual IP:port without discovery");
+    PairUntil(visitor,()=>owner.Pending);
+    Check(owner.Guest=="Guest"&&owner.PeerAddress=="127.0.0.1","actual LAN confirmation");
+    owner.Decide(true);PairUntil(visitor,()=>visitor.Approved);
+    Check(owner.RoomSecret==visitor.RoomSecret,"approved phones share the temporary session key");
+    using var server=new DirectSession(true,owner.RoomSecret,"Owner"){ApprovedLanGuest=IPAddress.Parse(owner.PeerAddress),RequireLobbyStart=true,MaxGuests=1};
+    using var client=new DirectSession(false,visitor.RoomSecret,"Guest"){RequireLobbyStart=true};
+    server.StartHost(owner.GamePort);client.Join(visitor.Address,visitor.GamePort);
+    Pump(()=>client.Connected,server,client);
+    Check(client.Connected&&client.SetGuestLobbyReady(true),"LAN approval enters real authenticated lobby");
+    Pump(()=>server.GuestLobbyReady,server,client);
+    Check(server.TryStartLobby(),"LAN host can start after ready");
+    Pump(()=>client.LobbyStarted,server,client);
+    Check(client.LobbyStarted,"LAN client receives native lobby start");
+}
 var key=RandomNumberGenerator.GetBytes(32);var cn=RandomNumberGenerator.GetBytes(32);var hn=RandomNumberGenerator.GetBytes(32);
 using(var tx=new PacketCipher(key,cn,hn,true))using(var rx=new PacketCipher(key,cn,hn,true))using(var reverse=new PacketCipher(key,cn,hn,false)){
     var packet=tx.Seal(1,new byte[]{1,2,3});var altered=(byte[])packet.Clone();altered[30]^=1;

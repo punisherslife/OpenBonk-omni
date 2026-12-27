@@ -31,7 +31,7 @@ def changes(workspace):
     lobby_path=workspace/ROOT/"OmniBonkAndroidLobby.cs"
     old=read(lobby_path);new=read(HERE/"OmniBonkAndroidLobby.cs")
     if digest(old)!=digest(new):
-        if digest(old) not in (OLD_LOBBY,"469c638c7629c6384d7e82f47a20c621d97e77f61c2183e2354b93d907a26a3d"):raise ValueError("Lobby source differs from the previously published version. No files updated.")
+        if digest(old) not in (OLD_LOBBY,"a80b5ab5449a4f8ac3f122ca9664e502f343fb5ccde9e06aed1f9a3e230054d0","469c638c7629c6384d7e82f47a20c621d97e77f61c2183e2354b93d907a26a3d"):raise ValueError("Lobby source differs from the previously published version. No files updated.")
         result[lobby_path]=new
     policy=workspace/ROOT/"OmniSafeTouchPolicy.cs"
     old=read(policy);new=read(HERE/policy.name)

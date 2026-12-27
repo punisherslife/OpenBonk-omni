@@ -28,7 +28,8 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         internal readonly bool Host;
         internal readonly string Address, Secret;
         internal readonly int Port;
-        internal RoomPlan(bool host,string address,int port,string secret){Host=host;Address=address;Port=port;Secret=secret;}
+        internal readonly string LanPeer;
+        internal RoomPlan(bool host,string address,int port,string secret,string lanPeer=null){LanPeer=lanPeer;Host=host;Address=address;Port=port;Secret=secret;}
     }
     private static RoomPlan lastRoom;
     private static bool returnToRoom;
@@ -84,7 +85,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
 
     private void Start()
     {
-        Debug.Log("[OmniBonk OB32] MainMenu lobby component started");
+        Debug.Log("[OmniBonk OB33] MainMenu lobby component started");
         menu = GetComponent<MainMenu>();
         if (menu == null || menu.btnPlay == null || enterGameLobby == null) { enabled = false; return; }
         // Match OmniBonk's native MainMenu clone, not a floating screen-space button.
@@ -134,13 +135,13 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         var fill=RectChild(card,"Fill");Stretch(fill);fill.offsetMin=new Vector2(3,3);fill.offsetMax=new Vector2(-3,-3);
         fill.gameObject.AddComponent<Image>().color=Ink("#1B1714",.98f);fill.GetComponent<Image>().raycastTarget=false;
         title=AddLabel(card,"Your Lobby",30,34);Top(title.rectTransform,0,-16,450,34);title.color=Ink("#F2DFA6");
-        subtitle=AddLabel(card,"Private multiplayer • OB32",18,22);Top(subtitle.rectTransform,0,-54,450,22);subtitle.color=Ink("#A99C86");
+        subtitle=AddLabel(card,"Private multiplayer • OB33",18,22);Top(subtitle.rectTransform,0,-54,450,22);subtitle.color=Ink("#A99C86");
         Rule(card,-82);
 
         form=RectChild(card,"Connection options").gameObject;Stretch((RectTransform)form.transform);
         var h=AddLabel(form.transform,"Host a lobby",24,36);Top(h.rectTransform,0,-103,450,36);h.color=Ink("#F2DFA6");
-        hostAddress=MakeInput(form.transform,"LAN / public IPv4",DefaultHostAddress(),64);Top((RectTransform)hostAddress.transform,0,-145,430,48);
-        var ipHint=AddLabel(form.transform,"LAN IP by default • Public IPv4 for internet",15,23);Top(ipHint.rectTransform,0,-196,445,23);ipHint.color=Ink("#A99C86");
+        hostAddress=MakeInput(form.transform,"Host IPv4",DefaultHostAddress(),64);Top((RectTransform)hostAddress.transform,0,-145,430,48);
+        var ipHint=AddLabel(form.transform,"Internet • Enter public IPv4 and forward UDP",15,23);Top(ipHint.rectTransform,0,-196,445,23);ipHint.color=Ink("#A99C86");
         hostPort=MakeInput(form.transform,"UDP port",PlayerPrefs.GetString(HostPortKey,"27015"),5);Top((RectTransform)hostPort.transform,0,-220,430,48);hostPort.contentType=TMP_InputField.ContentType.IntegerNumber;
         hostButton=MakeButton(form.transform,"Host",Host);PlaceButton(hostButton,0,-277);
         Rule(form.transform,-340);
@@ -163,7 +164,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         status=AddLabel(card,"",20,74);Top(status.rectTransform,0,-555,430,74);status.color=Ink("#E8B94F");status.enableWordWrapping=true;
         backButton=MakeButton(card,"Back",Back);PlaceButton(backButton,-115,-671);
         safeButton=MakeButton(form.transform,"SafeMenu",ShowSafeSettings);PlaceButton(safeButton,115,-671);
-        BuildSafeSettings();
+        BuildSafeSettings();BuildLan();
 
         // Same native window registry as the PC lobby: controller focus can't get stuck on PLAY.
         lobbyWindow=safePanel.AddComponent<Window>();lobbyWindow.startBtn=hostButton.GetComponentInParent<MyButton>(true);
@@ -173,6 +174,112 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         Canvas.ForceUpdateCanvases();FitCard(safe);
         WindowManager.activeWindow?.FindAllButtonsInWindow();
     }
+    private GameObject lanPanel,approval;
+    private Button lanHost,accept,deny;
+    private TMP_InputField manual,lanPort;
+    private TextMeshProUGUI details;
+    private LanPairing pairing;
+    private const string LastLan="OmniBonk.LastLanHost";
+    private float nextPoll,expires;
+    private string displayed;
+    private bool internet;
+    private Button LanButton(Transform parent,string label,UnityEngine.Events.UnityAction click,float x,float y,float width)
+    {
+        var b=MakeButton(parent,label,click);
+        Top((RectTransform)b.GetComponentInParent<MyButton>(true).transform,x,y,width,54);
+        return b;
+    }
+    private void BuildLan()
+    {
+        lanPanel=RectChild(card,"Local Wi-Fi").gameObject;Stretch((RectTransform)lanPanel.transform);
+        var root=lanPanel.transform;
+        var hint=AddLabel(root,"Same Wi-Fi  •  No invitation needed",21,32);
+        Top(hint.rectTransform,0,-103,440,32);
+        lanHost=LanButton(root,"Host LAN",()=>StartLan(true),-74,-158,282);
+        lanPort=MakeInput(root,"Port","27015",5);
+        lanPort.contentType=TMP_InputField.ContentType.IntegerNumber;
+        Top((RectTransform)lanPort.transform,150,-158,130,54);
+        Rule(root,-240);
+        var joinHint=AddLabel(root,"Enter the host IP. Add :port only if changed.",18,32);
+        Top(joinHint.rectTransform,0,-262,440,32);
+        manual=MakeInput(root,"Host IP or IP:port",PlayerPrefs.GetString(LastLan,""),21);
+        Top((RectTransform)manual.transform,0,-303,430,54);
+        LanButton(root,"Join LAN",()=>StartLan(false),0,-373,320);
+        Rule(root,-448);
+        LanButton(root,"Internet / invite",()=>{internet=true;ShowForm();SetStatus("Internet hosting requires forwarded UDP.");},0,-471,430);
+        LanButton(root,"SafeMenu",()=>{StopPairing();lanPanel.SetActive(false);ShowSafeSettings();},115,-671,200);
+        approval=RectChild(card,"LAN approval").gameObject;Stretch((RectTransform)approval.transform);
+        details=AddLabel(approval.transform,"",26,220);Top(details.rectTransform,0,-103,442,220);
+        details.richText=false;details.enableWordWrapping=true;
+        accept=LanButton(approval.transform,"Accept",()=>DecideLan(true),0,-348,380);
+        deny=LanButton(approval.transform,"Decline",()=>DecideLan(false),0,-424,380);
+        approval.SetActive(false);lanPanel.SetActive(false);
+    }
+    private void StopPairing()
+    {
+        pairing?.Dispose();pairing=null;displayed=null;
+    }
+    private void StartLan(bool hosting)
+    {
+        StopPairing();
+        var address=FindLanAddress();
+        if(!IsLanAddress(address)){SetStatus("Connect to Wi-Fi and try again.");return;}
+        int port=27015;
+        if(hosting&&(!int.TryParse(lanPort.text,out port)||port<1||port>65535||port==27016))
+        {SetStatus("Choose a UDP port from 1 to 65535. 27016 is reserved for approval.");return;}
+        try{
+            pairing=new LanPairing(address,playerName(),hosting,port);
+            if(!hosting&&!pairing.Select(manual.text)){
+                StopPairing();SetStatus("Enter the host Wi-Fi IP, for example 192.168.1.25.");return;
+            }
+            nextPoll=0;expires=Time.unscaledTime+45;ShowPairing();
+        }catch(Exception){StopPairing();SetStatus("Could not open LAN. Check Wi-Fi and UDP 27016.");}
+    }
+    private void ShowPairing()
+    {
+        lanPanel.SetActive(false);approval.SetActive(true);PlaceButton(backButton,0,-671);
+        SetButtonLabel(backButton,"Cancel");displayed=null;DisplayRequest();
+        lobbyWindow?.FindAllButtonsInWindow();EventSystem.current?.SetSelectedGameObject(backButton.gameObject);
+    }
+    private void DisplayRequest()
+    {
+        if(displayed==pairing.PeerAddress)return;
+        displayed=pairing.PeerAddress;
+        bool host=pairing.Hosting,asking=pairing.Pending;
+        VisibleButton(accept,host&&asking);VisibleButton(deny,host&&asking);
+        string endpoint=pairing.Address+(pairing.GamePort==27015?"":":"+pairing.GamePort);
+        details.text=host?(asking?pairing.Guest+" wants to join\n"+pairing.PeerAddress:
+            "Your LAN address\n\n"+endpoint):"Waiting for approval…\n"+endpoint;
+        SetStatus(asking?"Accept only a friend you expect.":host?"Enter this address on the other phone and tap Join LAN.":"The host can accept on their phone.");
+        lobbyWindow?.FindAllButtonsInWindow();
+    }
+    private void DecideLan(bool allow)
+    {
+        if(pairing==null||!pairing.Pending)return;
+        try{
+            pairing.Decide(allow);
+            if(!allow){DisplayRequest();return;}
+            BeginRoom(new RoomPlan(true,pairing.Address,pairing.GamePort,pairing.RoomSecret,pairing.PeerAddress),false);
+        }catch(Exception){CancelSession();ShowForm();SetStatus("Could not approve this request. Host again.");}
+    }
+    private void PollLan()
+    {
+        if(pairing==null||Time.unscaledTime<nextPoll)return;
+        nextPoll=Time.unscaledTime+.1f;
+        try{
+            if(session!=null&&session.ConnectedPeers.Count!=0){StopPairing();return;}
+            pairing.Poll(Time.unscaledTime);
+            if(pairing.Hosting){if(session==null)DisplayRequest();return;}
+            if(pairing.Declined){ShowForm();SetStatus("Host declined the request.");return;}
+            if(pairing.Approved){
+                var room=new RoomPlan(false,pairing.Address,pairing.GamePort,pairing.RoomSecret,pairing.Address);
+                PlayerPrefs.SetString(LastLan,room.Address+(room.Port==27015?"":":"+room.Port));PlayerPrefs.Save();
+                StopPairing();BeginRoom(room,false);return;
+            }
+            if(Time.unscaledTime>=expires){ShowForm();SetStatus("No reply. Check the host IP and Wi-Fi.");return;}
+        }catch(Exception e){CancelSession();ShowForm();SetStatus("LAN unavailable ("+e.GetType().Name+"). Try Internet / invite.");}
+    }
+
     private Button copyButton;
 
     private void Update()
@@ -187,11 +294,12 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         if(openerRoot.activeSelf!=(atMain&&!shown))openerRoot.SetActive(atMain&&!shown);
         if (!shown && atMain && returnToRoom && lastRoom!=null)
         {
-            var room=lastRoom;returnToRoom=false;Show();
+            var room=lastRoom;returnToRoom=false;Show();internet=room.LanPeer==null;
             if(room.Host)BeginRoom(room,false);else{reconnecting=true;retryUntil=Time.unscaledTime+180;BeginRoom(room,true);}
         }
         if (!shown) return;
-        if (MyInputManager.GetButtonDown(MyInputManager.UIAbort) && (hostAddress == null || !hostAddress.isFocused) && (joinSecret == null || !joinSecret.isFocused) && (hostPort == null || !hostPort.isFocused)) { Back(); return; }
+        PollLan();
+        if (MyInputManager.GetButtonDown(MyInputManager.UIAbort) && !manual.isFocused && !lanPort.isFocused && (hostAddress == null || !hostAddress.isFocused) && (joinSecret == null || !joinSecret.isFocused) && (hostPort == null || !hostPort.isFocused)) { Back(); return; }
         if (session == null)
         {
             if(reconnecting && currentRoom!=null && Time.unscaledTime>=retryAt)
@@ -219,7 +327,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
             try
             {
                 lastRoom=currentRoom;returnToRoom=false;
-                if (enterGameLobby(candidate)) { candidate.Failure-=OnFailure; Debug.Log("[OmniBonk OB32] native character selection"); reconnecting=false; if(this!=null&&safePanel!=null) Hide(); return; }
+                if (enterGameLobby(candidate)) { StopPairing(); candidate.Failure-=OnFailure; Debug.Log("[OmniBonk OB33] native character selection"); reconnecting=false; if(this!=null&&safePanel!=null) Hide(); return; }
                 if(this==null){candidate.Dispose();return;}
                 session=candidate; SetStatus("Game lobby is not ready yet.");
             }
@@ -228,16 +336,16 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         else if (!localHost && !session.Connected && Time.unscaledTime > joinDeadline)
         {
             if(reconnecting && Time.unscaledTime<retryUntil){CancelSession();retryAt=Time.unscaledTime+2;SetStatus("Waiting for host to return to lobby…");}
-            else {reconnecting=false;CancelSession();ShowForm();SetStatus("Connection timed out. Check the invitation and UDP forwarding.");}
+            else {reconnecting=false;CancelSession();ShowForm();SetStatus(internet?"Connection timed out. Check the invitation and UDP forwarding.":"LAN timed out. Check Wi-Fi and try again.");}
         }
     }
 
     private void Show()
     {
-        Debug.Log("[OmniBonk OB32] lobby opened");
-        shown=true;HideChrome();openerRoot.SetActive(false);ShowForm();SetStatus("");
+        Debug.Log("[OmniBonk OB33] lobby opened");
+        internet=false;shown=true;HideChrome();openerRoot.SetActive(false);ShowForm();SetStatus("");
         backdrop.enabled=true;safePanel.SetActive(true);Canvas.ForceUpdateCanvases();FitCard(safeArea);lobbyWindow?.FindAllButtonsInWindow();
-        EventSystem.current?.SetSelectedGameObject(hostButton.gameObject);
+        EventSystem.current?.SetSelectedGameObject(lanHost.gameObject);
     }
     private void Hide()
     {
@@ -265,12 +373,18 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         hidden.Clear();
     }
     private void CancelAndHide(){reconnecting=false;CancelSession();currentRoom=null;ForgetRoom();Hide();}
-    private void CancelSession(){var current=session;session=null;if(current!=null)current.Dispose();invite=null;}
+    private void CancelSession(){StopPairing();var current=session;session=null;if(current!=null)current.Dispose();invite=null;}
     private void ShowForm()
     {
         if(showingSettings)OmniSafeAndroidSettings.Save();
         showingSettings=false;safeSettings.SetActive(false);status.gameObject.SetActive(true);
-        title.text="Your Lobby";subtitle.text="Private multiplayer";
+        StopPairing();approval.SetActive(false);lanPanel.SetActive(!internet);
+        title.text=internet?"Internet / invite":"Local Wi-Fi";subtitle.text="OmniBonk • OB33";
+        if(!internet){
+            form.SetActive(false);waiting.SetActive(false);PlaceButton(backButton,-115,-671);SetButtonLabel(backButton,"Back");
+            lobbyWindow.startBtn=lanHost.GetComponentInParent<MyButton>(true);lobbyWindow.FindAllButtonsInWindow();
+            EventSystem.current?.SetSelectedGameObject(lanHost.gameObject);return;
+        }
         waiting.SetActive(false);form.SetActive(true);
         SetButtonLabel(backButton,"Back");PlaceButton(backButton,-115,-671);
         if(lobbyWindow!=null){lobbyWindow.startBtn=hostButton.GetComponentInParent<MyButton>(true);lobbyWindow.FindAllButtonsInWindow();}
@@ -280,10 +394,12 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     }
     private void ShowWaiting(bool host)
     {
+        approval.SetActive(false);lanPanel.SetActive(false);
+        title.text=currentRoom.LanPeer!=null?"LAN lobby":"Private lobby";subtitle.text="OmniBonk • OB33";
         form.SetActive(false);safeSettings.SetActive(false);PlaceButton(backButton,0,-671);waiting.SetActive(true);
         haveRoster=false;RefreshMembers();SetButtonLabel(backButton,"Leave");
-        if(lobbyWindow!=null){lobbyWindow.startBtn=(host?copyButton:readyButton).GetComponentInParent<MyButton>(true);lobbyWindow.FindAllButtonsInWindow();}
-        EventSystem.current?.SetSelectedGameObject((host?copyButton:backButton).gameObject);
+        if(lobbyWindow!=null){lobbyWindow.startBtn=(host&&currentRoom.LanPeer==null?copyButton:readyButton).GetComponentInParent<MyButton>(true);lobbyWindow.FindAllButtonsInWindow();}
+        EventSystem.current?.SetSelectedGameObject((host&&currentRoom.LanPeer==null?copyButton:backButton).gameObject);
     }
 
     private static void VisibleButton(Button button,bool value)
@@ -303,13 +419,17 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         var roster=hostName+"  (Host)\n"+guestName+(connected?"  ("+(ready?"Ready":"Not ready")+")":"");
         
         inviteText.text=roster;
-        VisibleButton(copyButton,localHost);VisibleButton(renewButton,localHost&&!connected);VisibleButton(readyButton,localHost||connected);
+        VisibleButton(copyButton,localHost&&currentRoom.LanPeer==null);VisibleButton(renewButton,localHost&&!connected&&currentRoom.LanPeer==null);VisibleButton(readyButton,localHost||connected);
         SetButtonLabel(readyButton,localHost?"Start game":(ready?"Not ready":"Ready"));
         bool canAct=connected&&!started&&(!localHost||ready);
         var native=readyButton.GetComponentInParent<MyButton>(true);
         if(native!=null)native.SetInteractable(canAct);else readyButton.interactable=canAct;
+        if(currentRoom.LanPeer!=null){
+            Link(readyButton,null,backButton);Link(backButton,connected?readyButton:null,null);
+        }else{
         Link(copyButton,null,connected?(ready?readyButton:backButton):renewButton);Link(readyButton,localHost?copyButton:null,backButton);
         Link(renewButton,copyButton,backButton);Link(backButton,localHost?(connected?(ready?readyButton:copyButton):renewButton):(connected?readyButton:null),null);
+        }
         lobbyWindow?.FindAllButtonsInWindow();
         if(!localHost&&connected&&!started&&EventSystem.current?.currentSelectedGameObject==backButton.gameObject)EventSystem.current.SetSelectedGameObject(readyButton.gameObject);
         if(connected&&!started)SetStatus(localHost?(ready?"Your friend is ready. Start when you want.":"Waiting for your friend to ready up."):(ready?"Ready. Waiting for the host.":"Ready up when you're ready."));
@@ -328,7 +448,10 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     }
     private void Back()
     {
-        if(showingSettings){ShowForm();EventSystem.current?.SetSelectedGameObject(safeButton.gameObject);}
+        if(showingSettings||approval.activeSelf||waiting.activeSelf||internet){
+            if(internet&&!showingSettings&&!waiting.activeSelf)internet=false;
+            reconnecting=false;CancelSession();currentRoom=null;ForgetRoom();ShowForm();SetStatus("");
+        }
         else CancelAndHide();
     }
 
@@ -523,10 +646,10 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         {
             session=new DirectSession(room.Host,room.Secret,playerName()){RequireLobbyStart=true,MaxGuests=1};
             session.Failure+=OnFailure;
-            if(room.Host){invite=DirectInvite.Encode(room.Address,room.Port,room.Secret);session.StartHost(room.Port,sharedExperience==null||sharedExperience());}
+            if(room.Host){if(room.LanPeer!=null)session.ApprovedLanGuest=IPAddress.Parse(room.LanPeer);else invite=DirectInvite.Encode(room.Address,room.Port,room.Secret);session.StartHost(room.Port,sharedExperience==null||sharedExperience());}
             else{joinDeadline=Time.unscaledTime+(retry?8:20);session.Join(room.Address,room.Port);}
             ShowWaiting(room.Host);
-            SetStatus(room.Host?"Invite ready. Copy it to your friend.":retry?"Waiting for host to return to lobby…":"Connecting to host…");
+            SetStatus(room.Host&&room.LanPeer!=null?"Waiting for the approved guest…":room.Host?"Invite ready. Copy it to your friend.":retry?"Waiting for host to return to lobby…":"Connecting to host…");
         }
         catch(Exception ex)
         {
@@ -537,7 +660,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     }
     private void RenewInvite()
     {
-        if(!localHost||session==null||session.ConnectedPeers.Count!=0||currentRoom==null)return;
+        if(!localHost||session==null||session.ConnectedPeers.Count!=0||currentRoom==null||currentRoom.LanPeer!=null)return;
         var old=currentRoom;CancelSession();PlayerPrefs.DeleteKey(SecretKey);
         BeginRoom(new RoomPlan(true,old.Address,old.Port,HostSecret()),false);
         SetStatus("New invitation generated. Previous code revoked.");

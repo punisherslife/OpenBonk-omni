@@ -67,6 +67,7 @@ public sealed class DirectSession : IDisposable
         var link=FindReadyLink(ConnectedPeers[0]);if(link==null)return false;
         AcceptingPlayers=false;LobbyStarted=true;SendControl(link,LobbyStart,Array.Empty<byte>());return true;
     }
+    public IPAddress? ApprovedLanGuest{get;set;}
     public int MaxGuests{get;set;}=MaxHandshakePeers;
     public int LocalPort=>manager.LocalPort;
     public IReadOnlyList<uint> ConnectedPeers=>readyPeers;
@@ -115,7 +116,7 @@ public sealed class DirectSession : IDisposable
     static byte[] Concat(params byte[][] arrays){int len=arrays.Sum(a=>a.Length),offset=0;byte[] result=new byte[len];foreach(var a in arrays){Buffer.BlockCopy(a,0,result,offset,a.Length);offset+=a.Length;}return result;}
     void OnRequest(ConnectionRequest req)
     {
-        if(!host||!AcceptingPlayers||links.Count+pending.Count>=Math.Min(MaxHandshakePeers,Math.Max(1,MaxGuests))||req.Data.AvailableBytes!=64){req.Reject();return;}
+        if(!host||(ApprovedLanGuest!=null&&!ApprovedLanGuest.Equals(req.RemoteEndPoint.Address))||!AcceptingPlayers||links.Count+pending.Count>=Math.Min(MaxHandshakePeers,Math.Max(1,MaxGuests))||req.Data.AvailableBytes!=64){req.Reject();return;}
         byte[] data=req.Data.GetRemainingBytes();byte[] n=data.Take(32).ToArray();if(!PacketCipher.FixedEquals(JoinProof(n),data,32)){req.Reject();return;}
         pending[req.RemoteEndPoint]=(n,DateTime.UtcNow.AddSeconds(12));req.Accept();
     }
