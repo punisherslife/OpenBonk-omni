@@ -42,7 +42,8 @@ def changes(workspace):
         # A later incremental pointer-hover repair extends the original helper.
         # Verify its full reviewed anchors rather than replacing local edits.
         from update_microwave_hover import patch_policy
-        upgraded=patch_policy(old)==old and old.count("MicrowavePanel.Clear();")==3
+        patch_policy(old) # Validate old or current reviewed inspection layout.
+        upgraded=old.count("MicrowavePanel.Clear();")==3
         if not upgraded:raise ValueError("Incomplete microwave inspection update")
     if not upgraded and not (old.endswith(helper) and old.count("MicrowavePanel.Clear();")==3 and inspect in old):
         # Keep private compile guards and other local changes intact.

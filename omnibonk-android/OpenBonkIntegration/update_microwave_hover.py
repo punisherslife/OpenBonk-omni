@@ -30,7 +30,7 @@ def patch_slot(text):
     text=patch(text,anchor,methods+anchor,'pointer inspection')
     return text
 
-def patch_policy(text):
+def _patch_pointer_policy(text):
     pairs=[
         ('''        if(!Active||rewardRoot==null||!slot.transform.IsChildOf(rewardRoot))return;
         try { MicrowavePanel.Show(rewardRoot as RectTransform,rewardRoot.GetComponentInChildren<TMPro.TMP_Text>(),text()); }
@@ -96,6 +96,107 @@ def patch_policy(text):
     ]
     for old,new in pairs:text=patch(text,old,new,'microwave inspection')
     return text
+
+FIXED_PANEL = r'''
+internal static class MicrowavePanel
+{
+    // One anchor per opened microwave. Measure the actual native item buttons
+    // once (not decorative graphics); changing the inspected item cannot move it.
+    private const float ItemGap = 12f;
+    private static readonly Vector3[] itemCorners = new Vector3[4];
+    private static TextMeshProUGUI label;
+    private static MicrowaveItemButton shownSlot;
+    private static bool reported, loggedVisible, anchorCached;
+    private static Vector2 itemAnchor, cachedWindowSize;
+    private static float labelWidth;
+
+    internal static void ReportOnce(string reason)
+    {
+        if (!reported) { reported=true; Debug.LogWarning("[OmniBonk] Microwave inspection: "+reason); }
+    }
+    internal static void Clear()
+    {
+        if (label!=null) { label.gameObject.SetActive(false); UnityEngine.Object.Destroy(label.gameObject); }
+        label=null; shownSlot=null; reported=false; loggedVisible=false; anchorCached=false;
+    }
+    internal static bool IsShowing(MicrowaveItemButton slot) => shownSlot==slot && label!=null && label.enabled;
+    internal static void Hide(MicrowaveItemButton slot=null)
+    {
+        if (slot!=null && shownSlot!=slot) return;
+        if (label!=null && label.enabled) label.enabled=false;
+        shownSlot=null;
+    }
+
+    private static bool MeasureItemList(RectTransform root, MicrowaveItemButton slot)
+    {
+        if (anchorCached && cachedWindowSize==root.rect.size) return true;
+        var list=slot.transform.parent;
+        if (list==null) return false;
+        float left=float.PositiveInfinity, right=float.NegativeInfinity, bottom=float.PositiveInfinity;
+        // MicrowaveUi creates every actual item button under itemPrefab's parent.
+        foreach (var item in list.GetComponentsInChildren<MicrowaveItemButton>(false))
+        {
+            if (item==null || !item.gameObject.activeInHierarchy || !(item.transform is RectTransform rect)) continue;
+            rect.GetWorldCorners(itemCorners);
+            foreach (var corner in itemCorners)
+            {
+                var point=root.InverseTransformPoint(corner);
+                left=Mathf.Min(left,point.x); right=Mathf.Max(right,point.x); bottom=Mathf.Min(bottom,point.y);
+            }
+        }
+        if (float.IsInfinity(bottom) || right<=left) return false;
+        labelWidth=Mathf.Min(740f,Mathf.Max(180f,root.rect.width-24f));
+        itemAnchor=new Vector2((left+right)*.5f,bottom-ItemGap);
+        cachedWindowSize=root.rect.size; anchorCached=true;
+        return true;
+    }
+
+    internal static void Show(RectTransform root,TMP_Text source,string text,MicrowaveItemButton slot)
+    {
+        Hide();
+        if (root==null || source==null || slot==null || string.IsNullOrWhiteSpace(text)) { ReportOnce("missing native text or window"); return; }
+        if (!MeasureItemList(root,slot)) { ReportOnce("native item list has no usable bounds"); return; }
+        if (label==null)
+        {
+            var obj=new GameObject("OmniSafe.ItemDescription");
+            var rect=obj.AddComponent<RectTransform>();
+            rect.SetParent(root,false);
+            obj.AddComponent<LayoutElement>().ignoreLayout=true;
+            rect.anchorMin=rect.anchorMax=root.pivot;
+            rect.pivot=new Vector2(.5f,1f);
+            label=obj.AddComponent<TextMeshProUGUI>();
+            label.raycastTarget=false; label.enabled=false;
+            label.alignment=TextAlignmentOptions.Top;
+            label.enableAutoSizing=false; label.fontSize=32f;
+            label.enableWordWrapping=true; label.overflowMode=TextOverflowModes.Overflow;
+        }
+        label.font=source.font; label.fontSharedMaterial=source.fontSharedMaterial;
+        label.spriteAsset=source.spriteAsset; label.color=source.color; label.text=text;
+        // Top edge stays just below the lowest native item, even if the
+        // description wraps to more lines. No movement or UI selection effects.
+        var preferred=label.GetPreferredValues(text,labelWidth,10000f);
+        label.rectTransform.sizeDelta=new Vector2(labelWidth,Mathf.Max(40f,preferred.y+8f));
+        label.rectTransform.anchoredPosition=itemAnchor;
+        label.enabled=true; shownSlot=slot;
+        if (!loggedVisible) { loggedVisible=true; Debug.Log("[OmniBonk] Microwave inspection shown below item list"); }
+    }
+}
+'''
+
+def patch_policy(text):
+    baseline=_patch_pointer_policy((Path(__file__).resolve().parent/'OmniSafeTouchPolicy.cs').read_text(encoding='utf-8-sig'))
+    inspect=baseline[baseline.index("    internal static void InspectItem"):baseline.index("    internal static void AfterOpen")]
+    if "private const float ItemGap = 12f;" in text:
+        if not text.rstrip().endswith(FIXED_PANEL.rstrip()) or inspect not in text:
+            raise ValueError("Unrecognized fixed microwave panel")
+        return text
+    migrated=_patch_pointer_policy(text)
+    start=baseline.index("internal static class FreeBand")
+    prior=baseline[start:].rstrip()
+    if not migrated.rstrip().endswith(prior):
+        raise ValueError("Unrecognized previous microwave panel")
+    return migrated[:migrated.index("internal static class FreeBand")]+FIXED_PANEL.lstrip("\n")
+
 
 def changes(workspace):
     if (workspace/'Temp/UnityLockfile').exists():raise ValueError('Close Unity before updating.')
