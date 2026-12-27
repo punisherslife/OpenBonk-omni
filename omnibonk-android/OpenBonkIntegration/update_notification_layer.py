@@ -7,7 +7,7 @@ notification animation or input behavior are changed. All preflight edits are
 computed before any write; backups and rollback use the user's local workspace.
 """
 from pathlib import Path
-import argparse, shutil, time
+import argparse, re, shutil, time
 
 ROOT=Path('Assets/Scripts/Assembly-CSharp')
 
@@ -136,15 +136,29 @@ NATIVE_LAYER=r'''
 '''
 
 
+def native_line(text, pattern, label):
+    matches=list(re.finditer(pattern,text,re.MULTILINE))
+    if len(matches)!=1:
+        raise ValueError(f'{label}: expected exactly one matching source line')
+    return matches[0].group(0)
+
+
 def patch_achievement(text):
+    # The private Android reconstruction may expose these existing fields as
+    # internal for native access. Preserve both the modifier and indentation.
+    field=native_line(text,r'^[ \t]*(?:private|internal) float stayTime = 4f;[ \t]*$', 'native achievement timing')
+    opening=native_line(text,r'^[ \t]*isAnimating = true;[ \t]*$', 'native achievement opening')
+    closing=native_line(text,r'^[ \t]*isAnimating = false;[ \t]*$', 'native achievement closing')
+    def indent(line):
+        return line[:len(line)-len(line.lstrip(' \t'))]
     pairs=[
-        ('\tprivate float stayTime = 4f;','\tprivate float stayTime = 4f;\n'+NATIVE_LAYER),
+        (field,field+'\n'+NATIVE_LAYER),
         ('private void Awake() { MyAchievements.A_Unlocked += OnAchievementUnlocked; }',
          'private void Awake() { MyAchievements.A_Unlocked += OnAchievementUnlocked; omniLivePopups.Add(this); }'),
         ('private void OnDestroy() { MyAchievements.A_Unlocked -= OnAchievementUnlocked;',
          'private void OnDestroy() { MyAchievements.A_Unlocked -= OnAchievementUnlocked; omniLivePopups.Remove(this); RestoreOmniBonkLayer();'),
-        ('\t\tisAnimating = true;','\t\tisAnimating = true;\n\t\tRefreshOmniBonkLayer();'),
-        ('\t\tisAnimating = false;','\t\tisAnimating = false;\n\t\tRestoreOmniBonkLayer();'),
+        (opening,opening+'\n'+indent(opening)+'RefreshOmniBonkLayer();'),
+        (closing,closing+'\n'+indent(closing)+'RestoreOmniBonkLayer();'),
     ]
     for old,new in pairs:
         text=patch(text,old,new,'native achievement foreground')
