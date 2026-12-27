@@ -1,0 +1,21 @@
+using Assets.Scripts.Actors.Enemies;
+using Assets.Scripts.Camera;
+using OmniBonk.Android;
+using OmniBonk.Patches.Enemies;
+using OmniBonk.Scripts.Snapshot;
+using UnityEngine;
+int count=0;
+void Check(bool assertion,string what){if(!assertion)throw new Exception(what); count++; Console.WriteLine("PASS: "+what);}
+void Invoke(object target,string method)=>target.GetType().GetMethod(method,System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).Invoke(target,null);
+Enemy NewEnemy()=>new();
+AndroidHookGate.Enabled=true; EnemyPatch.RunNative=false;
+var client=NewEnemy();Check(!client.SimulateSpawn(),"client suppressed teleport returns an empty iterator, never null");Check(client.registeredSpawns==1&&client.nativeCalls==0,"client reaches registration without running host-only teleport");Check(client.collider.enabled,"pooled client spawn restores disabled collider");
+client.collider.enabled=false;Check(!client.SimulateSpawn(false)&&!client.collider.enabled,"non-spawn suppressed teleport does not alter collider");
+EnemyPatch.RunNative=true;var host=NewEnemy();Check(host.SimulateSpawn()&&host.nativeCalls==1,"host original teleport coroutine preserved");
+AndroidHookGate.Enabled=false;EnemyPatch.RunNative=false;var solo=NewEnemy();Check(solo.SimulateSpawn()&&solo.nativeCalls==1,"solo bypasses OmniBonk as before");
+var camera=new MinimapCamera();var stale=new MinimapArrow();camera.arrowDict.Add(new Transform(),stale); camera.arrowDict.Add(new Transform(),null);camera.Tick();Check(stale.gameObject.activeSelf,"missing player safely skips native minimap loop");
+MyPlayer.Instance=new MyPlayer();var good=new MinimapArrow{target=new Transform{position=new Vector3(2,0,0)}};camera.arrowDict.Add(good.target,good);camera.Tick();Check(!stale.gameObject.activeSelf,"dead target hidden with hook gate disabled");Check(good.transform.position.y==-20,"valid arrow still updates after destroyed target");
+var interp=new EnemyInterpolator(); Invoke(interp,"OnEnable");Check(interp.RegistryIndex==-1,"pooled object not registered until initialize");
+var manager=new EnemyInterpolatorManager();var enemy=NewEnemy();interp.Initialize(enemy);Check(interp.RegistryIndex>=0,"new life registers with snapshot manager");interp.AddSnapshot(new EnemySnapshot{Timestamp=1,Hp=5,Position=new Vector3(0,0,0)});interp.AddSnapshot(new EnemySnapshot{Timestamp=2,Hp=4,Position=new Vector3(1,0,0)});Time.timeAsDouble=1.6;manager.Update();Check(enemy.transform.position.x==.5f&&enemy.hp==4,"first life receives and applies snapshots");
+Invoke(interp,"OnDisable");Check(interp.RegistryIndex==-1&&interp.LastSnapshotAt==-1,"pool return unregisters and resets timestamp");Invoke(interp,"OnEnable");Check(interp.RegistryIndex==-1,"reuse does not prematurely register old life");interp.Initialize(enemy);enemy.transform.position=new Vector3(50,0,0);Time.timeAsDouble=1.8;manager.Update();Check(enemy.transform.position.x==50,"old-life snapshots cannot move reused enemy");interp.AddSnapshot(new EnemySnapshot{Timestamp=3,Hp=3,Position=new Vector3(0,0,0)});interp.AddSnapshot(new EnemySnapshot{Timestamp=4,Hp=2,Position=new Vector3(1,0,0)});Time.timeAsDouble=3.6;manager.Update();Check(enemy.transform.position.x==.5f&&enemy.hp==2,"reused enemy updates from new snapshots");
+Console.WriteLine($"{count} checks passed");

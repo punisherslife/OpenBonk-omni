@@ -16,6 +16,13 @@ public static class DirectInvite
         return first>0 && first<224 && !address.Equals(IPAddress.Any) && !address.Equals(IPAddress.Broadcast);
     }
 
+    public static bool IsPublicAddress(string value,out IPAddress? address)
+    {
+        if(!IsAddress(value,out address))return false;
+        byte[] b=address!.GetAddressBytes();
+        return !IPAddress.IsLoopback(address)&&!LanPairing.Private(address)&&!(b[0]==169&&b[1]==254)&&b[0]!=0&&!(b[0]==100&&b[1]>=64&&b[1]<=127)&&!(b[0]==198&&(b[1]==18||b[1]==19))&&!(b[0]==192&&b[1]==0&&(b[2]==0||b[2]==2))&&!(b[0]==198&&b[1]==51&&b[2]==100)&&!(b[0]==203&&b[1]==0&&b[2]==113);
+    }
+
     public static string Encode(string ip,int port,string secret)
     {
         if(!IsAddress(ip,out var address)||port<1||port>65535)throw new ArgumentException("Invalid reachable IPv4 endpoint.");

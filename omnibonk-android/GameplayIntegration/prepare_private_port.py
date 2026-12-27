@@ -41,6 +41,8 @@ def main():
     run(py,'OpenBonkIntegration/update_lobby.py',checkout/'unity/OpenBonk','--skip-build')
     run(py,'OpenBonkIntegration/update_log_export.py',checkout/'unity/OpenBonk','--check')
     run(py,'OpenBonkIntegration/update_log_export.py',checkout/'unity/OpenBonk')
+    run(py,'OpenBonkIntegration/update_enemy_sync.py',checkout/'unity/OpenBonk','--check')
+    run(py,'OpenBonkIntegration/update_enemy_sync.py',checkout/'unity/OpenBonk')
     run('dotnet',weaver,'--native-access',checkout/'unity/OpenBonk/Assets/Scripts/Assembly-CSharp',dependencies,out/'native-access-report.json')
     print('Private source overlay prepared:',checkout)
     print('Do not publish this development checkout with local game data or APKs.')

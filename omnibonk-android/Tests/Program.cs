@@ -45,6 +45,24 @@ using(var owner=new LanPairing("127.0.0.1","Owner",true,gamePort,true)){
     Pump(()=>client.LobbyStarted,server,client);
     Check(client.LobbyStarted,"LAN client receives native lobby start");
 }
+// A single host accepts LAN ephemeral credentials and private WAN invite, without leaking either to the other.
+Check(DirectInvite.IsPublicAddress("8.8.8.8",out _)&&!DirectInvite.IsPublicAddress("192.168.1.3",out _)&&!DirectInvite.IsPublicAddress("100.64.1.3",out _)&&!DirectInvite.IsPublicAddress("127.0.0.1",out _),"public IPv4 validation");
+var primary=DirectSession.CreateInviteSecret();var localKey=DirectSession.CreateInviteSecret();
+foreach(bool lanMode in new[]{true,false}){
+    int dualPort=Port();using var dual=new DirectSession(true,primary,"UnifiedHost"){RequireLobbyStart=true,MaxGuests=1};
+    dual.StartHost(dualPort,false);Check(dual.SetHostLobbyOptions(42),"set native lobby option bits");dual.AuthorizeLanGuest(IPAddress.Loopback,localKey);
+    using var peer=new DirectSession(false,lanMode?localKey:primary,"Guest"){RequireLobbyStart=true};peer.Join("127.0.0.1",dualPort);
+    Pump(()=>peer.Connected,dual,peer);Check(peer.Connected,"unified host authenticates "+(lanMode?"LAN":"WAN")+" credential");Pump(()=>peer.LobbyOptionFlags==42,dual,peer);Check(peer.LobbyOptionFlags==42&&!peer.SetHostLobbyOptions(0),"guest sees authoritative host settings and cannot change them");dual.SetHostLobbyOptions(13);Pump(()=>peer.LobbyOptionFlags==13,dual,peer);Check(peer.LobbyOptionFlags==13,"guest gets host rule changes");
+    Check(dual.SetHostLobbyReady(true),"host can ready up");Pump(()=>peer.HostLobbyReady,dual,peer);Check(peer.HostLobbyReady,"guest sees host readiness");
+    Check(peer.SetGuestLobbyReady(true),"unified guest ready");Pump(()=>dual.GuestLobbyReady,dual,peer);
+    Check(dual.TryStartLobby(true),"host starts with current shared XP choice");Pump(()=>peer.LobbyStarted,dual,peer);
+    Check(peer.LobbyStarted&&peer.SharedExperience&&dual.SharedExperience,"last host setting propagated before game handoff");
+}
+using(var protectedHost=new DirectSession(true,primary,"UnifiedHost")){
+    int guarded=Port();protectedHost.StartHost(guarded);protectedHost.AuthorizeLanGuest(IPAddress.Parse("127.0.0.2"),localKey);
+    using var foreign=new DirectSession(false,localKey,"Wrong endpoint");foreign.Join("127.0.0.1",guarded);Pump(()=>foreign.Connected,protectedHost,foreign);
+    Check(!foreign.Connected,"LAN secret rejected from non-paired endpoint");
+}
 var key=RandomNumberGenerator.GetBytes(32);var cn=RandomNumberGenerator.GetBytes(32);var hn=RandomNumberGenerator.GetBytes(32);
 using(var tx=new PacketCipher(key,cn,hn,true))using(var rx=new PacketCipher(key,cn,hn,true))using(var reverse=new PacketCipher(key,cn,hn,false)){
     var packet=tx.Seal(1,new byte[]{1,2,3});var altered=(byte[])packet.Clone();altered[30]^=1;

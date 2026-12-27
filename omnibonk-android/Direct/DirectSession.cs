@@ -23,12 +23,21 @@ public sealed class DirectSession : IDisposable
     const int MaxWireBytes=33000;
     const int MaxHandshakePeers=5;
     const byte ControlChannel=0, GameChannel=1;
-    const byte Welcome=1, Ack=2, Ready=3, Game=4, LobbyReady=5, LobbyStart=6;
+    const byte Welcome=1, Ack=2, Ready=3, Game=4, LobbyReady=5, LobbyStart=6, LobbyOptions=7;
     readonly EventBasedNetListener listener = new();
     readonly NetManager manager;
     readonly Dictionary<int,Link> links=new();
-    readonly Dictionary<IPEndPoint,(byte[] Nonce,DateTime Deadline)> pending=new();
+    readonly Dictionary<IPEndPoint,(byte[] Nonce,DateTime Deadline,byte[] Key)> pending=new();
     readonly byte[] secret;
+    byte[]? lanSecret;
+    IPAddress? lanGuest;
+    public void AuthorizeLanGuest(IPAddress address,string roomSecret)
+    {
+        if(!host||closed||LobbyStarted||!AcceptingPlayers)throw new InvalidOperationException();
+        var key=Convert.FromBase64String(roomSecret);
+        if(key.Length!=32||address.AddressFamily!=System.Net.Sockets.AddressFamily.InterNetwork)throw new ArgumentException();
+        lanGuest=address;lanSecret=key;
+    }
     IReadOnlyList<uint> readyPeers=Array.Empty<uint>();
     readonly List<IPEndPoint> expiredRequests=new();
     readonly List<Link> expiredLinks=new();
@@ -54,6 +63,21 @@ public sealed class DirectSession : IDisposable
     // Explicit player readiness is separate from the authenticated handshake.
     public bool RequireLobbyStart{get;set;}
     public bool GuestLobbyReady{get;private set;}
+    public bool HostLobbyReady{get;private set;}
+    public byte LobbyOptionFlags{get;private set;}
+    public bool SetHostLobbyOptions(byte flags)
+    {
+        if(!host||!RequireLobbyStart||LobbyStarted||flags>63)return false;
+        LobbyOptionFlags=flags;
+        foreach(var id in ConnectedPeers){var link=FindReadyLink(id);if(link!=null)SendControl(link,LobbyOptions,new[]{flags});}
+        return true;
+    }
+    public bool SetHostLobbyReady(bool ready)
+    {
+        if(!host||!RequireLobbyStart||LobbyStarted)return false;
+        HostLobbyReady=ready;foreach(var id in ConnectedPeers){var link=FindReadyLink(id);if(link!=null)SendControl(link,LobbyReady,new[]{ready?(byte)1:(byte)0});}
+        return true;
+    }
     public bool LobbyStarted{get;private set;}
     public bool SetGuestLobbyReady(bool ready)
     {
@@ -61,11 +85,12 @@ public sealed class DirectSession : IDisposable
         var link=FindReadyLink(1);if(link==null)return false;
         SendControl(link,LobbyReady,new[]{ready?(byte)1:(byte)0});GuestLobbyReady=ready;return true;
     }
-    public bool TryStartLobby()
+    public bool TryStartLobby(bool? sharedExperience=null)
     {
         if(!host||!RequireLobbyStart||LobbyStarted||!GuestLobbyReady||ConnectedPeers.Count!=1)return false;
         var link=FindReadyLink(ConnectedPeers[0]);if(link==null)return false;
-        AcceptingPlayers=false;LobbyStarted=true;SendControl(link,LobbyStart,Array.Empty<byte>());return true;
+        if(sharedExperience.HasValue)SharedExperience=sharedExperience.Value;
+        AcceptingPlayers=false;LobbyStarted=true;SendControl(link,LobbyStart,new[]{SharedExperience?(byte)1:(byte)0});return true;
     }
     public IPAddress? ApprovedLanGuest{get;set;}
     public int MaxGuests{get;set;}=MaxHandshakePeers;
@@ -105,20 +130,28 @@ public sealed class DirectSession : IDisposable
         if(!manager.Start())throw new InvalidOperationException("Could not start UDP");
         clientNonce=RandomBytes(32);var proof=JoinProof(clientNonce);var writer=new NetDataWriter();writer.Put(clientNonce);writer.Put(proof);expectedHost=manager.Connect(new IPEndPoint(address,port),writer);
     }
-    byte[] JoinProof(byte[] nonce)
+    byte[] JoinProof(byte[] nonce,byte[]? key=null)
     {
-        using var hmac=new HMACSHA256(secret);return hmac.ComputeHash(Concat(Encoding.ASCII.GetBytes("OpenBonk direct join v1/"+Protocol.Version),nonce));
+        using var hmac=new HMACSHA256(key??secret);return hmac.ComputeHash(Concat(Encoding.ASCII.GetBytes("OpenBonk direct join v1/"+Protocol.Version),nonce));
     }
-    byte[] HostProof(byte[] c,byte[] h)
+    byte[] HostProof(byte[] c,byte[] h,byte[]? key=null)
     {
-        using var hmac=new HMACSHA256(secret);return hmac.ComputeHash(Concat(Encoding.ASCII.GetBytes("OpenBonk direct host v1"),c,h));
+        using var hmac=new HMACSHA256(key??secret);return hmac.ComputeHash(Concat(Encoding.ASCII.GetBytes("OpenBonk direct host v1"),c,h));
     }
     static byte[] Concat(params byte[][] arrays){int len=arrays.Sum(a=>a.Length),offset=0;byte[] result=new byte[len];foreach(var a in arrays){Buffer.BlockCopy(a,0,result,offset,a.Length);offset+=a.Length;}return result;}
     void OnRequest(ConnectionRequest req)
     {
         if(!host||(ApprovedLanGuest!=null&&!ApprovedLanGuest.Equals(req.RemoteEndPoint.Address))||!AcceptingPlayers||links.Count+pending.Count>=Math.Min(MaxHandshakePeers,Math.Max(1,MaxGuests))||req.Data.AvailableBytes!=64){req.Reject();return;}
-        byte[] data=req.Data.GetRemainingBytes();byte[] n=data.Take(32).ToArray();if(!PacketCipher.FixedEquals(JoinProof(n),data,32)){req.Reject();return;}
-        pending[req.RemoteEndPoint]=(n,DateTime.UtcNow.AddSeconds(12));req.Accept();
+        byte[] data=req.Data.GetRemainingBytes();byte[] n=data.Take(32).ToArray();
+        byte[] key=secret;
+        if(!PacketCipher.FixedEquals(JoinProof(n),data,32))
+        {
+            // LAN pairing and WAN invite credentials are independent. A LAN
+            // guest cannot use the ephemeral key from a different address.
+            if(lanSecret==null||!req.RemoteEndPoint.Address.Equals(lanGuest)||!PacketCipher.FixedEquals(JoinProof(n,lanSecret),data,32)){req.Reject();return;}
+            key=lanSecret;
+        }
+        pending[req.RemoteEndPoint]=(n,DateTime.UtcNow.AddSeconds(12),key);req.Accept();
     }
     void OnConnected(NetPeer peer)
     {
@@ -127,9 +160,9 @@ public sealed class DirectSession : IDisposable
         if(!pending.TryGetValue(endpoint,out var pendingPeer)){peer.Disconnect();return;} pending.Remove(endpoint);
         var nonce=pendingPeer.Nonce;
         if(!AcceptingPlayers||links.Count>=Math.Min(MaxHandshakePeers,Math.Max(1,MaxGuests))||nextId==uint.MaxValue){peer.Disconnect();return;}
-        var serverNonce=RandomBytes(32);var link=new Link(peer,nextId++,secret,nonce,serverNonce,true);links.Add(peer.Id,link);
+        var serverNonce=RandomBytes(32);var link=new Link(peer,nextId++,pendingPeer.Key,nonce,serverNonce,true);links.Add(peer.Id,link);
         // Clear nonce and keyed proof, authenticated by the client before creating the link.
-        peer.Send(Concat(serverNonce,HostProof(nonce,serverNonce)),ControlChannel,DeliveryMethod.ReliableOrdered);
+        peer.Send(Concat(serverNonce,HostProof(nonce,serverNonce,pendingPeer.Key)),ControlChannel,DeliveryMethod.ReliableOrdered);
         var match=new MatchInfo{Seed=Seed,EnabledSharedExperience=SharedExperience,Peers=new[]{new PeerInfo{ConnectionId=link.Id,IsHost=false,HostConnectionId=1,Name=""},new PeerInfo{ConnectionId=1,IsHost=true,HostConnectionId=1,Name=name}}};
         SendControl(link,Welcome,MemoryPackSerializer.Serialize(match));
     }
@@ -181,13 +214,14 @@ public sealed class DirectSession : IDisposable
         }
         if(host&&type==Ack&&!link.Ready){
             link.Name=ValidateName(new UTF8Encoding(false,true).GetString(payload));link.Ready=true;RefreshReadyPeers();
-            SendControl(link,Ready,Array.Empty<byte>());PeerJoined?.Invoke(link.Id);return;
+            SendControl(link,Ready,Array.Empty<byte>());if(RequireLobbyStart){SendControl(link,LobbyReady,new[]{HostLobbyReady?(byte)1:(byte)0});SendControl(link,LobbyOptions,new[]{LobbyOptionFlags});}PeerJoined?.Invoke(link.Id);return;
         }
         if(!host&&type==Ready&&LocalId>=2&&!link.Ready&&payload.Length==0){link.Ready=true;RefreshReadyPeers();Connected=true;PeerJoined?.Invoke(1);SessionReady?.Invoke();return;}
         if(!RequireLobbyStart||!link.Ready||LobbyStarted)return;
-        if(host&&type==LobbyReady&&payload.Length==1&&payload[0]<=1){GuestLobbyReady=payload[0]==1;return;}
+        if(!host&&link.Id==1&&type==LobbyOptions&&payload.Length==1&&payload[0]<=63){LobbyOptionFlags=payload[0];return;}
+        if(type==LobbyReady&&payload.Length==1&&payload[0]<=1){if(host)GuestLobbyReady=payload[0]==1;else if(link.Id==1)HostLobbyReady=payload[0]==1;return;}
         // Host's accepted start is authoritative even if a guest unready click raced it.
-        if(!host&&link.Id==1&&type==LobbyStart&&payload.Length==0){LobbyStarted=true;AcceptingPlayers=false;}
+        if(!host&&link.Id==1&&type==LobbyStart&&(payload.Length==0||payload.Length==1&&payload[0]<=1)){if(payload.Length==1)SharedExperience=payload[0]==1;LobbyStarted=true;AcceptingPlayers=false;}
     }
     void OnDisconnected(NetPeer peer)
     {
@@ -228,7 +262,7 @@ public sealed class DirectSession : IDisposable
         expiredLinks.Clear();foreach(var link in links.Values)if(!link.Ready&&link.Deadline<now)expiredLinks.Add(link);
         foreach(var link in expiredLinks)link.Peer.Disconnect();
     }
-    public void Dispose(){if(closed)return;closed=true;Connected=false;manager.Stop();foreach(var link in links.Values)link.Dispose();links.Clear();readyPeers=Array.Empty<uint>();pending.Clear();earlyMessages.Clear();earlyMessageBytes=0;Array.Clear(secret,0,secret.Length);}
+    public void Dispose(){if(closed)return;closed=true;Connected=false;manager.Stop();foreach(var link in links.Values)link.Dispose();links.Clear();readyPeers=Array.Empty<uint>();pending.Clear();earlyMessages.Clear();earlyMessageBytes=0;Array.Clear(secret,0,secret.Length);if(lanSecret!=null)Array.Clear(lanSecret,0,lanSecret.Length);lanSecret=null;lanGuest=null;}
     sealed class Link:IDisposable
     {
         public NetPeer Peer{get;}public uint Id{get;}public DateTime Deadline{get;}=DateTime.UtcNow.AddSeconds(12);public bool Ready;public string Name="";public PacketCipher Incoming{get;}public PacketCipher Outgoing{get;}
