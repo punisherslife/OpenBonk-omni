@@ -560,6 +560,8 @@ V4_METHOD=V3_METHOD.replace("diagnostics / OB32","diagnostics / OB33")
 
 V5_METHOD=V4_METHOD.replace("diagnostics / OB33","diagnostics / OB34")
 
+V6_METHOD=V5_METHOD.replace("diagnostics / OB34","diagnostics / OB35")
+
 def patch_text(text):
     markers=("private static final int EXPORT_GAME_LOG", "Button exportLog", "if (request == EXPORT_GAME_LOG)")
     for (old,new),marker in zip(CHANGES[:-1],markers):
@@ -568,20 +570,22 @@ def patch_text(text):
         text=replace_checked(text,old,new,old)
     old_method = CHANGES[-1][0]
     v1_method = CHANGES[-1][1]
-    if text.count(V5_METHOD)==1:
+    if text.count(V6_METHOD)==1:
         pass
+    elif text.count(V5_METHOD)==1:
+        text=text.replace(V5_METHOD,V6_METHOD,1)
     elif text.count(V4_METHOD)==1:
-        text=text.replace(V4_METHOD,V5_METHOD,1)
+        text=text.replace(V4_METHOD,V6_METHOD,1)
     elif text.count(V3_METHOD)==1:
-        text=text.replace(V3_METHOD,V5_METHOD,1)
+        text=text.replace(V3_METHOD,V6_METHOD,1)
     elif text.count(V2_METHOD)==1:
-        text=text.replace(V2_METHOD,V5_METHOD,1)
+        text=text.replace(V2_METHOD,V6_METHOD,1)
     elif text.count(v1_method)==1:
-        text=text.replace(v1_method,V5_METHOD,1)
+        text=text.replace(v1_method,V6_METHOD,1)
     else:
         if "private void chooseGameLogDestination" in text or "private void exportGameLog(" in text:
             raise ValueError("Different log export methods already exist")
-        text=replace_checked(text,old_method,V5_METHOD,"export game log methods")
+        text=replace_checked(text,old_method,V6_METHOD,"export game log methods")
     if V2_HELPER.strip() in text:
         if text.count(V2_HELPER.strip())!=1: raise ValueError("Duplicate v2 log export helper")
     elif HELPER.strip() in text:

@@ -13,12 +13,15 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.Networking;
 
-// Direct-IP adaptation of OmniBonk's native button style and original 500x785 lobby scaffold.
+// Mobile-landscape adaptation of OmniBonk's native button style and lobby scaffold.
 // Original UI reference: CEOYap/omnibonk 605a788ba27ab3d2895998182d72c0a5f9ab924a,
 // src/plugin/Patches/MainMenu.cs, src/plugin/Helpers/ButtonStyle.cs and unity-ui/Assets/Editor/ScaffoldLobbyPanel.cs.
 // The original networking adapter and lobby handoff remain unchanged.
 internal sealed class OmniBonkAndroidLobby : MonoBehaviour
 {
+    // Reference-space geometry, scaled to the display safe rectangle. 88-unit native
+    // button targets and a spacious two-column card replace the narrow PC-sized menu.
+    private const float CardWidth=1200, CardHeight=940, ButtonHeight=88, SideX=285;
     private static Func<DirectSession,bool> enterGameLobby;
     private static Func<string> playerName;
     private static Func<bool> sharedExperience;
@@ -31,7 +34,6 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         internal readonly string Address, Secret;
         internal readonly int Port;
         internal readonly string LanPeer;
-        internal string PairedLanAddress,PairedLanSecret;
         internal RoomPlan(bool host,string address,int port,string secret,string lanPeer=null){LanPeer=lanPeer;Host=host;Address=address;Port=port;Secret=secret;}
     }
     private static RoomPlan lastRoom;
@@ -49,6 +51,8 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     private DirectSession session;
     private GameObject canvasObject, safePanel, form, joinPanel, waiting, openerRoot, optionsPanel, addressOverridePanel;
     private RectTransform waitingColumn;
+    private GameObject sharingPanel;
+    private TextMeshProUGUI guestConnectionHint;
     private GameObject footerRule;
     private Button opener, playButton, hostButton, openJoinButton, joinButton, backButton, pasteButton;
     private Button copyLanButton, startButton, optionsButton, leaveLobbyButton, optionsBackButton, publicOverrideButton, applyOverrideButton;
@@ -69,7 +73,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     private string hostLanAddress="",hostPublicAddress="";
     private UnityWebRequest publicLookup;
     private bool publicAddressLookupFailed;
-    private bool lanAuthorized;
+    private bool joinAbort;
     private Rect lastSafe;
     private GameObject safeSettings;
     private TextMeshProUGUI title, subtitle, xValue, yValue, scaleValue;
@@ -98,7 +102,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
 
     private void Start()
     {
-        Debug.Log("[OmniBonk OB34] MainMenu lobby component started");
+        Debug.Log("[OmniBonk OB35] MainMenu lobby component started");
         menu = GetComponent<MainMenu>();
         if (menu == null || menu.btnPlay == null || enterGameLobby == null) { enabled = false; return; }
         // Match OmniBonk's native MainMenu clone, not a floating screen-space button.
@@ -141,132 +145,78 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         safePanel=RectChild(safe,"MTLobbyPanel").gameObject;Stretch((RectTransform)safePanel.transform);
         safePanel.SetActive(false);
 
-        // Palette and 500x785 geometry taken directly from OmniBonk's ScaffoldLobbyPanel.
+        // Original ScaffoldLobbyPanel palette and native UI widgets; wider geometry is mobile-specific.
         card=RectChild(safePanel.transform,"Panel");card.anchorMin=card.anchorMax=card.pivot=new Vector2(.5f,.5f);
-        card.anchoredPosition=Vector2.zero;card.sizeDelta=new Vector2(500,785);
+        card.anchoredPosition=Vector2.zero;card.sizeDelta=new Vector2(CardWidth,CardHeight);
         card.gameObject.AddComponent<Image>().color=Ink("#0A0908");
         var fill=RectChild(card,"Fill");Stretch(fill);fill.offsetMin=new Vector2(3,3);fill.offsetMax=new Vector2(-3,-3);
         fill.gameObject.AddComponent<Image>().color=Ink("#1B1714",.98f);fill.GetComponent<Image>().raycastTarget=false;
-        title=AddLabel(card,"Your Lobby",30,34);Top(title.rectTransform,0,-16,450,34);title.color=Ink("#F2DFA6");
-        subtitle=AddLabel(card,"Private multiplayer • OB33",18,22);Top(subtitle.rectTransform,0,-54,450,22);subtitle.color=Ink("#A99C86");
-        Rule(card,-82);
+        title=AddLabel(card,"Your Lobby",44,50);Top(title.rectTransform,0,-24,1080,50);title.color=Ink("#F2DFA6");
+        subtitle=AddLabel(card,"Multiplayer",26,35);Top(subtitle.rectTransform,0,-79,1080,35);subtitle.color=Ink("#A99C86");
+        Rule(card,-126);
 
-        // Original panel layout: one centered button column rather than separate LAN/WAN forms.
+        // A familiar native button grid, with room between controls for fingers.
         form=RectChild(card,"Main actions").gameObject;Stretch((RectTransform)form.transform);
-        var mainColumn=CreateButtonColumn(form.transform,-170,390);
-        hostButton=MakeButton(mainColumn,"Host",Host);
-        openJoinButton=MakeButton(mainColumn,"Join",ShowJoinForm);
-        landingOptionsButton=MakeButton(mainColumn,"Options",ShowNetplayOptions);
-        safeButton=MakeButton(mainColumn,"SafeMenu",ShowSafeSettings);
-        var portHint=AddLabel(form.transform,"UDP port",18,24);Top(portHint.rectTransform,0,-580,440,24);portHint.color=Ink("#A99C86");
+        var connectHeader=AddLabel(form.transform,"Play together",28,45);Top(connectHeader.rectTransform,-SideX,-185,500,45);
+        var settingsHeader=AddLabel(form.transform,"Preferences",28,45);Top(settingsHeader.rectTransform,SideX,-185,500,45);
+        hostButton=MakeButton(form.transform,"Host",Host);PlaceButton(hostButton,-SideX,-264);
+        openJoinButton=MakeButton(form.transform,"Join",ShowJoinForm);PlaceButton(openJoinButton,-SideX,-394);
+        landingOptionsButton=MakeButton(form.transform,"Options",ShowNetplayOptions);PlaceButton(landingOptionsButton,SideX,-264);
+        safeButton=MakeButton(form.transform,"SafeMenu",ShowSafeSettings);PlaceButton(safeButton,SideX,-394);
+        var portHint=AddLabel(form.transform,"Host UDP port",26,38);Top(portHint.rectTransform,-SideX,-535,500,38);portHint.color=Ink("#A99C86");
         hostPort=MakeInput(form.transform,"UDP port",PlayerPrefs.GetString(HostPortKey,"27015"),5);
-        hostPort.contentType=TMP_InputField.ContentType.IntegerNumber;Top((RectTransform)hostPort.transform,0,-608,190,48);
+        hostPort.contentType=TMP_InputField.ContentType.IntegerNumber;Top((RectTransform)hostPort.transform,-SideX,-585,290,80);
 
         joinPanel=RectChild(card,"Join code").gameObject;Stretch((RectTransform)joinPanel.transform);
-        var joinHint=AddLabel(joinPanel.transform,"Enter the host's LAN IP or invitation code",20,52);Top(joinHint.rectTransform,0,-138,438,52);joinHint.enableWordWrapping=true;
-        joinSecret=MakeInput(joinPanel.transform,"LAN IP / invitation code",PlayerPrefs.GetString(GuestCodeKey,PlayerPrefs.GetString(LastLan,"")),64);
-        Top((RectTransform)joinSecret.transform,0,-208,430,54);joinSecret.contentType=TMP_InputField.ContentType.Standard;
-        var joinColumn=CreateButtonColumn(joinPanel.transform,-290,142);
-        pasteButton=MakeButton(joinColumn,"Paste",PasteInvite);
-        joinButton=MakeButton(joinColumn,"Join",Join);
+        var joinHint=AddLabel(joinPanel.transform,"Paste the invitation from your friend",32,60);Top(joinHint.rectTransform,0,-220,1030,60);joinHint.enableWordWrapping=true;
+        joinSecret=MakeInput(joinPanel.transform,"Invitation code",SavedInvitation(),64);
+        Top((RectTransform)joinSecret.transform,0,-310,1000,96);joinSecret.contentType=TMP_InputField.ContentType.Standard;
+        pasteButton=MakeButton(joinPanel.transform,"Paste & Join",PasteInvite);PlaceButton(pasteButton,-SideX,-485);
+        joinButton=MakeButton(joinPanel.transform,"Join",Join);PlaceButton(joinButton,SideX,-485);
         joinPanel.SetActive(false);
 
-        // The pinned OmniBonk ScaffoldLobbyPanel uses a 446x195 well with six 28-unit rows,
-        // 6-unit padding and 3-unit spacing. The direct port supports two players; the spare
-        // room is used for LAN / Internet addresses rather than a made-up roster string.
+        // The original framed member well and names/READY columns remain, but the
+        // roster/share section and run controls each get their own landscape column.
         waiting=RectChild(card,"Lobby").gameObject;Stretch((RectTransform)waiting.transform);
-        var well=RectChild(waiting.transform,"Members");Top(well,0,-90,446,195);well.gameObject.AddComponent<Image>().color=Ink("#0E0C0A",.55f);
-        var members=well.gameObject.AddComponent<VerticalLayoutGroup>();members.padding=new RectOffset(6,6,6,6);members.spacing=3;members.childAlignment=TextAnchor.UpperCenter;
+        var well=RectChild(waiting.transform,"Members");Top(well,-SideX,-158,520,210);well.gameObject.AddComponent<Image>().color=Ink("#0E0C0A",.55f);
+        var members=well.gameObject.AddComponent<VerticalLayoutGroup>();members.padding=new RectOffset(16,16,16,16);members.spacing=14;members.childAlignment=TextAnchor.MiddleCenter;
         members.childControlWidth=members.childForceExpandWidth=true;members.childControlHeight=members.childForceExpandHeight=false;
         (hostNameText,hostReadyText)=CreateMemberRow(well,"Host member");
         (guestNameText,guestReadyText)=CreateMemberRow(well,"Guest member");
-        endpointHeading=AddLabel(well,"Share with your friend",18,28);endpointHeading.color=Ink("#A99C86");
-        lanAddressText=AddLabel(well,"",18,28);lanAddressText.richText=false;
-        wanAddressText=AddLabel(well,"",18,28);wanAddressText.richText=false;
-        waitingColumn=CreateButtonColumn(waiting.transform,-333,430);
-        copyLanButton=MakeButton(waitingColumn,"Copy LAN",CopyLanAddress);
-        copyButton=MakeButton(waitingColumn,"Copy Code",CopyInvite);
-        publicOverrideButton=MakeButton(waitingColumn,"Set Internet IP",ShowAddressOverride);
-        renewButton=MakeButton(waitingColumn,"New Code",RenewInvite);
+        guestConnectionHint=AddLabel(waiting.transform,"Ready up when you are ready to play.",28,100);Top(guestConnectionHint.rectTransform,-SideX,-430,490,100);guestConnectionHint.enableWordWrapping=true;guestConnectionHint.color=Ink("#A99C86");
+        var shared=RectChild(waiting.transform,"Invitation codes");Top(shared,-SideX,-390,520,365);sharingPanel=shared.gameObject;
+        endpointHeading=AddLabel(shared,"Share a code with your friend",28,44);Top(endpointHeading.rectTransform,0,0,510,44);endpointHeading.color=Ink("#A99C86");
+        lanAddressText=AddLabel(shared,"",26,38);Top(lanAddressText.rectTransform,0,-60,510,38);lanAddressText.richText=false;
+        copyLanButton=MakeButton(shared,"Copy LAN Code",CopyLanAddress);PlaceButton(copyLanButton,0,-108);
+        wanAddressText=AddLabel(shared,"",26,38);Top(wanAddressText.rectTransform,0,-222,510,38);wanAddressText.richText=false;
+        copyButton=MakeButton(shared,"Copy Internet Code",CopyInvite);PlaceButton(copyButton,0,-270);
+        publicOverrideButton=MakeButton(shared,"Set Internet IP",ShowAddressOverride);PlaceButton(publicOverrideButton,0,-270);
+        waitingColumn=CreateButtonColumn(waiting.transform,SideX,-158,585);
         readyButton=MakeButton(waitingColumn,"Ready",ReadyOrStart);
         startButton=MakeButton(waitingColumn,"Start",StartGame);
         optionsButton=MakeButton(waitingColumn,"Options",ShowNetplayOptions);
         leaveLobbyButton=MakeButton(waitingColumn,"Leave Lobby",Back);
         waiting.SetActive(false);
 
-        footerRule=MakeRule(card,"FooterRule",-323);
-        status=AddLabel(card,"",18,52);Top(status.rectTransform,0,-685,430,52);status.color=Ink("#E8B94F");status.enableWordWrapping=true;status.enableAutoSizing=true;status.fontSizeMin=14;status.fontSizeMax=18;
-        backButton=MakeButton(card,"Back",Back);PlaceButton(backButton,0,-700);
+        footerRule=MakeRule(card,"FooterRule",-772);
+        status=AddLabel(card,"",28,65);Top(status.rectTransform,0,-746,1080,65);status.color=Ink("#E8B94F");status.enableWordWrapping=true;status.enableAutoSizing=true;status.fontSizeMin=22;status.fontSizeMax=28;
+        backButton=MakeButton(card,"Back",Back);PlaceButton(backButton,0,-824);
         BuildNetplayOptions();BuildAddressOverride();BuildSafeSettings();
 
         // Native window registry: the cloned MyButton components retain controller navigation.
         lobbyWindow=safePanel.AddComponent<Window>();lobbyWindow.startBtn=hostButton.GetComponentInParent<MyButton>(true);
-        Link(hostButton,null,openJoinButton);Link(openJoinButton,hostButton,landingOptionsButton);Link(landingOptionsButton,openJoinButton,safeButton);
-        Link(safeButton,landingOptionsButton,hostPort);Link(hostPort,safeButton,backButton);
-        Link(joinSecret,null,pasteButton);Link(pasteButton,joinSecret,joinButton);Link(joinButton,pasteButton,backButton);
-        RefreshButtonNavigation(waitingColumn);
+        Link(hostButton,null,openJoinButton,null,landingOptionsButton);Link(openJoinButton,hostButton,hostPort,null,safeButton);
+        Link(landingOptionsButton,null,safeButton,hostButton,null);Link(safeButton,landingOptionsButton,backButton,openJoinButton,null);Link(hostPort,openJoinButton,backButton);
+        Link(joinSecret,null,pasteButton);Link(pasteButton,joinSecret,backButton,null,joinButton);Link(joinButton,joinSecret,backButton,pasteButton,null);
+        RefreshWaitingNavigation();
         Canvas.ForceUpdateCanvases();FitCard(safe);
         WindowManager.activeWindow?.FindAllButtonsInWindow();
     }
-    private LanPairing pairing;
-    private const string LastLan="OmniBonk.LastLanHost";
-    private float nextPoll,expires;
     private bool internet;
-    private void StopPairing()
-    {
-        pairing?.Dispose();pairing=null;
-    }
-    private void StartLanGuest(string endpoint)
-    {
-        StopPairing();
-        string address=FindLanAddress();
-        if(!IsLanAddress(address)){SetStatus("Connect to the same Wi-Fi first.");return;}
-        try{
-            pairing=new LanPairing(address,playerName(),false);
-            if(!pairing.Select(endpoint.Trim())){StopPairing();SetStatus("Enter the host's local Wi-Fi IPv4 address (or IP:port).");return;}
-            localHost=false;internet=false;nextPoll=0;expires=Time.unscaledTime+45;
-            SetStatus("Connecting over Wi-Fi…");
-            Debug.Log("[OmniBonk OB34] LAN join requested");
-        }catch(Exception e){StopPairing();Debug.LogWarning("[OmniBonk OB34] LAN setup failed: "+e.GetType().Name);SetStatus("Could not open LAN: "+e.GetType().Name);}
-    }
-    private void PollLan()
-    {
-        if(pairing==null||Time.unscaledTime<nextPoll)return;
-        nextPoll=Time.unscaledTime+.1f;
-        try{
-            if(session!=null&&session.ConnectedPeers.Count!=0){StopPairing();return;}
-            pairing.Poll(Time.unscaledTime);
-            if(pairing.Hosting){
-                if(session!=null&&pairing.Approved&&!lanAuthorized){
-                    currentRoom.PairedLanAddress=pairing.PeerAddress;currentRoom.PairedLanSecret=pairing.RoomSecret;
-                    session.AuthorizeLanGuest(IPAddress.Parse(currentRoom.PairedLanAddress),currentRoom.PairedLanSecret);
-                    lanAuthorized=true;expires=Time.unscaledTime+25;
-                    Debug.Log("[OmniBonk OB34] LAN credentials paired");
-                }else if(lanAuthorized&&Time.unscaledTime>=expires){
-                    // Release an abandoned pairing request without restarting the WAN room.
-                    StopPairing();OpenLanHost(currentRoom);
-                }
-                return;
-            }
-            if(pairing.Approved){
-                var room=new RoomPlan(false,pairing.Address,pairing.GamePort,pairing.RoomSecret,pairing.Address);
-                PlayerPrefs.SetString(LastLan,room.Address+(room.Port==27015?"":":"+room.Port));PlayerPrefs.SetString(GuestCodeKey,room.Address+(room.Port==27015?"":":"+room.Port));PlayerPrefs.Save();
-                StopPairing();Debug.Log("[OmniBonk OB34] LAN guest received credentials");BeginRoom(room,false);return;
-            }
-            if(Time.unscaledTime>=expires){StopPairing();SetStatus("No LAN reply. Check both phones are on the same Wi-Fi; guest isolation must be off.");Debug.LogWarning("[OmniBonk OB34] LAN pairing timed out");}
-        }catch(Exception e){
-            bool hosting=pairing!=null&&pairing.Hosting;StopPairing();
-            Debug.LogWarning("[OmniBonk OB34] LAN pairing failed: "+e.GetType().Name);
-            SetStatus(hosting?"LAN setup unavailable; internet invitation still works.":"LAN pairing failed ("+e.GetType().Name+").");
-        }
-    }
     private void OpenLanHost(RoomPlan room)
     {
-        StopPairing();lanAuthorized=false;
         hostLanAddress=FindLanAddress();
-        if(!IsLanAddress(hostLanAddress))return;
-        try{pairing=new LanPairing(hostLanAddress,playerName(),true,room.Port);nextPoll=0;Debug.Log("[OmniBonk OB34] LAN listener available");}
-        catch(Exception e){StopPairing();Debug.LogWarning("[OmniBonk OB34] LAN listener unavailable: "+e.GetType().Name);}
+        Debug.Log(IsLanAddress(hostLanAddress)?"[OmniBonk OB35] LAN code available via game UDP listener":"[OmniBonk OB35] No Wi-Fi IPv4 available for LAN code");
     }
 
     private Button copyButton;
@@ -287,7 +237,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
             if(room.Host)BeginRoom(room,false);else{reconnecting=true;retryUntil=Time.unscaledTime+180;BeginRoom(room,true);}
         }
         if (!shown) return;
-        PollLan();PollPublicLookup();
+        PollPublicLookup();
         if (MyInputManager.GetButtonDown(MyInputManager.UIAbort) && (hostAddress == null || !hostAddress.isFocused) && (joinSecret == null || !joinSecret.isFocused) && (hostPort == null || !hostPort.isFocused)) { Back(); return; }
         if (session == null)
         {
@@ -300,7 +250,11 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         }
         bool hadPeer=session.ConnectedPeers.Count!=0;
         session.Poll();
-        if(localHost&&hadPeer&&session.ConnectedPeers.Count==0&&!session.LobbyStarted)OpenLanHost(currentRoom);
+        if(showingOptions&&localHost&&hadPeer!=(session.ConnectedPeers.Count!=0))RefreshNetplayOptions();
+        if(joinAbort&&!localHost&&!reconnecting){
+            joinAbort=false;CancelSession();ShowJoinForm();
+            SetStatus("Connection ended. Check that the host is waiting and retry the code.");return;
+        }
         if(showingOptions&&!localHost&&lastDisplayedOptions!=session.LobbyOptionFlags)RefreshNetplayOptions();
         // A guest can leave after Start but before the native menu accepts
         // ownership. The locked host cannot accept another guest in that state.
@@ -319,7 +273,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
             try
             {
                 lastRoom=currentRoom;returnToRoom=false;
-                if (enterGameLobby(candidate)) { StopPublicLookup(); StopPairing(); candidate.Failure-=OnFailure; Debug.Log("[OmniBonk OB34] native character selection"); reconnecting=false; if(this!=null&&safePanel!=null) Hide(); return; }
+                if (enterGameLobby(candidate)) { StopPublicLookup(); candidate.Failure-=OnFailure; Debug.Log("[OmniBonk OB35] native character selection"); reconnecting=false; if(this!=null&&safePanel!=null) Hide(); return; }
                 if(this==null){candidate.Dispose();return;}
                 session=candidate; SetStatus("Game lobby is not ready yet.");
             }
@@ -328,13 +282,13 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         else if (!localHost && !session.Connected && Time.unscaledTime > joinDeadline)
         {
             if(reconnecting && Time.unscaledTime<retryUntil){CancelSession();retryAt=Time.unscaledTime+2;SetStatus("Waiting for host to return to lobby…");}
-            else {reconnecting=false;CancelSession();ShowForm();SetStatus(internet?"Connection timed out. Check the invitation and UDP forwarding.":"LAN timed out. Check Wi-Fi and try again.");}
+            else {reconnecting=false;Debug.LogWarning("[OmniBonk OB35] Guest timed out before authenticated lobby");CancelSession();ShowJoinForm();SetStatus(internet?"Connection timed out. Check host and UDP forwarding.":"LAN timed out. Both phones must be on the same Wi-Fi.");}
         }
     }
 
     private void Show()
     {
-        Debug.Log("[OmniBonk OB34] lobby opened");
+        Debug.Log("[OmniBonk OB35] lobby opened");
         shown=true;HideChrome();openerRoot.SetActive(false);ShowForm();SetStatus("");
         backdrop.enabled=true;safePanel.SetActive(true);Canvas.ForceUpdateCanvases();FitCard(safeArea);lobbyWindow?.FindAllButtonsInWindow();
         EventSystem.current?.SetSelectedGameObject(hostButton.gameObject);
@@ -365,23 +319,28 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         hidden.Clear();
     }
     private void CancelAndHide(){reconnecting=false;CancelSession();currentRoom=null;ForgetRoom();Hide();}
-    private void CancelSession(){StopPublicLookup();StopPairing();var current=session;session=null;if(current!=null)current.Dispose();invite=null;}
+    private void CancelSession(){StopPublicLookup();joinAbort=false;var current=session;session=null;if(current!=null)current.Dispose();invite=null;}
     private void ShowForm()
     {
         if(showingSettings)OmniSafeAndroidSettings.Save();
         showingSettings=showingJoin=showingOptions=showingOverride=false;
         safeSettings.SetActive(false);optionsPanel.SetActive(false);joinPanel.SetActive(false);addressOverridePanel.SetActive(false);waiting.SetActive(false);form.SetActive(true);
         title.text="OmniBonk";subtitle.text="Multiplayer";footerRule.SetActive(false);
-        status.gameObject.SetActive(true);Top(status.rectTransform,0,-660,430,38);
-        VisibleButton(backButton,true);SetButtonLabel(backButton,"Back");PlaceButton(backButton,0,-710);
+        status.gameObject.SetActive(true);Top(status.rectTransform,0,-712,1080,76);
+        VisibleButton(backButton,true);SetButtonLabel(backButton,"Back");PlaceButton(backButton,0,-824);
         Link(backButton,hostPort,null);FocusButton(hostButton);
+    }
+    private static string SavedInvitation()
+    {
+        string saved=PlayerPrefs.GetString(GuestCodeKey,"").Trim();
+        return DirectInvite.TryDecode(saved,out _,out _,out _)?saved:"";
     }
     private void ShowJoinForm()
     {
         showingJoin=true;form.SetActive(false);waiting.SetActive(false);optionsPanel.SetActive(false);joinPanel.SetActive(true);
         title.text="Join Lobby";subtitle.text="OmniBonk";footerRule.SetActive(false);
-        status.gameObject.SetActive(true);Top(status.rectTransform,0,-470,430,74);
-        VisibleButton(backButton,true);SetButtonLabel(backButton,"Back");PlaceButton(backButton,0,-700);
+        status.gameObject.SetActive(true);Top(status.rectTransform,0,-625,1080,92);
+        VisibleButton(backButton,true);SetButtonLabel(backButton,"Back");PlaceButton(backButton,0,-824);
         Link(backButton,joinButton,null);SetStatus("");FocusButton(pasteButton);
     }
     private void ShowWaiting(bool host)
@@ -389,7 +348,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         showingJoin=showingOptions=showingOverride=false;addressOverridePanel.SetActive(false);
         form.SetActive(false);joinPanel.SetActive(false);optionsPanel.SetActive(false);safeSettings.SetActive(false);
         VisibleButton(backButton,false);waiting.SetActive(true);footerRule.SetActive(true);
-        status.gameObject.SetActive(true);Top(status.rectTransform,0,-292,430,30);
+        status.gameObject.SetActive(true);Top(status.rectTransform,0,-785,1080,87);
         title.text=host?"Your Lobby":"Lobby";subtitle.text="OmniBonk";
         haveRoster=false;RefreshMembers();FocusButton(host?readyButton:leaveLobbyButton);
     }
@@ -426,26 +385,26 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         InteractableButton(readyButton,!started&&(localHost||connected));
         InteractableButton(startButton,connected&&!started&&ready&&hostReady);
         InteractableButton(optionsButton,!started);
-        RefreshButtonNavigation(waitingColumn);lobbyWindow?.FindAllButtonsInWindow();
+        RefreshWaitingNavigation();lobbyWindow?.FindAllButtonsInWindow();
         if(!localHost&&connected&&!started&&EventSystem.current?.currentSelectedGameObject==leaveLobbyButton.gameObject)FocusButton(readyButton);
         if(connected&&!started)SetStatus(localHost?(ready?(hostReady?"Everyone is ready.":"Ready up before starting."):"Waiting for your friend to ready up."):(ready?"Ready. Waiting for the host.":"Ready up when you're ready."));
     }
     private void RefreshHostAddresses()
     {
         if(lanAddressText==null||wanAddressText==null)return;
-        endpointHeading.gameObject.SetActive(localHost);lanAddressText.gameObject.SetActive(localHost);wanAddressText.gameObject.SetActive(localHost);
+        sharingPanel.SetActive(localHost);guestConnectionHint.gameObject.SetActive(!localHost);
+        bool canCopyLan=localHost&&IsLanAddress(hostLanAddress);
         bool canCopyWan=localHost&&!string.IsNullOrEmpty(invite);
         VisibleButton(copyLanButton,localHost);VisibleButton(copyButton,localHost&&(canCopyWan||!publicAddressLookupFailed));
         VisibleButton(publicOverrideButton,localHost&&!canCopyWan&&publicAddressLookupFailed);
-        VisibleButton(renewButton,canCopyWan&&(session==null||session.ConnectedPeers.Count==0));
-        if(!localHost)return;
-        lanAddressText.text="LAN: "+(string.IsNullOrEmpty(hostLanAddress)?"Wi-Fi unavailable":hostLanAddress+(currentRoom!=null&&currentRoom.Port!=27015?":"+currentRoom.Port:""));
-        wanAddressText.text="Internet: "+(string.IsNullOrEmpty(hostPublicAddress)?(publicAddressLookupFailed?"Unavailable": "Detecting public address…"):hostPublicAddress+(currentRoom!=null?":"+currentRoom.Port:""));
-        InteractableButton(copyLanButton,!string.IsNullOrEmpty(hostLanAddress));
-        InteractableButton(copyButton,!string.IsNullOrEmpty(invite));
-        InteractableButton(renewButton,!string.IsNullOrEmpty(invite));
-        RefreshButtonNavigation(waitingColumn);
-        lobbyWindow?.FindAllButtonsInWindow();
+        if(localHost)
+        {
+            // Invitations contain the endpoint and secret. Never expose raw IPs in the lobby.
+            lanAddressText.text=canCopyLan?"LAN code ready":"LAN code unavailable";
+            wanAddressText.text=canCopyWan?"Internet code ready":publicAddressLookupFailed?"Internet code unavailable":"Preparing internet code…";
+            InteractableButton(copyLanButton,canCopyLan);InteractableButton(copyButton,canCopyWan);
+        }
+        RefreshRenewButton();if(showingOptions)RefreshOptionsNavigation();RefreshWaitingNavigation();lobbyWindow?.FindAllButtonsInWindow();
     }
     private static string GuestName(DirectSession current)
     {
@@ -477,14 +436,21 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     private void BuildNetplayOptions()
     {
         optionsPanel=RectChild(card,"Netplay Options").gameObject;Stretch((RectTransform)optionsPanel.transform);
-        var column=CreateButtonColumn(optionsPanel.transform,-100,650);
+        var left=CreateButtonColumn(optionsPanel.transform,-SideX,-155,545);
+        var right=CreateButtonColumn(optionsPanel.transform,SideX,-155,545);
         string[] labels={"Saves","Shared XP","No Proj. Cap","No Enemy Cap","Skip Chest Anim","Duo Shrines","Endless"};
         for(int i=0;i<labels.Length;i++)
         {
-            int option=i;optionButtons[i]=MakeButton(column,labels[i]+": OFF",()=>ToggleNetplayOption(option));
+            int option=i;optionButtons[i]=MakeButton(i<4?left:right,labels[i]+": OFF",()=>ToggleNetplayOption(option));
         }
-        optionsBackButton=MakeButton(column,"Back",CloseNetplayOptions);
-        optionsPanel.SetActive(false);
+        optionsBackButton=MakeButton(optionsPanel.transform,"Back",CloseNetplayOptions);PlaceButton(optionsBackButton,0,-824);
+        renewButton=MakeButton(optionsPanel.transform,"New Code",RenewInvite);PlaceButton(renewButton,SideX,-708);
+        VisibleButton(renewButton,false);optionsPanel.SetActive(false);
+    }
+    private void RefreshRenewButton()
+    {
+        bool available=showingOptions&&localHost&&session!=null&&session.ConnectedPeers.Count==0&&currentRoom!=null;
+        VisibleButton(renewButton,available);
     }
     private bool CanEditHostSettings=>session==null||localHost;
     private byte lastDisplayedOptions;
@@ -533,7 +499,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
             SetButtonLabel(optionButtons[i],labels[i]+": "+(ReadOption(i)?"ON":"OFF"));
             InteractableButton(optionButtons[i],editable);
         }
-        RefreshButtonNavigation(optionsBackButton.GetComponentInParent<MyButton>(true).transform.parent);
+        RefreshRenewButton();RefreshOptionsNavigation();
         lobbyWindow?.FindAllButtonsInWindow();
     }
     private void ShowNetplayOptions()
@@ -549,21 +515,20 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         showingOptions=false;optionsPanel.SetActive(false);
         if(session==null){ShowForm();return;}
         // Keep readiness, invite, and session ownership when returning from the options view.
-        waiting.SetActive(true);footerRule.SetActive(true);status.gameObject.SetActive(true);Top(status.rectTransform,0,-292,430,30);
+        waiting.SetActive(true);footerRule.SetActive(true);status.gameObject.SetActive(true);Top(status.rectTransform,0,-785,1080,87);
         title.text=localHost?"Your Lobby":"Lobby";subtitle.text="OmniBonk";
         haveRoster=false;RefreshMembers();FocusButton(optionsButton);
     }
     private void BuildAddressOverride()
     {
         addressOverridePanel=RectChild(card,"Manual Internet Address").gameObject;Stretch((RectTransform)addressOverridePanel.transform);
-        var note=AddLabel(addressOverridePanel.transform,"Automatic public IP detection failed. Enter your router's public IPv4 address.",20,94);
-        Top(note.rectTransform,0,-140,438,94);note.enableWordWrapping=true;
+        var note=AddLabel(addressOverridePanel.transform,"Automatic public IP detection failed. Enter your router's public IPv4 address.",30,104);
+        Top(note.rectTransform,0,-205,1010,104);note.enableWordWrapping=true;
         hostAddress=MakeInput(addressOverridePanel.transform,"Public IPv4",PlayerPrefs.GetString(HostAddressKey,""),64);
-        Top((RectTransform)hostAddress.transform,0,-250,430,54);
-        var column=CreateButtonColumn(addressOverridePanel.transform,-330,142);
-        applyOverrideButton=MakeButton(column,"Apply",ApplyPublicIpOverride);
-        var cancel=MakeButton(column,"Back",CloseAddressOverride);
-        Link(hostAddress,null,applyOverrideButton);Link(applyOverrideButton,hostAddress,cancel);Link(cancel,applyOverrideButton,null);
+        Top((RectTransform)hostAddress.transform,0,-338,830,96);
+        applyOverrideButton=MakeButton(addressOverridePanel.transform,"Apply",ApplyPublicIpOverride);PlaceButton(applyOverrideButton,-SideX,-505);
+        var cancel=MakeButton(addressOverridePanel.transform,"Back",CloseAddressOverride);PlaceButton(cancel,SideX,-505);
+        Link(hostAddress,null,applyOverrideButton);Link(applyOverrideButton,hostAddress,null,null,cancel);Link(cancel,hostAddress,null,applyOverrideButton,null);
         addressOverridePanel.SetActive(false);
     }
     private void ShowAddressOverride()
@@ -571,68 +536,79 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         if(!localHost||session==null||session.LobbyStarted)return;
         showingOverride=true;waiting.SetActive(false);footerRule.SetActive(false);addressOverridePanel.SetActive(true);
         title.text="Internet Address";subtitle.text="Manual fallback";
-        status.gameObject.SetActive(true);Top(status.rectTransform,0,-500,430,74);SetStatus("");
+        status.gameObject.SetActive(true);Top(status.rectTransform,0,-644,1080,92);SetStatus("");
         FocusButton(applyOverrideButton);
     }
     private void CloseAddressOverride()
     {
         showingOverride=false;addressOverridePanel.SetActive(false);
         if(session==null){ShowForm();return;}
-        waiting.SetActive(true);footerRule.SetActive(true);status.gameObject.SetActive(true);Top(status.rectTransform,0,-292,430,30);
+        waiting.SetActive(true);footerRule.SetActive(true);status.gameObject.SetActive(true);Top(status.rectTransform,0,-785,1080,87);
         title.text=localHost?"Your Lobby":"Lobby";subtitle.text="OmniBonk";
         haveRoster=false;RefreshMembers();FocusButton(readyButton);
     }
-    private RectTransform CreateButtonColumn(Transform parent,float y,float height)
+    private RectTransform CreateButtonColumn(Transform parent,float x,float y,float height)
     {
-        var column=RectChild(parent,"Buttons");Top(column,0,y,450,height);
-        var layout=column.gameObject.AddComponent<VerticalLayoutGroup>();layout.spacing=10;layout.childAlignment=TextAnchor.MiddleCenter;
+        var column=RectChild(parent,"Buttons");Top(column,x,y,520,height);
+        var layout=column.gameObject.AddComponent<VerticalLayoutGroup>();layout.spacing=26;layout.childAlignment=TextAnchor.MiddleCenter;
         layout.childControlWidth=layout.childControlHeight=layout.childForceExpandWidth=layout.childForceExpandHeight=false;
         return column;
     }
     private (TextMeshProUGUI,TextMeshProUGUI) CreateMemberRow(Transform parent,string name)
     {
-        var row=RectChild(parent,name);row.sizeDelta=new Vector2(434,28);row.gameObject.AddComponent<Image>().color=Ink("#2E2721",.60f);
-        var label=AddLabel(row,"",19,28);label.alignment=TextAlignmentOptions.MidlineLeft;label.richText=false;label.enableWordWrapping=false;label.overflowMode=TextOverflowModes.Ellipsis;
-        Stretch(label.rectTransform);label.rectTransform.offsetMin=new Vector2(12,0);label.rectTransform.offsetMax=new Vector2(-150,0);
-        var ready=AddLabel(row,"",17,28);ready.alignment=TextAlignmentOptions.MidlineRight;ready.color=new Color(.55f,.95f,.55f);
-        Stretch(ready.rectTransform);ready.rectTransform.offsetMin=new Vector2(290,0);ready.rectTransform.offsetMax=new Vector2(-14,0);
+        var row=RectChild(parent,name);row.sizeDelta=new Vector2(488,78);row.gameObject.AddComponent<Image>().color=Ink("#2E2721",.60f);
+        var label=AddLabel(row,"",28,78);label.alignment=TextAlignmentOptions.MidlineLeft;label.richText=false;label.enableWordWrapping=false;label.overflowMode=TextOverflowModes.Ellipsis;
+        Stretch(label.rectTransform);label.rectTransform.offsetMin=new Vector2(18,0);label.rectTransform.offsetMax=new Vector2(-150,0);
+        var ready=AddLabel(row,"",24,78);ready.alignment=TextAlignmentOptions.MidlineRight;ready.color=new Color(.55f,.95f,.55f);
+        Stretch(ready.rectTransform);ready.rectTransform.offsetMin=new Vector2(340,0);ready.rectTransform.offsetMax=new Vector2(-18,0);
         return (label,ready);
     }
-    private static void RefreshButtonNavigation(Transform parent)
+    private static List<Button> ActiveButtons(params Button[] candidates)
     {
-        var ordered=new List<Button>();
-        for(int i=0;i<parent.childCount;i++)
+        var buttons=new List<Button>();
+        foreach(var b in candidates)
         {
-            var child=parent.GetChild(i);if(!child.gameObject.activeSelf)continue;
-            var button=child.GetComponentInChildren<Button>(true);if(button!=null&&button.interactable)ordered.Add(button);
+            var native=b==null?null:b.GetComponentInParent<MyButton>(true);
+            if(native!=null&&native.gameObject.activeSelf&&b.interactable)buttons.Add(b);
         }
-        for(int i=0;i<ordered.Count;i++)Link(ordered[i],i>0?ordered[i-1]:null,i+1<ordered.Count?ordered[i+1]:null);
+        return buttons;
+    }
+    private static Button At(List<Button> list,int i)=>list.Count==0?null:list[Mathf.Clamp(i,0,list.Count-1)];
+    private static void LinkColumns(List<Button> left,List<Button> right,Button footer=null)
+    {
+        for(int i=0;i<left.Count;i++)Link(left[i],i>0?left[i-1]:null,i+1<left.Count?left[i+1]:footer,null,At(right,i));
+        for(int i=0;i<right.Count;i++)Link(right[i],i>0?right[i-1]:null,i+1<right.Count?right[i+1]:footer,At(left,i),null);
+        if(footer!=null)Link(footer,At(right,right.Count-1)??At(left,left.Count-1),null,At(left,left.Count-1),At(right,right.Count-1));
+    }
+    private void RefreshWaitingNavigation()
+    {
+        var left=localHost?ActiveButtons(copyLanButton,copyButton,publicOverrideButton):new List<Button>();
+        LinkColumns(left,ActiveButtons(readyButton,startButton,optionsButton,leaveLobbyButton));
+    }
+    private void RefreshOptionsNavigation()
+    {
+        LinkColumns(ActiveButtons(optionButtons[0],optionButtons[1],optionButtons[2],optionButtons[3]),
+                    ActiveButtons(optionButtons[4],optionButtons[5],optionButtons[6],renewButton),optionsBackButton);
     }
 
     private void BuildSafeSettings()
     {
-        safeSettings=RectChild(card,"OmniSafeMenu settings").gameObject;
-        Stretch((RectTransform)safeSettings.transform);
+        safeSettings=RectChild(card,"OmniSafeMenu settings").gameObject;Stretch((RectTransform)safeSettings.transform);
         var root=safeSettings.transform;
-        var hint=AddLabel(root,"Multiplayer only / Solo unchanged",18,26);
-        Top(hint.rectTransform,0,-95,450,26);hint.color=Ink("#A99C86");
-        enabledButton=MakeButton(root,"SafeMenu: ON",()=>{OmniSafeAndroidSettings.Enabled=!OmniSafeAndroidSettings.Enabled;RefreshSafeSettings();});
-        PlaceButton(enabledButton,0,-127);
-        effectsButton=MakeButton(root,"Hide reward FX: ON",()=>{OmniSafeAndroidSettings.HideEffects=!OmniSafeAndroidSettings.HideEffects;RefreshSafeSettings();});
-        PlaceButton(effectsButton,0,-190);
-        groupButton=MakeButton(root,"Layout: Rewards",()=>{editChest=!editChest;RefreshSafeSettings();});
-        PlaceButton(groupButton,0,-253);
-        xValue=AddLabel(root,"X",20,26);Top(xValue.rectTransform,0,-320,430,26);
-        xSlider=MakeSlider(root,-349,-.25f,.25f,0,v=>ChangeLayout(0,v));
-        yValue=AddLabel(root,"Y",20,26);Top(yValue.rectTransform,0,-390,430,26);
-        ySlider=MakeSlider(root,-419,-.25f,.25f,0,v=>ChangeLayout(1,v));
-        scaleValue=AddLabel(root,"Scale",20,26);Top(scaleValue.rectTransform,0,-460,430,26);
-        scaleSlider=MakeSlider(root,-489,.5f,1f,1,v=>ChangeLayout(2,v));
-        resetButton=MakeButton(root,"Reset layout",()=>{OmniSafeAndroidSettings.SetLayout(editChest,new Vector3(0,0,1));RefreshSafeSettings();});
-        PlaceButton(resetButton,0,-565);
-        Link(enabledButton,null,effectsButton);Link(effectsButton,enabledButton,groupButton);
-        Link(groupButton,effectsButton,xSlider);Link(xSlider,groupButton,ySlider);Link(ySlider,xSlider,scaleSlider);
-        Link(scaleSlider,ySlider,resetButton);Link(resetButton,scaleSlider,backButton);
+        var hint=AddLabel(root,"Multiplayer only / Solo unchanged",27,42);Top(hint.rectTransform,0,-158,1050,42);hint.color=Ink("#A99C86");
+        enabledButton=MakeButton(root,"SafeMenu: ON",()=>{OmniSafeAndroidSettings.Enabled=!OmniSafeAndroidSettings.Enabled;RefreshSafeSettings();});PlaceButton(enabledButton,-SideX,-242);
+        effectsButton=MakeButton(root,"Hide reward FX: ON",()=>{OmniSafeAndroidSettings.HideEffects=!OmniSafeAndroidSettings.HideEffects;RefreshSafeSettings();});PlaceButton(effectsButton,-SideX,-365);
+        groupButton=MakeButton(root,"Layout: Rewards",()=>{editChest=!editChest;RefreshSafeSettings();});PlaceButton(groupButton,-SideX,-488);
+        resetButton=MakeButton(root,"Reset layout",()=>{OmniSafeAndroidSettings.SetLayout(editChest,new Vector3(0,0,1));RefreshSafeSettings();});PlaceButton(resetButton,-SideX,-611);
+        xValue=AddLabel(root,"X",28,40);Top(xValue.rectTransform,SideX,-248,500,40);
+        xSlider=MakeSlider(root,SideX,-300,-.25f,.25f,0,v=>ChangeLayout(0,v));
+        yValue=AddLabel(root,"Y",28,40);Top(yValue.rectTransform,SideX,-410,500,40);
+        ySlider=MakeSlider(root,SideX,-462,-.25f,.25f,0,v=>ChangeLayout(1,v));
+        scaleValue=AddLabel(root,"Scale",28,40);Top(scaleValue.rectTransform,SideX,-572,500,40);
+        scaleSlider=MakeSlider(root,SideX,-624,.5f,1f,1,v=>ChangeLayout(2,v));
+        Link(enabledButton,null,effectsButton,null,xSlider);Link(effectsButton,enabledButton,groupButton,null,ySlider);
+        Link(groupButton,effectsButton,resetButton,null,scaleSlider);Link(resetButton,groupButton,backButton,null,scaleSlider);
+        Link(xSlider,null,ySlider,enabledButton,null);Link(ySlider,xSlider,scaleSlider,effectsButton,null);Link(scaleSlider,ySlider,backButton,groupButton,null);
         safeSettings.SetActive(false);
     }
 
@@ -641,7 +617,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         if(session!=null)return;
         showingSettings=true;form.SetActive(false);joinPanel.SetActive(false);waiting.SetActive(false);optionsPanel.SetActive(false);addressOverridePanel.SetActive(false);footerRule.SetActive(false);status.gameObject.SetActive(false);
         title.text="OmniSafeMenu";subtitle.text="Touch and popup layout";
-        safeSettings.SetActive(true);VisibleButton(backButton,true);PlaceButton(backButton,0,-671);
+        safeSettings.SetActive(true);VisibleButton(backButton,true);PlaceButton(backButton,0,-824);
         Link(backButton,resetButton,null);
         RefreshSafeSettings();
         if(lobbyWindow!=null){lobbyWindow.startBtn=enabledButton.GetComponentInParent<MyButton>(true);lobbyWindow.FindAllButtonsInWindow();}
@@ -654,12 +630,8 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         var wrapper=native!=null?native.GetComponent<ButtonTextWrapper>():null;
         var label=wrapper!=null?wrapper.t_text:button.GetComponentInChildren<TextMeshProUGUI>(true);
         if(label==null||label.text==value)return;
-        label.text=value;label.fontSize=30;
-        if(wrapper!=null)
-        {
-            label.rectTransform.sizeDelta=new Vector2(Mathf.Min(390,Mathf.Max(1,label.GetPreferredValues(value).x)),40);
-            label.ForceMeshUpdate(false,false);wrapper.Refresh();
-        }
+        label.text=value;
+        if(wrapper!=null)SizeTouchButton(wrapper,label,value);
     }
 
     private void RefreshSafeSettings()
@@ -687,15 +659,15 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         RefreshLayoutLabels(OmniSafeAndroidSettings.Layout(editChest));
     }
 
-    private static Slider MakeSlider(Transform parent,float y,float min,float max,float initial,UnityEngine.Events.UnityAction<float> onChange)
+    private static Slider MakeSlider(Transform parent,float x,float y,float min,float max,float initial,UnityEngine.Events.UnityAction<float> onChange)
     {
-        var rect=RectChild(parent,"Layout slider");Top(rect,0,y,390,36);
-        var bg=RectChild(rect,"Track");Stretch(bg);bg.offsetMin=new Vector2(0,10);bg.offsetMax=new Vector2(0,-10);
+        var rect=RectChild(parent,"Layout slider");Top(rect,x,y,470,72);
+        var bg=RectChild(rect,"Track");Stretch(bg);bg.offsetMin=new Vector2(0,23);bg.offsetMax=new Vector2(0,-23);
         bg.gameObject.AddComponent<Image>().color=Ink("#2E2721");
-        var fillArea=RectChild(rect,"Fill area");Stretch(fillArea);fillArea.offsetMin=new Vector2(18,10);fillArea.offsetMax=new Vector2(-18,-10);
+        var fillArea=RectChild(rect,"Fill area");Stretch(fillArea);fillArea.offsetMin=new Vector2(28,23);fillArea.offsetMax=new Vector2(-28,-23);
         var fill=RectChild(fillArea,"Fill");Stretch(fill);var fi=fill.gameObject.AddComponent<Image>();fi.color=Ink("#A99C86");fi.raycastTarget=false;
-        var handleArea=RectChild(rect,"Handle area");Stretch(handleArea);handleArea.offsetMin=new Vector2(18,0);handleArea.offsetMax=new Vector2(-18,0);
-        var handle=RectChild(handleArea,"Handle");handle.anchorMin=new Vector2(0,0);handle.anchorMax=new Vector2(0,1);handle.sizeDelta=new Vector2(36,0);
+        var handleArea=RectChild(rect,"Handle area");Stretch(handleArea);handleArea.offsetMin=new Vector2(28,0);handleArea.offsetMax=new Vector2(-28,0);
+        var handle=RectChild(handleArea,"Handle");handle.anchorMin=new Vector2(0,0);handle.anchorMax=new Vector2(0,1);handle.sizeDelta=new Vector2(56,0);
         var image=handle.gameObject.AddComponent<Image>();image.color=Ink("#F2DFA6");
         var slider=rect.gameObject.AddComponent<Slider>();slider.targetGraphic=image;slider.fillRect=fill;slider.handleRect=handle;
         slider.minValue=min;slider.maxValue=max;slider.value=initial;slider.onValueChanged.AddListener(onChange);return slider;
@@ -720,38 +692,65 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     }
     private static string FindLanAddress()
     {
-        // Prefer Android's active WLAN/hotspot/ethernet interface over cellular/VPN.
 #if UNITY_ANDROID && !UNITY_EDITOR
-        try
-        {
-            using var type=new AndroidJavaClass("java.net.NetworkInterface");
-            using var ifaces=type.CallStatic<AndroidJavaObject>("getNetworkInterfaces");
-            string ethernet="";
-            while(ifaces!=null&&ifaces.Call<bool>("hasMoreElements"))
-            {
-                using var nic=ifaces.Call<AndroidJavaObject>("nextElement");
-                string name=nic.Call<string>("getName");
-                if(!LocalNetworkName(name)||!nic.Call<bool>("isUp")||nic.Call<bool>("isLoopback"))continue;
-                using var addresses=nic.Call<AndroidJavaObject>("getInetAddresses");
-                while(addresses!=null&&addresses.Call<bool>("hasMoreElements"))
-                {
-                    using var addr=addresses.Call<AndroidJavaObject>("nextElement");
-                    string value=addr.Call<string>("getHostAddress");
-                    if(!IsLanAddress(value))continue;
-                    if(!name.StartsWith("eth",StringComparison.OrdinalIgnoreCase))return value;
-                    ethernet=value;
+        try{
+            using var unity=new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+            using var activity=unity.GetStatic<AndroidJavaObject>("currentActivity");
+            using var cm=activity.Call<AndroidJavaObject>("getSystemService","connectivity");
+            using var network=cm.Call<AndroidJavaObject>("getActiveNetwork");
+            if(network!=null){
+                using var props=cm.Call<AndroidJavaObject>("getLinkProperties",network);
+                if(props!=null&&LocalNetworkName(props.Call<string>("getInterfaceName"))){
+                    using var links=props.Call<AndroidJavaObject>("getLinkAddresses");
+                    for(int i=0;i<links.Call<int>("size");i++){
+                        using var link=links.Call<AndroidJavaObject>("get",i);
+                        using var address=link.Call<AndroidJavaObject>("getAddress");
+                        string value=address.Call<string>("getHostAddress");
+                        if(IsLanAddress(value))return value;
+                    }
                 }
             }
-            if(ethernet.Length!=0)return ethernet;
-        }catch(Exception e){Debug.LogWarning("[OmniBonk OB34] Android LAN interface lookup: "+e.GetType().Name);}
+        }catch(Exception e){Debug.LogWarning("[OmniBonk OB35] Active LAN link unavailable: "+e.GetType().Name);}
+        try{
+            using var type=new AndroidJavaClass("java.net.NetworkInterface");
+            using var ifaces=type.CallStatic<AndroidJavaObject>("getNetworkInterfaces");
+            string best="";int bestPriority=-1;
+            while(ifaces!=null&&ifaces.Call<bool>("hasMoreElements")){
+                using var nic=ifaces.Call<AndroidJavaObject>("nextElement");
+                string name=nic.Call<string>("getName");int priority=LocalInterfacePriority(name);
+                if(priority<0||priority<=bestPriority||!nic.Call<bool>("isUp")||nic.Call<bool>("isLoopback"))continue;
+                using var addresses=nic.Call<AndroidJavaObject>("getInetAddresses");
+                while(addresses!=null&&addresses.Call<bool>("hasMoreElements")){
+                    using var addr=addresses.Call<AndroidJavaObject>("nextElement");
+                    string value=addr.Call<string>("getHostAddress");
+                    if(!IsLanAddress(value))continue;best=value;bestPriority=priority;break;
+                }
+            }
+            if(best.Length!=0)return best;
+        }catch(Exception e){Debug.LogWarning("[OmniBonk OB35] Android LAN interface lookup: "+e.GetType().Name);}
 #endif
         try{
+            string best="";int bestPriority=-1;
             foreach(var nic in NetworkInterface.GetAllNetworkInterfaces()){
-                if(nic.OperationalStatus!=OperationalStatus.Up||(!LocalNetworkName(nic.Name)&&nic.NetworkInterfaceType!=NetworkInterfaceType.Wireless80211&&nic.NetworkInterfaceType!=NetworkInterfaceType.Ethernet))continue;
-                foreach(var unicast in nic.GetIPProperties().UnicastAddresses){var ip=unicast.Address;if(ip.AddressFamily==AddressFamily.InterNetwork&&IsLanAddress(ip.ToString()))return ip.ToString();}
+                int priority=LocalInterfacePriority(nic.Name);
+                if(priority<0&&nic.NetworkInterfaceType==NetworkInterfaceType.Wireless80211)priority=30;
+                if(priority<0&&nic.NetworkInterfaceType==NetworkInterfaceType.Ethernet)priority=20;
+                if(nic.OperationalStatus!=OperationalStatus.Up||priority<0||priority<=bestPriority)continue;
+                foreach(var unicast in nic.GetIPProperties().UnicastAddresses){var ip=unicast.Address;if(ip.AddressFamily==AddressFamily.InterNetwork&&IsLanAddress(ip.ToString())){best=ip.ToString();bestPriority=priority;break;}}
             }
-        }catch(Exception e){Debug.LogWarning("[OmniBonk OB34] managed LAN interface lookup: "+e.GetType().Name);}
+            return best;
+        }catch(Exception e){Debug.LogWarning("[OmniBonk OB35] managed LAN interface lookup: "+e.GetType().Name);}
         return "";
+    }
+    private static int LocalInterfacePriority(string name)
+    {
+        if(string.IsNullOrEmpty(name))return -1;
+        name=name.ToLowerInvariant();
+        if(name=="wlan0")return 40;
+        if(name.Contains("wlan")||name.StartsWith("wifi"))return 30;
+        if(name.StartsWith("eth"))return 20;
+        if(name.StartsWith("ap"))return 10;
+        return name.StartsWith("p2p")?0:-1;
     }
     private static bool LocalNetworkName(string name)
     {
@@ -769,7 +768,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         if(session!=null)return;
         int port=27015;
         string configured=hostPort!=null?hostPort.text:PlayerPrefs.GetString(HostPortKey,"27015");
-        if(!int.TryParse(configured,out port)||port<1||port>65535||port==27016){SetStatus("Choose a UDP game port other than 27016.");return;}
+        if(!int.TryParse(configured,out port)||port<1||port>65535 ){SetStatus("Choose a valid UDP game port.");return;}
         PlayerPrefs.SetString(HostPortKey,port.ToString());PlayerPrefs.Save();
         internet=true;BeginRoom(new RoomPlan(true,"",port,HostSecret()),false);
     }
@@ -778,7 +777,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         StopPublicLookup();hostPublicAddress="";invite=null;publicAddressLookupFailed=false;
         // One explicit host action, one HTTPS public IPv4 check. No name, code, or game data is sent.
         try{publicLookup=UnityWebRequest.Get("https://api.ipify.org");publicLookup.timeout=6;publicLookup.redirectLimit=0;publicLookup.SendWebRequest();}
-        catch(Exception){StopPublicLookup();publicAddressLookupFailed=true;SetStatus("Public IP unavailable; LAN still works.");}
+        catch(Exception e){StopPublicLookup();publicAddressLookupFailed=true;Debug.LogWarning("[OmniBonk OB35] Public address check could not start: "+e.GetType().Name);SetStatus("Internet code unavailable; LAN still works.");}
     }
     private void StopPublicLookup()
     {
@@ -787,12 +786,13 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     private void PollPublicLookup()
     {
         if(publicLookup==null||!publicLookup.isDone)return;
-        var response=publicLookup.result==UnityWebRequest.Result.Success?publicLookup.downloadHandler.text.Trim():"";
+        var result=publicLookup.result;long responseCode=publicLookup.responseCode;
+        var response=result==UnityWebRequest.Result.Success&&publicLookup.downloadHandler!=null?(publicLookup.downloadHandler.text??"").Trim():"";
         StopPublicLookup();
         if(DirectInvite.IsPublicAddress(response,out var parsed)){
-            SetPublicAddress(parsed.ToString());
+            SetPublicAddress(parsed.ToString());Debug.Log("[OmniBonk OB35] Public IPv4 detected; Internet code available");
             if(session!=null&&session.ConnectedPeers.Count==0)SetStatus("Forward UDP "+currentRoom.Port+" for internet play; LAN needs no forwarding.");
-        }else {publicAddressLookupFailed=true;if(session!=null&&session.ConnectedPeers.Count==0)SetStatus("Public IP unavailable. Set manually if needed.");}
+        }else {publicAddressLookupFailed=true;Debug.LogWarning("[OmniBonk OB35] Public IPv4 lookup unavailable: "+result+" HTTP "+responseCode);if(session!=null&&session.ConnectedPeers.Count==0)SetStatus("Internet code unavailable. Set public IP manually if needed.");}
         RefreshHostAddresses();
     }
     private bool SetPublicAddress(string address)
@@ -810,33 +810,73 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     private void CopyLanAddress()
     {
         if(currentRoom==null||!IsLanAddress(hostLanAddress))return;
-        // The same endpoint+secret code is valid over LAN; manual IP entry remains supported.
-        GUIUtility.systemCopyBuffer=DirectInvite.Encode(hostLanAddress,currentRoom.Port,currentRoom.Secret);
+        CopyCode(DirectInvite.Encode(hostLanAddress,currentRoom.Port,currentRoom.Secret),"LAN");
+    }
+    private void CopyCode(string code,string mode)
+    {
+        if(string.IsNullOrEmpty(code))return;
+        if(WriteClipboard(code)){
+            Debug.Log("[OmniBonk OB35] "+mode+" code copied (content omitted)");
+            SetStatus(mode+" code copied. Send the code to your friend.");
+        }else SetStatus("Clipboard unavailable. Try Copy again.");
+    }
+    private static bool WriteClipboard(string code)
+    {
+#if UNITY_ANDROID && !UNITY_EDITOR
+        try{
+            using var unity=new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+            using var activity=unity.GetStatic<AndroidJavaObject>("currentActivity");
+            using var manager=activity.Call<AndroidJavaObject>("getSystemService","clipboard");
+            using var clipData=new AndroidJavaClass("android.content.ClipData");
+            using var clip=clipData.CallStatic<AndroidJavaObject>("newPlainText","OmniBonk code",code);
+            manager.Call("setPrimaryClip",clip);return true;
+        }catch(Exception e){Debug.LogWarning("[OmniBonk OB35] Native copy fallback: "+e.GetType().Name);}
+#endif
+        try{GUIUtility.systemCopyBuffer=code;return true;}catch(Exception){return false;}
+    }
+    private static string ReadClipboard()
+    {
+#if UNITY_ANDROID && !UNITY_EDITOR
+        try{
+            using var unity=new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+            using var activity=unity.GetStatic<AndroidJavaObject>("currentActivity");
+            using var manager=activity.Call<AndroidJavaObject>("getSystemService","clipboard");
+            using var clip=manager.Call<AndroidJavaObject>("getPrimaryClip");
+            if(clip!=null&&clip.Call<int>("getItemCount")>0){
+                using var item=clip.Call<AndroidJavaObject>("getItemAt",0);
+                using var value=item.Call<AndroidJavaObject>("getText");
+                if(value!=null)return value.Call<string>("toString")??"";
+            }
+        }catch(Exception e){Debug.LogWarning("[OmniBonk OB35] Native paste fallback: "+e.GetType().Name);}
+#endif
+        return GUIUtility.systemCopyBuffer??"";
     }
     private void PasteInvite()
     {
-        try {
-            string code=(GUIUtility.systemCopyBuffer??"").Trim();
-            if(!DirectInvite.TryDecode(code,out _,out _,out _)&&!TryLanEndpoint(code)){SetStatus("Copy a complete invitation or local IP first.");return;}
-            // Notify the native input listener; SetTextWithoutNotify left Join disabled.
+        if(session!=null)return;
+        try{
+            string code=ReadClipboard().Trim();
+            if(!DirectInvite.TryDecode(code,out _,out _,out _)){
+                Debug.LogWarning("[OmniBonk OB35] Clipboard did not contain a valid invite (content omitted)");
+                SetStatus("Copy the host's whole LAN or Internet code first.");return;
+            }
             joinSecret.text=code;
-        } catch(Exception){SetStatus("Clipboard unavailable. Paste into the join field.");}
+            Join();
+        }catch(Exception e){Debug.LogWarning("[OmniBonk OB35] Paste failed: "+e.GetType().Name);SetStatus("Paste into the invitation field, then tap Join.");}
     }
-    private static bool TryLanEndpoint(string value)
-    {
-        var parts=value.Trim().Split(':');
-        return parts.Length<=2&&IsLanAddress(parts[0])&&(parts.Length==1||int.TryParse(parts[1],out var port)&&port>0&&port<=65535&&port!=27016);
-    }
+
     private void Join()
     {
-        if(session!=null||pairing!=null)return;
+        if(session!=null)return;
         string input=joinSecret.text.Trim();
-        if(DirectInvite.TryDecode(input,out var ip,out int port,out var key)){
-            PlayerPrefs.SetString(GuestCodeKey,input);PlayerPrefs.Save();
-            internet=!IsLanAddress(ip);BeginRoom(new RoomPlan(false,ip,port,key,IsLanAddress(ip)?ip:null),false);return;
+        if(!DirectInvite.TryDecode(input,out var ip,out int port,out var key)){
+            Debug.LogWarning("[OmniBonk OB35] Join input was not a complete invitation (content omitted)");
+            SetStatus("Paste a complete LAN or Internet code, not just an IP.");return;
         }
-        if(TryLanEndpoint(input)){StartLanGuest(input);return;}
-        SetStatus("Paste a complete invitation or enter the host's Wi-Fi IP.");
+        PlayerPrefs.SetString(GuestCodeKey,input);PlayerPrefs.Save();
+        internet=!IsLanAddress(ip);
+        Debug.Log("[OmniBonk OB35] Valid "+(internet?"Internet":"LAN")+" code; using direct game UDP");
+        BeginRoom(new RoomPlan(false,ip,port,key,IsLanAddress(ip)?ip:null),false);
     }
     private void BeginRoom(RoomPlan room,bool retry)
     {
@@ -844,11 +884,10 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         try
         {
             session=new DirectSession(room.Host,room.Secret,playerName()){RequireLobbyStart=true,MaxGuests=1};
-            session.Failure+=OnFailure;
+            session.Failure+=OnFailure;session.Diagnostic+=LogConnectionDiagnostic;joinAbort=false;
             if(room.Host){
                 session.StartHost(room.Port,sharedExperience==null||sharedExperience());
                 session.SetHostLobbyOptions(LocalOptionFlags());
-                if(!string.IsNullOrEmpty(room.PairedLanAddress)&&!string.IsNullOrEmpty(room.PairedLanSecret))session.AuthorizeLanGuest(IPAddress.Parse(room.PairedLanAddress),room.PairedLanSecret);
                 OpenLanHost(room);StartPublicLookup();
             }else{joinDeadline=Time.unscaledTime+(retry?8:20);session.Join(room.Address,room.Port);}
             ShowWaiting(room.Host);
@@ -858,7 +897,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         {
             CancelSession();
             if(retry&&Time.unscaledTime<retryUntil){retryAt=Time.unscaledTime+2;SetStatus("Waiting for host to return to lobby…");return;}
-            reconnecting=false;ShowForm();SetStatus("Could not "+(room.Host?"host: ":"join: ")+ex.GetType().Name);
+            reconnecting=false;Debug.LogWarning("[OmniBonk OB35] Could not "+(room.Host?"host: ":"join: ")+ex.GetType().Name);if(room.Host)ShowForm();else ShowJoinForm();SetStatus("Could not "+(room.Host?"host: ":"join: ")+ex.GetType().Name);
         }
     }
     private void RenewInvite()
@@ -868,8 +907,13 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         BeginRoom(new RoomPlan(true,"",old.Port,HostSecret()),false);
         SetStatus("New invitation generated. Previous code revoked.");
     }
-    private void OnFailure(string reason){if(shown&&!reconnecting)SetStatus(reason);}
-    private void CopyInvite(){if(!string.IsNullOrEmpty(invite)){GUIUtility.systemCopyBuffer=invite;SetStatus("Invitation copied. Send it only to your friend.");}}
+    private static void LogConnectionDiagnostic(string stage)=>Debug.Log("[OmniBonk OB35] [join] "+stage);
+    private void OnFailure(string reason)
+    {
+        if(!localHost&&reason=="Disconnected from host")joinAbort=true;
+        if(shown&&!reconnecting)SetStatus(reason);
+    }
+    private void CopyInvite(){CopyCode(invite,"Internet");}
     private void OnDestroy(){if(showingSettings)OmniSafeAndroidSettings.Save();CancelSession();RestoreChrome();if(playButton!=null)playButton.navigation=savedPlayNavigation;if(openerRoot!=null)Destroy(openerRoot);if(canvasObject!=null)Destroy(canvasObject);}
 
     private void RefreshSafeArea(RectTransform safe)
@@ -885,15 +929,15 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     {rect.anchorMin=rect.anchorMax=rect.pivot=new Vector2(.5f,1f);rect.anchoredPosition=new Vector2(x,y);rect.sizeDelta=new Vector2(width,height);}
     private static void Rule(Transform parent,float y)=>MakeRule(parent,"Rule",y);
     private static GameObject MakeRule(Transform parent,string name,float y)
-    {var r=RectChild(parent,name);Top(r,0,y,430,2);var img=r.gameObject.AddComponent<Image>();img.color=Ink("#5A4A34",.85f);img.raycastTarget=false;return r.gameObject;}
+    {var r=RectChild(parent,name);Top(r,0,y,1090,2);var img=r.gameObject.AddComponent<Image>();img.color=Ink("#5A4A34",.85f);img.raycastTarget=false;return r.gameObject;}
     private void FitCard(RectTransform safe)
     {
         if(card==null)return;
-        float factor=Mathf.Min(1f,Mathf.Min(safe.rect.width/510f,safe.rect.height/795f));
+        float factor=Mathf.Min(1f,Mathf.Min(safe.rect.width/(CardWidth+32),safe.rect.height/(CardHeight+32)));
         if(factor>0f)card.localScale=Vector3.one*factor;
     }
-    private static void Link(Selectable button,Selectable up,Selectable down)
-    {if(button==null)return;var n=button.navigation;n.mode=Navigation.Mode.Explicit;n.selectOnUp=up;n.selectOnDown=down;n.selectOnLeft=n.selectOnRight=null;button.navigation=n;}
+    private static void Link(Selectable button,Selectable up,Selectable down,Selectable left=null,Selectable right=null)
+    {if(button==null)return;var n=button.navigation;n.mode=Navigation.Mode.Explicit;n.selectOnUp=up;n.selectOnDown=down;n.selectOnLeft=left;n.selectOnRight=right;button.navigation=n;}
     private TextMeshProUGUI AddLabel(Transform parent,string text,float size,float height)
     {
         var rect=RectChild(parent,"Label");rect.sizeDelta=new Vector2(430,height);
@@ -929,9 +973,8 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
             label.text=text;
             if(wrapper!=null)
             {
-                if(compact){label.fontSize=30;wrapper.paddingY=6;}
-                var size=label.GetPreferredValues(text);label.rectTransform.sizeDelta=new Vector2(Mathf.Min(390,Mathf.Max(1,size.x)),compact?40:label.rectTransform.sizeDelta.y);
-                label.ForceMeshUpdate(false,false);wrapper.Refresh();
+                if(compact)SizeTouchButton(wrapper,label,text);
+                else {var size=label.GetPreferredValues(text);label.rectTransform.sizeDelta=new Vector2(Mathf.Min(390,Mathf.Max(1,size.x)),label.rectTransform.sizeDelta.y);label.ForceMeshUpdate(false,false);wrapper.Refresh();}
             }
         }
         if(compact)go.transform.localScale=Vector3.one;
@@ -942,14 +985,25 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     {
         // The clone may contain its Button on a child. Position the wrapper root.
         var native=b.GetComponentInParent<MyButton>(true);var rect=(RectTransform)(native!=null?native.transform:b.transform);
-        var size=rect.sizeDelta;Top(rect,x,y,Mathf.Min(430,Mathf.Max(80,size.x)),Mathf.Max(52,size.y));
+        var size=rect.sizeDelta;Top(rect,x,y,Mathf.Min(500,Mathf.Max(300,size.x)),Mathf.Max(ButtonHeight,size.y));
+    }
+    private static void SizeTouchButton(ButtonTextWrapper wrapper,TextMeshProUGUI label,string text)
+    {
+        label.enableWordWrapping=false;label.enableAutoSizing=false;label.fontSize=36;
+        wrapper.paddingX=22;wrapper.paddingY=14;
+        float width=Mathf.Clamp(label.GetPreferredValues(text).x+4,260,440);
+        label.rectTransform.sizeDelta=new Vector2(width,60);
+        label.enableAutoSizing=true;label.fontSizeMin=27;label.fontSizeMax=36;
+        label.ForceMeshUpdate(false,false);wrapper.Refresh();
+        var root=wrapper.GetComponent<RectTransform>();
+        if(root!=null)root.sizeDelta=new Vector2(Mathf.Clamp(width+2*wrapper.paddingX,300,500),ButtonHeight);
     }
     private TMP_InputField MakeInput(Transform parent,string hint,string value,int limit)
     {
         var rect=RectChild(parent,hint);var bg=rect.gameObject.AddComponent<Image>();bg.color=Ink("#2E2721",.97f);
-        var area=RectChild(rect,"Text area");Stretch(area);area.offsetMin=new Vector2(12,5);area.offsetMax=new Vector2(-12,-5);area.gameObject.AddComponent<RectMask2D>();
-        var placeholder=AddLabel(area,hint,23,1);Stretch(placeholder.rectTransform);placeholder.alignment=TextAlignmentOptions.MidlineLeft;placeholder.color=Ink("#A99C86");placeholder.enableWordWrapping=false;
-        var label=AddLabel(area,"",23,1);Stretch(label.rectTransform);label.alignment=TextAlignmentOptions.MidlineLeft;label.enableWordWrapping=false;
+        var area=RectChild(rect,"Text area");Stretch(area);area.offsetMin=new Vector2(20,10);area.offsetMax=new Vector2(-20,-10);area.gameObject.AddComponent<RectMask2D>();
+        var placeholder=AddLabel(area,hint,34,1);Stretch(placeholder.rectTransform);placeholder.alignment=TextAlignmentOptions.MidlineLeft;placeholder.color=Ink("#A99C86");placeholder.enableWordWrapping=false;
+        var label=AddLabel(area,"",34,1);Stretch(label.rectTransform);label.alignment=TextAlignmentOptions.MidlineLeft;label.enableWordWrapping=false;
         var field=rect.gameObject.AddComponent<TMP_InputField>();field.targetGraphic=bg;field.textViewport=area;field.textComponent=label;field.placeholder=placeholder;field.lineType=TMP_InputField.LineType.SingleLine;field.characterLimit=limit;field.text=value;return field;
     }
 

@@ -78,6 +78,19 @@ using(var tx=new PacketCipher(key,cn,hn,true))using(var rx=new PacketCipher(key,
     var delayed=tx.Seal(1,new byte[]{9});for(int k=0;k<200;k++){var later=tx.Seal(1,new byte[]{10});if(!rx.TryOpen(1,later,out _))throw new Exception("later datagram not accepted");}
     Check(rx.TryOpen(1,delayed,out _)&&!rx.TryOpen(1,delayed,out _),"reliable unordered datagram survives more than 64 intervening packets without replay");
 }
+// OB35: both Copy LAN and Copy Internet encode the selected reachable IPv4.
+// Direct invitations use only the game port, never the older RSA pairing service.
+var localInviteSecret=DirectSession.CreateInviteSecret();int samePort=Port();
+using(var unifiedHost=new DirectSession(true,localInviteSecret,"Host")){
+    var hTrace=new List<string>();unifiedHost.Diagnostic+=hTrace.Add;unifiedHost.StartHost(samePort);
+    string copied=DirectInvite.Encode("127.0.0.1",samePort,localInviteSecret);
+    Check(DirectInvite.TryDecode(copied,out string endpoint,out int endpointPort,out string endpointSecret),"copied invitation parses to complete endpoint and secret");
+    using var visitor35=new DirectSession(false,endpointSecret,"Guest");var gTrace=new List<string>();visitor35.Diagnostic+=gTrace.Add;visitor35.Join(endpoint,endpointPort);
+    Pump(()=>visitor35.Connected,unifiedHost,visitor35);
+    Check(visitor35.Connected&&unifiedHost.ConnectedPeers.Count==1,"copied code joins directly without RSA or second UDP port");
+    Check(hTrace.Any(t=>t.Contains("Authenticated incoming connection request"))&&gTrace.Any(t=>t.Contains("Guest verified host proof"))&&gTrace.Any(t=>t.Contains("authenticated lobby ready")),"bounded logs distinguish request, proof and ready");
+    Check(!hTrace.Concat(gTrace).Any(t=>t.Contains(localInviteSecret)||t.Contains("127.0.0.1")||t.Contains(copied)),"handshake diagnostics contain no address or invite secret");
+}
 var invite=DirectSession.CreateInviteSecret();int port=Port();
 using var host=new DirectSession(true,invite,"Host");host.StartHost(port,false);
 Check(host.LocalPort==port&&host.Connected&&host.LocalId==1,"host bound exact forwarded UDP port");
