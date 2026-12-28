@@ -28,16 +28,18 @@ class Pickup {
 enum EPickup{Xp,Gold}
 class PickupManager {
  public static PickupManager Instance=new();
- public int spawns;
+ public int spawns, despawns;
+ public void DespawnPickup(Pickup p)=>despawns++;
  public Pickup SpawnPickup(EPickup type,Vector3 pos,int value,bool random){
    spawns++;return new Pickup{ePickup=type,value=value};
  }
 }
 interface IGameNetworkMessage{}
+class PickupApplied:IGameNetworkMessage{public uint PickupId,OwnerId;}
 class SpawnedPickup:IGameNetworkMessage{public uint Id;public Vector3 Position;public int Value,Pickup;}
 enum NetDelivery{ReliableOrdered}
 class Plugin{public static bool CAN_SPAWN_PICKUPS; public static Plugin Log=new(); public void LogWarning(string s)=>throw new Exception(s);}
-class PickupLifetimeDiagnostics{public static void RecordRegistered(uint id){}public static void RecordMiss(string s,uint id)=>throw new Exception(s);}
+class PickupLifetimeDiagnostics{public static void RecordRegistered(uint id){}public static int Misses;public static void RecordMiss(string s,uint id){if(s!="OnPickupApplied")throw new Exception(s);Misses++;}}
 class Vector3{
  public Vector3 ToNumericsVector3()=>this;
  public Vector3 ToUnityVector3()=>this;
@@ -67,8 +69,13 @@ class Test{
  bool IsSharedExperienceEnabled()=>true;
  bool? IsServerMode()=>true;
  SpawnedPickup packet;
- void SendToAllClients(IGameNetworkMessage m,NetDelivery d)=>packet=(SpawnedPickup)m;
-''' + ''.join(method(svc,m) for m in ['public Pickup GetPickupById','public uint AddSpawnedPickup','public void SetSpawnedPickup','public KeyValuePair<uint, Pickup> GetPickupByReference','public void RemoveSpawnedPickupById'])+method(SYNC,'public void OnPickupSpawned')+method(SYNC,'private void OnReceivedSpawnedPickup')+method(ROOT/'PlayerInput.cs','internal static Vector2 ObRotationAxes')+'''
+ PickupApplied applied;
+ Test playerManagerService=>this;
+ public uint ConnectionId=>1;
+ Test GetLocalPlayer()=>this;
+ void SendToAllClients(IGameNetworkMessage m,NetDelivery d){if(m is SpawnedPickup sp)packet=sp;else applied=(PickupApplied)m;}
+ void SendToHost(IGameNetworkMessage m,NetDelivery d)=>applied=(PickupApplied)m;
+''' + ''.join(method(svc,m) for m in ['public Pickup GetPickupById','public uint AddSpawnedPickup','public void SetSpawnedPickup','public KeyValuePair<uint, Pickup> GetPickupByReference','public void RemoveSpawnedPickupById'])+method(SYNC,'public void OnPickupSpawned')+method(SYNC,'private void OnReceivedSpawnedPickup')+method(SYNC,'public void OnPickupApplied')+method(ROOT/'PlayerInput.cs','internal static Vector2 ObRotationAxes')+'''
  static Vector3 baseDir;
  static bool Shoot(Attack weaponAttack,int projectileIndex){
  float projectileSpeed=1,speedReduction=1;var transform=new {position=MyPlayer.Instance};
@@ -98,6 +105,16 @@ class Test{
  h.RemoveSpawnedPickupById(id);Check(h.GetPickupByReference(p).Key==0);
  h.OnPickupSpawned(p,EPickup.Xp,new(),1);Check(h.packet.Id!=id);
  h.RemoveSpawnedPickupById(id);Check(h.GetPickupByReference(p).Key==h.packet.Id);
+ // Native ApplyPickup calls PickupTriggered before the postfix.
+ var untracked=new Pickup{value=1};
+ PickupManager.Instance.DespawnPickup(untracked);
+ int released=PickupManager.Instance.despawns;
+ h.OnPickupApplied(untracked);
+ Check(PickupManager.Instance.despawns==released && PickupLifetimeDiagnostics.Misses==1);
+ uint tracked=h.packet.Id;
+ PickupManager.Instance.DespawnPickup(p);released=PickupManager.Instance.despawns;
+ h.OnPickupApplied(p);
+ Check(PickupManager.Instance.despawns==released && h.applied.PickupId==tracked && h.GetPickupByReference(p).Key==0);
  var a=new Attack();var b=new Attack();
  MyPlayer.Instance=new(){x=1};EnemyTargeting.target=new(){x=5};
  Check(Shoot(a,0)&&a.obVolleyDirection.x==1);

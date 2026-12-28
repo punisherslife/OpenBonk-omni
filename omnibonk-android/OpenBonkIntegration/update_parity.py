@@ -170,6 +170,14 @@ def changes(workspace):
             if (pickup.ePickup == EPickup.Xp) PickupManager.Instance.xpList.RemovePickup(pickup);
             if (pickup.ePickup == EPickup.Gold) PickupManager.Instance.goldList.RemovePickup(pickup);
             PickupManager.Instance.DespawnPickup(pickup);''')
+    # The native ApplyPickup body releases the object before its postfix calls
+    # OnPickupApplied. Missing logical registration must never release the pool twice.
+    edit(SYNC, '''PickupLifetimeDiagnostics.RecordMiss("OnPickupApplied", pickupId);
+                DynamicData.For(instance).Data.Clear();
+                PickupManager.Instance.DespawnPickup(instance);''',
+         '''PickupLifetimeDiagnostics.RecordMiss("OnPickupApplied", pickupId);
+                DynamicData.For(instance).Data.Clear();
+                // Native PickupTriggered already released this instance.''')
     # Native PickupTriggered already removes local XP. Remote removal is explicit.
     edit(service, '''if (pickup.ePickup == EPickup.Xp)            {
                 PickupManager.Instance.xpList.RemovePickup(pickup);
