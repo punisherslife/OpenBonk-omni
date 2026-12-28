@@ -57,7 +57,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     private Button opener, playButton, hostButton, openJoinButton, joinButton, backButton, pasteButton;
     private Button copyLanButton, startButton, optionsButton, leaveLobbyButton, optionsBackButton, publicOverrideButton, applyOverrideButton;
     private Button landingOptionsButton;
-    private readonly Button[] optionButtons=new Button[7];
+    private readonly Button[] optionButtons=new Button[8];
     private Navigation savedPlayNavigation;
     private RectTransform card;
     private Window lobbyWindow;
@@ -454,7 +454,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
         optionsPanel=RectChild(card,"Netplay Options").gameObject;Stretch((RectTransform)optionsPanel.transform);
         var left=CreateButtonColumn(optionsPanel.transform,-SideX,-155,545);
         var right=CreateButtonColumn(optionsPanel.transform,SideX,-155,545);
-        string[] labels={"Saves","Shared XP","No Proj. Cap","No Enemy Cap","Skip Chest Anim","Duo Shrines","Endless"};
+        string[] labels={"Saves","Shared XP","No Proj. Cap","No Enemy Cap","Skip Chest Anim","Duo Shrines","Endless","Fleeing"};
         for(int i=0;i<labels.Length;i++)
         {
             int option=i;optionButtons[i]=MakeButton(i<4?left:right,labels[i]+": OFF",()=>ToggleNetplayOption(option));
@@ -476,6 +476,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     }
     private bool ReadOption(int i)
     {
+        if(i==7)return ModConfig.NativeFleeing.Value;
         if(i>0&&session!=null&&!localHost)return (session.LobbyOptionFlags&(1<<(i-1)))!=0;
         switch(i)
         {
@@ -492,6 +493,11 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     private void ToggleNetplayOption(int i)
     {
         if(i!=0&&!CanEditHostSettings)return;
+        if(i==7)
+        {
+            ModConfig.NativeFleeing.Value=!ModConfig.NativeFleeing.Value;
+            ModConfig.Save();RefreshNetplayOptions();return;
+        }
         bool value=!ReadOption(i);
         switch(i)
         {
@@ -508,9 +514,14 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     private void RefreshNetplayOptions()
     {
         if(session!=null)lastDisplayedOptions=session.LobbyOptionFlags;
-        string[] labels={"Saves","Shared XP","No Proj. Cap","No Enemy Cap","Skip Chest Anim","Duo Shrines","Endless"};
+        string[] labels={"Saves","Shared XP","No Proj. Cap","No Enemy Cap","Skip Chest Anim","Duo Shrines","Endless","Fleeing"};
         for(int i=0;i<labels.Length;i++)
         {
+            if(i==7)
+            {
+                VisibleButton(optionButtons[i],session==null||localHost);
+                if(session!=null&&!localHost)continue;
+            }
             bool editable=i==0||CanEditHostSettings;
             SetButtonLabel(optionButtons[i],labels[i]+": "+(ReadOption(i)?"ON":"OFF"));
             InteractableButton(optionButtons[i],editable);
@@ -604,7 +615,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     private void RefreshOptionsNavigation()
     {
         LinkColumns(ActiveButtons(optionButtons[0],optionButtons[1],optionButtons[2],optionButtons[3]),
-                    ActiveButtons(optionButtons[4],optionButtons[5],optionButtons[6],renewButton),optionsBackButton);
+                    ActiveButtons(optionButtons[4],optionButtons[5],optionButtons[6],optionButtons[7],renewButton),optionsBackButton);
     }
 
     private void BuildSafeSettings()

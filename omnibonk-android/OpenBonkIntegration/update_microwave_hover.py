@@ -102,7 +102,7 @@ internal static class MicrowavePanel
 {
     // One anchor per opened microwave. Measure the actual native item buttons
     // once (not decorative graphics); changing the inspected item cannot move it.
-    private const float ItemGap = 12f;
+    private const float ItemGap = 36f;
     private static readonly Vector3[] itemCorners = new Vector3[4];
     private static TextMeshProUGUI label;
     private static MicrowaveItemButton shownSlot;
@@ -186,7 +186,10 @@ internal static class MicrowavePanel
 def patch_policy(text):
     baseline=_patch_pointer_policy((Path(__file__).resolve().parent/'OmniSafeTouchPolicy.cs').read_text(encoding='utf-8-sig'))
     inspect=baseline[baseline.index("    internal static void InspectItem"):baseline.index("    internal static void AfterOpen")]
-    if "private const float ItemGap = 12f;" in text:
+    previous=FIXED_PANEL.replace("ItemGap = 36f;", "ItemGap = 12f;").rstrip()
+    if text.rstrip().endswith(previous) and inspect in text:
+        return text.replace("ItemGap = 12f;", "ItemGap = 36f;", 1)
+    if "private const float ItemGap = 36f;" in text:
         if not text.rstrip().endswith(FIXED_PANEL.rstrip()) or inspect not in text:
             raise ValueError("Unrecognized fixed microwave panel")
         return text

@@ -17,7 +17,8 @@ def changes(workspace):
         if updated != source:
             edits[path] = updated
 
-    if '[OmniBonk OB37.2] gameplay started:' not in (workspace/SYNC).read_text(encoding='utf-8-sig'):
+    marker = (workspace/SYNC).read_text(encoding='utf-8-sig')
+    if '[OmniBonk OB37.2] gameplay started:' not in marker and '[OmniBonk OB37.4] gameplay started:' not in marker:
         edit(SYNC,'var minimapCamera = GameManager.Instance.player.minimapCamera.GetComponent<MinimapCamera>();',
          """Plugin.Log.LogInfo("[OmniBonk OB37] gameplay started: native pickup delay, stack ids, scoped volleys, touch spectating");
             var minimapCamera = GameManager.Instance.player.minimapCamera.GetComponent<MinimapCamera>();""")
@@ -315,7 +316,10 @@ def changes(workspace):
     edit(drop, '''    int __ob_state_0 = default;''', '''    if (!global::OmniBonk.Patches.OpenChestPatches.OnTriggerStay_Prefix(other, this, out bool obLocalDrop)) return;
     int __ob_state_0 = default;''')
     edit(drop, '''OpenChestPatches.OnTriggerStay_Postfix(other, this);''', '''OpenChestPatches.OnTriggerStay_Postfix(this, obLocalDrop);''')
-    edit(SYNC, '''[OmniBonk OB37] gameplay started:''', '''[OmniBonk OB37.2] gameplay started:''')
+    if '[OmniBonk OB37.2] gameplay started:' in marker:
+        edit(SYNC, '[OmniBonk OB37.2] gameplay started:', '[OmniBonk OB37.4] gameplay started:')
+    else:
+        edit(SYNC, '[OmniBonk OB37] gameplay started:', '[OmniBonk OB37.4] gameplay started:')
     return edits
 
 
