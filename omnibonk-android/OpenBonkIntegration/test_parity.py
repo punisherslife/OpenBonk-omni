@@ -119,14 +119,15 @@ class Test{
  var stick=ObRotationAxes(0,0,1,-1,0,0,.02f);Check(stick.x==3&&stick.y==-3);
  var h=new Test();var c=new Test();var p=new Pickup{value=1,readyForPickupTime=3};
  h.OnPickupSpawned(p,EPickup.Xp,new(),1);
- var id=h.packet.Id;Check(id!=0);c.OnReceivedSpawnedPickup(h.packet);
+ var id=h.packet.Id;Check(id!=0 && p.readyForPickupTime==5);c.OnReceivedSpawnedPickup(h.packet);
  p.AddValue(5);h.OnPickupSpawned(p,EPickup.Xp,new(),5);
- Check(h.packet.Id==id && p.readyForPickupTime==3 && h.spawnedPickups.Count==1);
+ Check(h.packet.Id==id && p.readyForPickupTime==5 && h.spawnedPickups.Count==1);
  c.OnReceivedSpawnedPickup(h.packet);c.OnReceivedSpawnedPickup(h.packet);
- Check(c.GetPickupById(id).value==6 && PickupManager.Instance.spawns==1);
+ Check(c.GetPickupById(id).value==6 && PickupManager.Instance.spawns==1 && c.GetPickupById(id).readyForPickupTime==0);
  Check(c.GetPickupByReference(c.GetPickupById(id)).Key==id);
  h.RemoveSpawnedPickupById(id);Check(h.GetPickupByReference(p).Key==0);
- h.OnPickupSpawned(p,EPickup.Xp,new(),1);Check(h.packet.Id!=id);
+ p.readyForPickupTime=10; // native reuse resets the timer
+ h.OnPickupSpawned(p,EPickup.Xp,new(),1);Check(h.packet.Id!=id && p.readyForPickupTime==12);
  h.RemoveSpawnedPickupById(id);Check(h.GetPickupByReference(p).Key==h.packet.Id);
  // Native ApplyPickup calls PickupTriggered before the postfix.
  var untracked=new Pickup{value=1};
@@ -163,3 +164,4 @@ with tempfile.TemporaryDirectory() as tmp:
     (d/'ManagedDynamicData.cs').write_bytes((w/OMNI/'ManagedDynamicData.cs').read_bytes())
     (d/'Test.csproj').write_text('<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType><ImplicitUsings>enable</ImplicitUsings></PropertyGroup></Project>')
     subprocess.run(['dotnet','run','-c','Release','-p:NuGetAudit=false'],cwd=d,check=True)
+
