@@ -17,7 +17,8 @@ def changes(workspace):
         if updated != source:
             edits[path] = updated
 
-    edit(SYNC,'var minimapCamera = GameManager.Instance.player.minimapCamera.GetComponent<MinimapCamera>();',
+    if '[OmniBonk OB37.2] gameplay started:' not in (workspace/SYNC).read_text(encoding='utf-8-sig'):
+        edit(SYNC,'var minimapCamera = GameManager.Instance.player.minimapCamera.GetComponent<MinimapCamera>();',
          """Plugin.Log.LogInfo("[OmniBonk OB37] gameplay started: native pickup delay, stack ids, scoped volleys, touch spectating");
             var minimapCamera = GameManager.Instance.player.minimapCamera.GetComponent<MinimapCamera>();""")
     # Preserve every held HP correction; aggregate only the per-enemy messages.
@@ -241,6 +242,80 @@ def changes(workspace):
                 return;
             }
             bool isLeftClickPressed = UnityEngine.Input.GetKey(KeyCode.Mouse0);''')
+    # OB37.2: local input is absolute. Start deltas at the current pose on every switch.
+    edit(cam, 'isFollowingTarget = true;', """var localInput = GameManager.Instance?.player?.playerInput;
+            lastPlayerRotation = localInput != null ? localInput.cameraRotation : Vector3.zero;
+            isFollowingTarget = true;""")
+    # Keep the existing AddEncounter hook and LateUpdate drain.
+    edit(OMNI/'Patches/EncounterWindow.cs', '''            return true;
+        }
+
+        /// <summary>No pause''', '''            // The post-reward shield borrows isTeleporting. Only a real transition
+            // should defer a new encounter to the next map. LateUpdate drains this FIFO.
+            if (Plugin.Instance.IS_MANUAL_INVINCIBLE && GameManager.Instance.player.isTeleporting
+                && !synchronizationService.IsSharedExperienceEnabled() && !synchronizationService.IsLoadingNextLevel())
+            {
+                __instance.rewardQueue.Enqueue(rewardWindowType);
+                return false;
+            }
+
+            return true;
+        }
+
+        /// <summary>No pause''')
+
+    # The native pickup deactivates the drop without setting pickedup. Snapshot
+    # before the skip override, and notify only after actual native consumption.
+    drop = ROOT/'Assets/Scripts/Inventory__Items__Pickups/Interactables/OpenChest.cs'
+    edit(OMNI/'Patches/OpenChest.cs', '''        [HarmonyPostfix]
+        [HarmonyPatch(nameof(OpenChest.OnTriggerStay))]
+        public static void OnTriggerStay_Postfix(Collider other, OpenChest __instance)
+        {
+            if (!synchronizationService.HasNetplaySessionStarted())
+            {
+                return;
+            }
+
+            if (__instance.readyForPickupTime <= MyTime.time && !__instance.pickedup && other == GameManager.Instance.player.GetComponent<Collider>()) //Only send if ready and local player
+            {
+                synchronizationService.OnChestOpened(__instance);
+            }
+        }
+    }
+}''', '''        internal static bool IsLocalCollider(Collider other)
+        {
+            var player=GameManager.Instance?.player;
+            return player!=null&&other!=null&&(other==player.GetComponent<Collider>()||other.transform==player.transform||other.transform.IsChildOf(player.transform));
+        }
+
+        // Gate the existing wrapper before its temporary skip-animation override.
+        public static bool OnTriggerStay_Prefix(Collider other,OpenChest __instance,out bool __state)
+        {
+            __state=false;
+            if(!synchronizationService.HasNetplaySessionStarted())return true;
+            if(__instance==null||!IsLocalCollider(other)||GameManager.Instance.player.IsDead())return false;
+            if(__instance.pickedup||!__instance.gameObject.activeInHierarchy||__instance.readyForPickupTime>=MyTime.time)return false;
+            var window=UiManager.Instance?.encounterWindows?.activeEncounterWindow;
+            if(window!=null&&window.gameObject.activeInHierarchy)return false;
+            __state=true;
+            return true;
+        }
+
+        public static void OnTriggerStay_Postfix(OpenChest __instance,bool __state)
+        {
+            if(!__state||__instance==null)return;
+            // Do not infer success from the ready timer. Observe native pickup.
+            // Native game continues to own the item and animation.
+            if(!__instance.pickedup&&__instance.gameObject.activeInHierarchy)return;
+            synchronizationService.OnChestOpened(__instance);
+        }
+    }
+}''')
+    edit(OMNI/'Patches/Interactables/ChestAnimationSkip.cs', '''if (other != GameManager.Instance.player.GetComponent<Collider>())''', '''if (!OpenChestPatches.IsLocalCollider(other))''')
+    edit(drop, '''    int __ob_state_0 = default;''', '''    if (!global::OmniBonk.Patches.OpenChestPatches.OnTriggerStay_Prefix(other, this, out bool obLocalDrop)) return;
+    int __ob_state_0 = default;''')
+    edit(drop, '''OpenChestPatches.OnTriggerStay_Postfix(other, this);''', '''OpenChestPatches.OnTriggerStay_Postfix(this, obLocalDrop);''')
+    edit(SYNC, '''[OmniBonk OB37] gameplay started:''', '''[OmniBonk OB37.2] gameplay started:''')
     return edits
 
 

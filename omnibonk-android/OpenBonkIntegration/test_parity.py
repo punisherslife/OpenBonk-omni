@@ -93,7 +93,30 @@ class Test{
  return drawn;
  }
  class Arrow{public Arrow gameObject=>this; public bool activeInHierarchy;public Arrow(bool on)=>activeInHierarchy=on;public void SetActive(bool b)=>activeInHierarchy=b;}
+ class Camera {
+ public struct Vector3 { public float x,y; public static Vector3 zero=>default; }
+ static class Mathf {public static float Clamp(float x,float min,float max)=>Math.Clamp(x,min,max);}
+ public float yaw,pitch;
+ Vector3 lastPlayerRotation;
+ class GameManager {
+  public static GameManager Instance=new();
+  public GameManager player=>this;
+  public GameManager playerInput=>this;
+  public Vector3 cameraRotation;
+ }
+ public void Switch(float y,float x) {
+  GameManager.Instance.cameraRotation=new Vector3{x=x,y=y};
+  '''+code(cam,'var localInput =','isFollowingTarget = true;')+'''
+  yaw=y;pitch=x;
+ }
+ '''+method(cam,'private void AddRotation')+method(cam,'public void UpdateFromPlayerRotation')+'''
+ }
  static void Main(){
+ var view=new Camera();view.Switch(359,17);
+ view.UpdateFromPlayerRotation(new(){y=359,x=17});Check(view.yaw==359&&view.pitch==17);
+ view.UpdateFromPlayerRotation(new(){y=1,x=19});Check(view.yaw==361&&view.pitch==19);
+ view.Switch(142,-21);view.UpdateFromPlayerRotation(new(){y=142,x=-21});Check(view.yaw==142&&view.pitch==-21);
+ var stick=ObRotationAxes(0,0,1,-1,0,0,.02f);Check(stick.x==3&&stick.y==-3);
  var h=new Test();var c=new Test();var p=new Pickup{value=1,readyForPickupTime=3};
  h.OnPickupSpawned(p,EPickup.Xp,new(),1);
  var id=h.packet.Id;Check(id!=0);c.OnReceivedSpawnedPickup(h.packet);
