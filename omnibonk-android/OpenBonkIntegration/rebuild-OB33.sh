@@ -16,6 +16,7 @@ python3.13 "$P/update_chest_hud.py" "$W" --check
 python3.13 "$P/update_notification_layer.py" "$W" --check
 python3.13 "$P/update_reward_audio.py" "$W" --check
 python3.13 "$P/update_microwave_hover.py" "$W" --check
+python3.13 "$P/update_parity.py" "$W" --check
 python3.13 "$P/update_lobby.py" "$W"
 python3.13 "$P/update_log_export.py" "$W"
 python3.13 "$P/update_enemy_sync.py" "$W"
@@ -23,6 +24,7 @@ python3.13 "$P/update_chest_hud.py" "$W"
 python3.13 "$P/update_notification_layer.py" "$W"
 python3.13 "$P/update_reward_audio.py" "$W"
 python3.13 "$P/update_microwave_hover.py" "$W"
+python3.13 "$P/update_parity.py" "$W"
 grep -q 'OB36' "$W/Assets/AndroidSplitLauncher/SplitDataLauncher.java"
 grep -q 'OB36' "$W/Assets/Scripts/Assembly-CSharp/OmniBonkAndroidLobby.cs"
 ulimit -n 65536
@@ -35,14 +37,14 @@ label,script,args=m['stages'](r/'export/ExportedProject',e,r/'lua/libmegabonk_lu
 w="import runpy,sys; p=sys.argv[1]; sys.argv=sys.argv[1:]; m=runpy.run_path(p); g=m['main'].__globals__; g.update({k:g[k]+b'-define:OMNIBONK_COMPILE_DIAGNOSTICS\\n-define:OMNIBONK_PRIVATE_TEST_BUILD\\n' for k in ('DEFINES','REWIRED_DEFINES')}); sys.exit(m['main']())"
 assert script=='build-unity-runtime.py' and '--embedded' in args and '--include-rewired' in args
 import time
-out=r/'build'/('runtime-ob36-hover2-'+str(time.time_ns()))
+out=r/'build'/('runtime-ob37-'+str(time.time_ns()))
 args[args.index('--build-root')+1]=str(out)
 subprocess.run([sys.executable,'-c',w,str(m['TOOLS']/script),*args],check=True)
 apk=out/'android/Megabonk-arm64-launcher-test.apk'
 print('Private APK:',apk)
 downloads=Path('/mnt/c/Users/A7/Downloads')
 if downloads.is_dir():
-    target=downloads/'OpenBonk-OmniBonk-OB36-Hover2.apk'
+    target=downloads/'OpenBonk-OmniBonk-OB37.apk'
     shutil.copy2(apk,target)
     print('Copied to Windows Downloads:',target)
 PY
