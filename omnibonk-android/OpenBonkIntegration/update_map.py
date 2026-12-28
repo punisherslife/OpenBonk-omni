@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OB37.5: native map arrow lifecycle/render bounds and shared fog, no network changes."""
+"""OB37.8: native map arrow correction in solo and multiplayer; shared fog unchanged."""
 from pathlib import Path
 import argparse, re, shutil, time
 from update_enemy_sync import ROOT, OMNI, MINIMAP, SYNC, patch
@@ -10,6 +10,15 @@ ARROW = ROOT / 'Assets/Scripts/Camera/MinimapArrow.cs'
 BOSS_ARROW = ROOT / 'MinimapArrow.cs'
 MINIMAP_PATCH = OMNI / 'Patches/Unity/MinimapCamera.cs'
 GATE = 'global::OmniBonk.Android.AndroidHookGate.Enabled'
+
+
+def render_patch(text, original, multiplayer_only, both_modes, label):
+    """Upgrade the exact OB37.5 rendering variant or the original native anchor."""
+    if multiplayer_only in text:
+        if text.count(multiplayer_only) != 1 or both_modes in text:
+            raise ValueError(f'{label}: ambiguous map renderer source')
+        return text.replace(multiplayer_only, both_modes, 1)
+    return patch(text, original, both_modes, label)
 
 
 def full_map(text):
@@ -96,7 +105,7 @@ def minimap(text):
     # Keep the older OB34/37 patch anchors intact for cumulative reruns.
     old = 'Vector3 direction = arrow.target.position - transform.position;'
     new = 'Vector3 direction = arrow.target.position - (' + GATE + ' ? minimapCamera.transform.position : transform.position);'
-    text = patch(text, old, new, 'Minimap native render-camera center')
+    text = render_patch(text, old, new, 'Vector3 direction = arrow.target.position - minimapCamera.transform.position;', 'Minimap native render-camera center')
     old = 'arrow.transform.position = transform.position + direction.normalized * (minimapCamera.orthographicSize * 0.8f) + Vector3.down * 20f;'
     new = '''arrow.transform.position = (''' + GATE + ''' ? minimapCamera.transform.position : transform.position) + direction.normalized * (minimapCamera.orthographicSize * 0.8f) + Vector3.down * 20f;
         if (''' + GATE + ''' && !arrow.obReported)
@@ -104,7 +113,7 @@ def minimap(text):
             arrow.obReported = true;
             ObReportMarker(arrow.arrowRenderer, minimapCamera, "target");
         }'''
-    text = patch(text, old, new, 'Minimap native marker placement')
+    text = render_patch(text, old, new, new.replace('(' + GATE + ' ? minimapCamera.transform.position : transform.position)', 'minimapCamera.transform.position').replace(GATE + ' && ', ''), 'Minimap native marker placement')
     # The generated AddArrow wrapper is normalized but not all source files are.
     old = '''arrow.Set(target, color);
     arrow.transform.SetParent(null);'''
@@ -112,7 +121,7 @@ def minimap(text):
     if (''' + GATE + ''')
         ObPrepareMarker(arrow.arrowRenderer, minimapCamera, playerIcon);
     arrow.transform.SetParent(null);'''
-    text = patch(text, old, new, 'Minimap native arrow renderer')
+    text = render_patch(text, old, new, new.replace('if (' + GATE + ')\n        ', ''), 'Minimap native arrow renderer')
     text = patch(text, 'OpenBonkMinimapPolicy.Apply(minimapCamera);',
         'obMarkerReports = 0;\n\t\t\tOpenBonkMinimapPolicy.Apply(minimapCamera);', 'Minimap stage diagnostics reset')
     # Helpers are used only on marker creation / first far visibility; no search,
@@ -166,7 +175,7 @@ def arrow(text):
             // marker-instancing render path while preserving its texture/color.
             if (''' + GATE + ''') material.enableInstancing = false;
             material.SetColor("_Color", color);'''
-    return patch(text, old, new, 'MinimapArrow native material')
+    return render_patch(text, old, new, new.replace(GATE + ' && ', '').replace('if (' + GATE + ') ', ''), 'MinimapArrow native material')
 
 
 def boss_arrow(text):
@@ -199,7 +208,7 @@ def boss_arrow(text):
             }
         }
 \t\tif (IsVisible())'''
-    text = patch(text, old, new, 'Boss arrow one-time native renderer setup')
+    text = render_patch(text, old, new, new.replace(GATE + ' && ', ''), 'Boss arrow one-time native renderer setup')
     old = '''\t\ttransform.position = player.minimapCamera.transform.position + direction.normalized * (player.minimapCamera.orthographicSize * 0.8f) + Vector3.down * 20f;'''
     new = old + '''
         if (''' + GATE + ''' && !obReported)
@@ -208,7 +217,7 @@ def boss_arrow(text):
             Assets.Scripts.Camera.MinimapCamera.ObReportMarker(meshRenderer, player.minimapCamera, "boss spawner");
         }'''
     # Old is contained in new; patch() checks the full new first.
-    return patch(text, old, new, 'Boss arrow first visible marker diagnostic')
+    return render_patch(text, old, new, new.replace(GATE + ' && ', ''), 'Boss arrow first visible marker diagnostic')
 
 
 def changes(workspace):
@@ -230,9 +239,9 @@ def main():
     parser.add_argument('workspace', type=Path); parser.add_argument('--check', action='store_true')
     args=parser.parse_args(); root=args.workspace.expanduser().resolve(); edits=changes(root)
     if args.check:
-        print(f'OB37.5 map preflight passed ({len(edits)} source files). No files written.'); return
+        print(f'OB37.8 map preflight passed ({len(edits)} source files). No files written.'); return
     if not edits:
-        print('OB37.5 map update already installed.'); return
+        print('OB37.8 map update already installed.'); return
     backup=root.parent/f'omni-map-backup-{time.time_ns()}'
     for file in edits:
         saved=backup/file.relative_to(root); saved.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(file,saved)
@@ -241,6 +250,6 @@ def main():
     except Exception:
         for file in edits: shutil.copy2(backup/file.relative_to(root),file)
         raise
-    print(f'OB37.5 map update installed ({len(edits)} source files). Backup: {backup}')
+    print(f'OB37.8 map update installed ({len(edits)} source files). Backup: {backup}')
 
 if __name__=='__main__': main()
