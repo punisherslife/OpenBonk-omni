@@ -4,6 +4,36 @@ from pathlib import Path
 from update_enemy_sync import ROOT, OMNI, MINIMAP, SYNC, patch
 import argparse, shutil, time
 
+# Match the original host timing but retain the OB37 live-stack identity fix.
+# Recognize both the initial upstream source and the previously shipped OB37.4/5.
+PICKUP_DELAY_ORIGINAL = '''pickup.readyForPickupTime += 2.0f; //Attempt to compensate for network delay ?
+
+            var netplayId = pickupManagerService.AddSpawnedPickup(pickup);'''
+PICKUP_DELAY_PREVIOUS = '''// Respect the native pickupDelay, including zero. Preserve the live stack id.
+            var netplayId = pickupManagerService.GetPickupByReference(pickup).Key;
+            if (netplayId == 0) netplayId = pickupManagerService.AddSpawnedPickup(pickup);
+            if (netplayId == 0) return;
+            value = pickup.value;'''
+PICKUP_DELAY_CURRENT = '''// Original OmniBonk host pickup fairness delay (OB37.6).
+            // A merge updates the same physical drop: do not restart its timer.
+            var netplayId = pickupManagerService.GetPickupByReference(pickup).Key;
+            if (netplayId == 0)
+            {
+                netplayId = pickupManagerService.AddSpawnedPickup(pickup);
+                if (netplayId == 0) return;
+                pickup.readyForPickupTime += 2.0f;
+            }
+            value = pickup.value;'''
+
+def pickup_delay_patch(text, old, new, label):
+    candidates = (old, PICKUP_DELAY_PREVIOUS, new)
+    matches = [(anchor, text.count(anchor)) for anchor in candidates if anchor in text]
+    if len(matches) != 1 or matches[0][1] != 1:
+        raise ValueError(f'{label}: ambiguous or unfamiliar pickup timing source')
+    anchor = matches[0][0]
+    return text if anchor == new else text.replace(anchor, new, 1)
+
+
 def changes(workspace):
     if (workspace/'Temp/UnityLockfile').exists():
         raise ValueError('Close Unity first')
@@ -18,7 +48,7 @@ def changes(workspace):
             edits[path] = updated
 
     marker = (workspace/SYNC).read_text(encoding='utf-8-sig')
-    if '[OmniBonk OB37.2] gameplay started:' not in marker and '[OmniBonk OB37.4] gameplay started:' not in marker:
+    if not any(f'[OmniBonk {version}] gameplay started:' in marker for version in ('OB37.2', 'OB37.4', 'OB37.6')):
         edit(SYNC,'var minimapCamera = GameManager.Instance.player.minimapCamera.GetComponent<MinimapCamera>();',
          """Plugin.Log.LogInfo("[OmniBonk OB37] gameplay started: native pickup delay, stack ids, scoped volleys, touch spectating");
             var minimapCamera = GameManager.Instance.player.minimapCamera.GetComponent<MinimapCamera>();""")
@@ -111,14 +141,7 @@ def changes(workspace):
                     }''')
     edit(SYNC, 'if (ePickup == EPickup.Xp && !IsSharedExperienceEnabled())',
          'if (ePickup == EPickup.Xp && !IsSharedExperienceEnabled() && pickupManagerService.GetPickupByReference(pickup).Key == 0)')
-    edit(SYNC, '''pickup.readyForPickupTime += 2.0f; //Attempt to compensate for network delay ?
-
-            var netplayId = pickupManagerService.AddSpawnedPickup(pickup);''',
-         '''// Respect the native pickupDelay, including zero. Preserve the live stack id.
-            var netplayId = pickupManagerService.GetPickupByReference(pickup).Key;
-            if (netplayId == 0) netplayId = pickupManagerService.AddSpawnedPickup(pickup);
-            if (netplayId == 0) return;
-            value = pickup.value;''')
+    edit(SYNC, PICKUP_DELAY_ORIGINAL, PICKUP_DELAY_CURRENT, pickup_delay_patch)
     edit(SYNC, 'Plugin.CAN_SPAWN_PICKUPS = true;\n            Pickup spawnedPickup;', '''var stack = pickupManagerService.GetPickupById(pickup.Id);
             if (stack != null)
             {
@@ -327,10 +350,10 @@ def changes(workspace):
     edit(drop, '''    int __ob_state_0 = default;''', '''    if (!global::OmniBonk.Patches.OpenChestPatches.OnTriggerStay_Prefix(other, this, out bool obLocalDrop)) return;
     int __ob_state_0 = default;''')
     edit(drop, '''OpenChestPatches.OnTriggerStay_Postfix(other, this);''', '''OpenChestPatches.OnTriggerStay_Postfix(this, obLocalDrop);''')
-    if '[OmniBonk OB37.2] gameplay started:' in marker:
-        edit(SYNC, '[OmniBonk OB37.2] gameplay started:', '[OmniBonk OB37.4] gameplay started:')
-    else:
-        edit(SYNC, '[OmniBonk OB37] gameplay started:', '[OmniBonk OB37.4] gameplay started:')
+    if '[OmniBonk OB37.6] gameplay started:' not in marker:
+        previous_version = next((v for v in ('OB37.4', 'OB37.2') if f'[OmniBonk {v}] gameplay started:' in marker), 'OB37')
+        edit(SYNC, f'[OmniBonk {previous_version}] gameplay started:', '[OmniBonk OB37.6] gameplay started:')
+    edit(SYNC, 'gameplay started: native pickup delay, stack ids', 'gameplay started: original two-second host pickup delay, stack ids')
     return edits
 
 
@@ -364,3 +387,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
