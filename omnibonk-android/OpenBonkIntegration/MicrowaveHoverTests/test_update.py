@@ -34,8 +34,9 @@ with tempfile.TemporaryDirectory() as t:
     check(n.count('UseNativeSelection();')==1)
     check(n.count('IPointerEnterHandler')==1 and n.count('IPointerDownHandler')==1)
     check('if (slot!=null && shownSlot!=slot) return;' in p)
-    check('ItemGap = 36f;' in p)
-    check(u.patch_policy(p.replace('ItemGap = 36f;', 'ItemGap = 12f;'))==p)
+    check('ItemGap = 60f;' in p)
+    for gap in (12,36):
+        check(u.patch_policy(p.replace('ItemGap = 60f;', f'ItemGap = {gap}f;'))==p)
     check('bottom-ItemGap' in p and 'internal static class FreeBand' not in p and 'anchorCached' in p)
     check(u.patch_policy(p)==p and p.count('MicrowavePanel.Clear();')==3)
     v1=u._patch_pointer_policy((here.parent/'OmniSafeTouchPolicy.cs').read_text())
