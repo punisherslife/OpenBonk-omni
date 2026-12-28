@@ -1,0 +1,57 @@
+using OmniBonk.Patches;
+using OmniBonk.Services;
+using UnityEngine;
+class Program {
+ static int n;
+ static void Check(bool b,string title){if(!b)throw new Exception(title);Console.WriteLine("PASS "+title);n++;}
+ static Vector3 Read(Rigidbody body){var v=body.pos;RigidBodyPatches.Get_position_PostFix(ref v,body);return v;}
+ static void Placement(Vector3 pos){SpawnPositionsPatches.GetEnemySpawnPosition_Prefix(out var s);SpawnPositionsPatches.GetEnemySpawnPosition_Postfix(pos);SpawnPositionsPatches.GetEnemySpawnPosition_Finalizer(s,null);}
+ static void Main(){
+ var mgr=OmniBonk.Plugin.Services;var local=GameManager.Instance.player.playerMovement.rb;local.pos=new(1,2,3);
+ var other=new Rigidbody{pos=new(7,8,9)};
+ mgr.players.peer.Model.transform.position=new(12,13,14);
+ var remote=mgr.players.peer.Model.transform.position;
+ var pos=new Vector3(12,0,9);
+ Check(Read(local)==local.pos,"native position outside scope");
+ SpawnPositionsPatches.GetEnemySpawnPosition_Prefix(out var s);
+ Check(Read(local)==remote,"host player placement uses selected teammate");
+ Check(Read(other)==other.pos,"other rigidbodies not redirected during placement");
+ SpawnPositionsPatches.GetEnemySpawnPosition_Postfix(pos);
+ SpawnPositionsPatches.GetEnemySpawnPosition_Finalizer(s,null);
+ Check(Read(local)==local.pos&&Read(other)==other.pos,"all native positions restored after position query");
+ Check(SpawnPositionsPatches.TryTakeAnchor(pos,out var id)&&id==2,"matching actual spawn consumes selected anchor");
+ Check(!SpawnPositionsPatches.TryTakeAnchor(pos,out _),"one-use spawn anchor");
+ Placement(pos);Check(!SpawnPositionsPatches.TryTakeAnchor(new(999,0,999),out _),"different-position object spawn cannot steal pending anchor");
+ Placement(pos);Time.frameCount++;Check(!SpawnPositionsPatches.TryTakeAnchor(pos,out _),"failed placement expires on next frame");
+ Placement(pos);SpawnPositionsPatches.DiscardPending();Check(!SpawnPositionsPatches.TryTakeAnchor(pos,out _),"teleport-only query explicitly discarded");
+ SpawnPositionsPatches.GetEnemySpawnPosition_Prefix(out s);
+ SpawnPositionsPatches.GetEnemySpawnPosition_Finalizer(s,new Exception());
+ Check(Read(local)==local.pos&&!SpawnPositionsPatches.TryTakeAnchor(pos,out _),"exception restores scope and clears ticket");
+ Placement(pos);SpawnPositionsPatches.RebindPending(pos,new(25,1,1));Check(SpawnPositionsPatches.TryTakeAnchor(new(25,1,1),out _),"original boss recenter may rebind matching spawn");
+ mgr.players.pick=3;SpawnPositionsPatches.GetEnemySpawnPosition_Prefix(out s);
+ Check(Read(local)==local.pos,"unknown or unspawned peer uses original position");
+ SpawnPositionsPatches.GetEnemySpawnPosition_Finalizer(s,null);
+ mgr.players.pick=2;mgr.sync.host=false;Placement(pos);Check(!SpawnPositionsPatches.TryTakeAnchor(pos,out _),"no guest scope");
+ mgr.sync.host=true;mgr.sync.started=false;Placement(pos);Check(!SpawnPositionsPatches.TryTakeAnchor(pos,out _),"solo unchanged");
+ mgr.sync.started=true;mgr.sync.loading=true;Placement(pos);Check(!SpawnPositionsPatches.TryTakeAnchor(pos,out _),"real map transition unchanged");
+ mgr.sync.loading=false;Placement(pos);SpawnPositionsPatches.Reset();Check(!SpawnPositionsPatches.TryTakeAnchor(pos,out _),"session reset clears target");
+ Console.WriteLine($"{n} target placement checks passed.");
+ }
+}
+namespace HarmonyLib { public class HarmonyPatch:Attribute{public HarmonyPatch(Type t){}public HarmonyPatch(string name){}}public class HarmonyPrefix:Attribute{}public class HarmonyPostfix:Attribute{}public class HarmonyFinalizer:Attribute{} }
+namespace UnityEngine{ public record struct Vector3(float x,float y,float z);public class Rigidbody{public Vector3 pos;} public static class Time{public static int frameCount;}public class Transform{public Vector3 position;}public class GameObject{public Transform transform=new();}}
+namespace Assets.Scripts.Game.Spawning{public class SpawnPositions{public static void GetEnemySpawnPosition(){}}}
+public class GameManager{public static GameManager Instance=new();public Player player=new();}
+public class Player{public PlayerMovement playerMovement=new();}
+public class PlayerMovement{public Rigidbody rb=new();}
+namespace OmniBonk.Services{
+ public interface IPlayerManagerService{uint? GetRandomPlayerAliveConnectionId();NetPlayer GetNetPlayerByNetplayId(uint id);}
+ public interface ISynchronizationService{bool HasNetplaySessionStarted();bool IsLoadingNextLevel();bool? IsServerMode();}
+ public class NetPlayer{public GameObject Model=new();}
+ public class Players:IPlayerManagerService{public uint pick=2;public NetPlayer peer=new();public uint? GetRandomPlayerAliveConnectionId()=>pick;public NetPlayer GetNetPlayerByNetplayId(uint id)=>id==2?peer:null;}
+ public class Sync:ISynchronizationService{public bool started=true,host=true,loading;public bool HasNetplaySessionStarted()=>started;public bool? IsServerMode()=>host;public bool IsLoadingNextLevel()=>loading;}
+}
+namespace OmniBonk{public static class Plugin{public static ServiceProvider Services=new();public static Logger Log=new();}
+public class Logger{public void LogError(string s){}}
+public class ServiceProvider{public Players players=new();public Sync sync=new();}}
+namespace Microsoft.Extensions.DependencyInjection{public static class Extensions{public static T GetService<T>(this OmniBonk.ServiceProvider s)=>(T)(object)(typeof(T)==typeof(IPlayerManagerService)?(object)s.players:s.sync);}}
