@@ -1,7 +1,8 @@
-"""OB37.5 updater regression. Source and edit invariants only; no Unity assets."""
+"""OB37.8 updater regression. Source and edit invariants only; no Unity assets."""
 from pathlib import Path
 import tempfile
-from update_map import (changes, FULL, FOG, MINIMAP_PATCH, SYNC, MINIMAP, ARROW, BOSS_ARROW)
+from update_map import (changes, FULL, FOG, MINIMAP_PATCH, SYNC, MINIMAP, ARROW, BOSS_ARROW, GATE)
+from update_parity import arrow_visibility_patch
 from update_enemy_sync import minimap_source
 
 FIXTURE = {
@@ -152,4 +153,57 @@ def check():
             assert before=={p:p.read_bytes() for p in root.rglob('*.cs')}
             print('PASS rejected '+defect+' without writes')
 
-if __name__=='__main__': check()
+def check_solo():
+    rotation = 'arrow.transform.rotation = Quaternion.Euler(0f, angle, 0f);'
+    guard = 'if (arrow.arrowRenderer != null && !arrow.arrowRenderer.enabled)\n            arrow.arrowRenderer.enabled = true;\n        ' + rotation
+    previous_guard = guard.replace('if (arrow.arrowRenderer', 'if (' + GATE + ' && arrow.arrowRenderer', 1)
+    for source in (rotation, previous_guard, guard):
+        assert arrow_visibility_patch(source, rotation, guard, 'renderer') == guard
+    print('PASS native, OB37.7 and already-upgraded renderer guard')
+    with tempfile.TemporaryDirectory() as d:
+        root=Path(d); fixture(root)
+        file=root/MINIMAP
+        file.write_text(arrow_visibility_patch(file.read_text(), rotation, guard, 'renderer'))
+        for p,s in changes(root).items(): p.write_text(s)
+        desired={p:p.read_text() for p in root.rglob('*.cs')}
+        for rel in (MINIMAP, ARROW, BOSS_ARROW):
+            assert GATE not in desired[root/rel]
+        # Restore the previous exact OB37.5 conditional renderer snippets.
+        substitutions={
+            MINIMAP: (
+                ('Vector3 direction = arrow.target.position - minimapCamera.transform.position;', 'Vector3 direction = arrow.target.position - (' + GATE + ' ? minimapCamera.transform.position : transform.position);'),
+                ('arrow.transform.position = minimapCamera.transform.position +', 'arrow.transform.position = (' + GATE + ' ? minimapCamera.transform.position : transform.position) +'),
+                ('if (!arrow.obReported)', 'if (' + GATE + ' && !arrow.obReported)'),
+                ('    ObPrepareMarker(arrow.arrowRenderer, minimapCamera, playerIcon);', '    if (' + GATE + ')\n        ObPrepareMarker(arrow.arrowRenderer, minimapCamera, playerIcon);'),
+            ),
+            ARROW: (
+                ('if (arrowRenderer == null)\n                arrowRenderer = GetComponentInChildren<MeshRenderer>(true);', 'if (' + GATE + ' && arrowRenderer == null)\n                arrowRenderer = GetComponentInChildren<MeshRenderer>(true);'),
+                ('            material.enableInstancing = false;', '            if (' + GATE + ') material.enableInstancing = false;'),
+            ),
+            BOSS_ARROW: (
+                ('if (!obPrepared && distance > threshold)', 'if (' + GATE + ' && !obPrepared && distance > threshold)'),
+                ('if (!obReported)', 'if (' + GATE + ' && !obReported)'),
+            )
+        }
+        for rel, pairs in substitutions.items():
+            f=root/rel;s=desired[f]
+            for a,b in pairs:
+                assert s.count(a)==1
+                s=s.replace(a,b,1)
+            f.write_text(s)
+        edits=changes(root)
+        assert set(edits) == {root/rel for rel in substitutions}
+        for f,s in edits.items():
+            assert s==desired[f]
+            f.write_text(s)
+        assert not changes(root)
+        print('PASS prior map migration changes only three native render files; fog and networking untouched')
+        assert 'if (!obPrepared && distance > threshold)' in (root/BOSS_ARROW).read_text()
+        assert 'if (!obReported)' in (root/BOSS_ARROW).read_text()
+        assert 'if (!arrow.obReported)' in (root/MINIMAP).read_text()
+        assert 'obMarkerReports >= 12' in (root/MINIMAP).read_text()
+        print('PASS solo boss/shrine and target diagnostics retain native thresholds and bounded reports')
+
+if __name__=='__main__':
+    check()
+    check_solo()
