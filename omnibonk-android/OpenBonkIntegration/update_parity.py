@@ -8,12 +8,12 @@ def changes(workspace):
     if (workspace/'Temp/UnityLockfile').exists():
         raise ValueError('Close Unity first')
     edits = {}
-    def edit(rel, old, new):
+    def edit(rel, old, new, apply_patch=patch):
         path = workspace/rel
         if path.is_symlink() or not path.is_file() or workspace not in path.resolve().parents:
             raise ValueError(str(path))
         source = path.read_text(encoding='utf-8-sig')
-        updated = patch(edits.get(path, source), old, new, str(rel)+' '+old[:48])
+        updated = apply_patch(edits.get(path, source), old, new, str(rel)+' '+old[:48])
         if updated != source:
             edits[path] = updated
 
@@ -268,9 +268,20 @@ def changes(workspace):
     # The native pickup deactivates the drop without setting pickedup. Snapshot
     # before the skip override, and notify only after actual native consumption.
     drop = ROOT/'Assets/Scripts/Inventory__Items__Pickups/Interactables/OpenChest.cs'
-    edit(OMNI/'Patches/OpenChest.cs', '''        [HarmonyPostfix]
-        [HarmonyPatch(nameof(OpenChest.OnTriggerStay))]
-        public static void OnTriggerStay_Postfix(Collider other, OpenChest __instance)
+    # NativeSyntaxPrep blanks both desktop attributes before Unity compilation.
+    # Require the entire reviewed method either way. Never leave attributes on
+    # the new IsLocalCollider helper in an unlowered source checkout.
+    chest_patch = OMNI/'Patches/OpenChest.cs'
+    attributes = '        [HarmonyPostfix]\n        [HarmonyPatch(nameof(OpenChest.OnTriggerStay))]\n'
+    def patch_drop(source, old, new, label):
+        if source.count('public static void OnTriggerStay_Postfix(') != 1:
+            raise ValueError(f'{label}: missing or duplicate dropped chest hook')
+        if attributes + old in source:
+            old = attributes + old
+        elif '[HarmonyPostfix]' in source or '[HarmonyPatch(nameof(OpenChest.OnTriggerStay))]' in source:
+            raise ValueError(f'{label}: unexpected dropped chest attributes')
+        return patch(source, old, new, label)
+    edit(chest_patch, '''        public static void OnTriggerStay_Postfix(Collider other, OpenChest __instance)
         {
             if (!synchronizationService.HasNetplaySessionStarted())
             {
@@ -311,7 +322,7 @@ def changes(workspace):
             synchronizationService.OnChestOpened(__instance);
         }
     }
-}''')
+}''', patch_drop)
     edit(OMNI/'Patches/Interactables/ChestAnimationSkip.cs', '''if (other != GameManager.Instance.player.GetComponent<Collider>())''', '''if (!OpenChestPatches.IsLocalCollider(other))''')
     edit(drop, '''    int __ob_state_0 = default;''', '''    if (!global::OmniBonk.Patches.OpenChestPatches.OnTriggerStay_Prefix(other, this, out bool obLocalDrop)) return;
     int __ob_state_0 = default;''')
