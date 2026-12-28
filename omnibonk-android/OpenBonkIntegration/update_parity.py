@@ -34,6 +34,16 @@ def pickup_delay_patch(text, old, new, label):
     return text if anchor == new else text.replace(anchor, new, 1)
 
 
+def arrow_visibility_patch(text, old, new, label):
+    # OB37.5 only re-enabled the renderer while multiplayer was active.
+    previous = new.replace('if (arrow.arrowRenderer', 'if (global::OmniBonk.Android.AndroidHookGate.Enabled && arrow.arrowRenderer', 1)
+    if previous in text:
+        if text.count(previous) != 1 or new in text:
+            raise ValueError(f'{label}: ambiguous arrow renderer source')
+        return text.replace(previous, new, 1)
+    return patch(text, old, new, label)
+
+
 def changes(workspace):
     if (workspace/'Temp/UnityLockfile').exists():
         raise ValueError('Close Unity first')
@@ -86,9 +96,9 @@ def changes(workspace):
                     Plugin.Instance.NetPlayersDisplayer != null)
                     minimapCamera.AddArrow(Model.transform, Plugin.Instance.NetPlayersDisplayer.GetPlayerColor(connectionId));''')
     edit(MINIMAP,'arrow.transform.rotation = Quaternion.Euler(0f, angle, 0f);',
-         '''if (global::OmniBonk.Android.AndroidHookGate.Enabled && arrow.arrowRenderer != null && !arrow.arrowRenderer.enabled)
+         '''if (arrow.arrowRenderer != null && !arrow.arrowRenderer.enabled)
             arrow.arrowRenderer.enabled = true;
-        arrow.transform.rotation = Quaternion.Euler(0f, angle, 0f);''')
+        arrow.transform.rotation = Quaternion.Euler(0f, angle, 0f);''', arrow_visibility_patch)
 
     projectile = OMNI/'Patches/Projectiles/ProjectileBase.cs'
     # The old FIFO enqueued even on melee and failed shots which never read feet.
@@ -387,4 +397,3 @@ def main():
 
 if __name__ == '__main__':
     main()
-
