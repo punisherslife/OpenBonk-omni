@@ -44,7 +44,18 @@ def patch_policy(text):
         ('    internal static void ClearSession()\n    {\n        MicrowavePanel.Clear();',
          '    internal static void ClearSession()\n    {\n        AchievementPopup.SetOmniBonkForeground(false,false);\n        MicrowavePanel.Clear();'),
     ]
-    for old,new in pairs:
+    for index,(old,new) in enumerate(pairs):
+        if index==0:
+            # OB37.11 keeps the notification promotion but delays discovery
+            # until after the native popup exists. Do not undo that change.
+            upgraded=new.replace('        RefreshRaycasters();',
+                '        // Open is synchronous. Rebuild the canvas cache once after native\n'
+                '        // controls exist, rather than scanning the inactive UI first.\n'
+                '        rewardRaycasters.Clear();')
+            if upgraded in text:
+                if text.count(upgraded)!=1 or old in text or new in text:
+                    raise ValueError('reward foreground: ambiguous popup animation source')
+                continue
         text=patch(text,old,new,'reward foreground')
     return text
 
