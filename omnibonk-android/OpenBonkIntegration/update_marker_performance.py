@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """OB37.10 native arrow assets/overlay and allocation-only multiplayer streams."""
 from pathlib import Path
-import argparse, hashlib, shutil, time
+import argparse, hashlib, re, shutil, time
 from update_map import MINIMAP, ARROW, BOSS_ARROW
 from update_enemy_sync import ROOT, OMNI, patch
 
@@ -229,13 +229,33 @@ def quantizer(text):
         }'''
     return patch(text,old,new,'same yaw quantization without allocation')
 
+def type_pattern(collection, value):
+    return rf'{collection}[ \t]*<[ \t]*uint[ \t]*,[ \t]*{value}[ \t]*>'
+
+def empty_assignment(name, collection, value):
+    # The Unity workspace can contain an explicit C# 9 lowering of the
+    # upstream collection expression. Accept only the same empty type/value.
+    typed=type_pattern(collection,value)
+    empty=rf'(?:\[[ \t]*\]|new[ \t]*\([ \t]*\)|new[ \t]+{typed}[ \t]*(?:\([ \t]*\)(?:[ \t]*\{{[ \t]*\}})?|\{{[ \t]*\}}))'
+    return rf'{name}[ \t]*=[ \t]*{empty}[ \t]*;'
+
+def append_anchor(text, pattern, suffix, label):
+    matches=list(re.finditer(pattern,text,re.M))
+    if len(matches)!=1:
+        raise ValueError(f'{label}: expected exactly one matching reviewed empty-collection anchor (found {len(matches)})')
+    original=matches[0].group(0)
+    return patch(text,original,original+suffix,label)
+
+def append_field(text, modifiers, collection, value, name, suffix, label):
+    pattern=rf'^[ \t]*{modifiers}[ \t]+{type_pattern(collection,value)}[ \t]+{empty_assignment(name,collection,value)}'
+    return append_anchor(text,pattern,suffix,label)
+
+
 def enemy_manager(text):
-    old='''        private readonly Dictionary<uint, EnemyModel> sampled = [];'''
-    new=old+'''
+    text=append_field(text,r'private[ \t]+readonly','Dictionary','EnemyModel','sampled','''
         // Bounded by concurrent enemy high-water mark, not total level spawns.
         // Scratch samples never escape this class.
-        private readonly Stack<EnemyModel> samplePool = new Stack<EnemyModel>();'''
-    text=patch(text,old,new,'host sample pool')
+        private readonly Stack<EnemyModel> samplePool = new Stack<EnemyModel>();''','host sample pool')
     old='''            sampled.Clear();
             foreach (var (id, enemy) in spawnedEnemies)
             {
@@ -261,16 +281,15 @@ def enemy_manager(text):
                 snapshot.Yaw.QuantizedYaw = source.Yaw.QuantizedYaw;
                 selected.Add(snapshot);'''
     text=patch(text,old,new,'copy selected snapshot only')
-    old='''            lastSentEnemies = [];
-            lastSentTick = [];
-            enemyStreamTick = 0;'''
-    new=old+'''
+    pattern=(r'^[ \t]*'+empty_assignment('lastSentEnemies','Dictionary','EnemyModel')+
+             r'\n[ \t]*'+empty_assignment('lastSentTick','Dictionary','long')+
+             r'\n[ \t]*enemyStreamTick[ \t]*=[ \t]*0[ \t]*;')
+    return append_anchor(text,pattern,'''
             sampled.Clear();
             samplePool.Clear();
             selected.Clear();
             changed.Clear();
-            unchanged.Clear();'''
-    return patch(text,old,new,'host pool stage reset')
+            unchanged.Clear();''','host pool stage reset')
 
 def projectile_ext(text):
     old='''            return new Projectile()
@@ -293,9 +312,8 @@ def projectile_ext(text):
     return patch(text,old,new,'identical projectile vector values without redundant objects')
 
 def projectiles(text):
-    old='        private Dictionary<uint, Projectile> previousSpawnedProjectilesDelta = [];'
-    new=old+'\n        private Dictionary<uint, Projectile> obProjectileScratch = new Dictionary<uint, Projectile>();\n        private readonly List<Projectile> obProjectileSamples = new List<Projectile>();'
-    text=patch(text,old,new,'reusable projectile dictionary')
+    text=append_field(text,'private','Dictionary','Projectile','previousSpawnedProjectilesDelta',
+        '\n        private Dictionary<uint, Projectile> obProjectileScratch = new Dictionary<uint, Projectile>();\n        private readonly List<Projectile> obProjectileSamples = new List<Projectile>();','reusable projectile dictionary')
     old='''            var currentProjectiles = spawnedProjectile.Select(kv => kv.Value.ToModel(kv.Key)).ToList();
 
             if (previousSpawnedProjectilesDelta.Count == 0)
@@ -338,8 +356,8 @@ def projectiles(text):
             obProjectileScratch.Clear();
             return deltas;'''
     text=patch(text,old,new,'projectile original two-phase delta with reused containers')
-    return patch(text,'            previousSpawnedProjectilesDelta = [];',
-        '            previousSpawnedProjectilesDelta = [];\n            obProjectileScratch.Clear();\n            obProjectileSamples.Clear();','projectile stage reset')
+    return append_anchor(text,r'^[ \t]*'+empty_assignment('previousSpawnedProjectilesDelta','Dictionary','Projectile'),
+        '\n            obProjectileScratch.Clear();\n            obProjectileSamples.Clear();','projectile stage reset')
 
 def streams(text):
     old='List<EnemyModel> enemies = enemyManagerService.GetAllEnemiesDeltaAndUpdate().ToList();'
