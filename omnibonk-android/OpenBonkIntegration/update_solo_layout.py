@@ -147,6 +147,14 @@ def game(text):
         playerTransform.SetPositionAndRotation(finalDeathPosition, finalDeathPose);
         Debug.Log("[OB37.14 death] final tilt=" + Quaternion.Angle(initialRotation, finalDeathPose));
         '''+old
+    # OB37.14 originally used the unqualified Debug class. The woven GameManager
+    # also imports System.Diagnostics, so migrate the installed source exactly.
+    previous = new
+    new = new.replace('Debug.Log("[OB37.14 death]', 'UnityEngine.Debug.Log("[OB37.14 death]')
+    if previous in text:
+        if text.count(previous) != 1 or new in text:
+            raise ValueError('final death diagnostic: ambiguous prior source')
+        return text.replace(previous,new,1)
     return patch(text,old,new,'retain completed native death animation')
 
 
