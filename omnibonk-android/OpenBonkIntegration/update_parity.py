@@ -35,6 +35,14 @@ def pickup_delay_patch(text, old, new, label):
 
 
 def arrow_visibility_patch(text, old, new, label):
+    # OB37.13 restores the native Quad pitch after the yaw calculation.
+    # The later updater installs the helper; do not overwrite that migration.
+    final = new.replace('Quaternion.Euler(0f, angle, 0f)',
+        'ObNativeArrowPlane.Rotation(arrow.transform, arrow.arrowRenderer, angle, !arrow.obReported)')
+    if final in text:
+        if text.count(final) != 1 or new in text:
+            raise ValueError(f'{label}: ambiguous arrow plane source')
+        return text
     # OB37.5 only re-enabled the renderer while multiplayer was active.
     previous = new.replace('if (arrow.arrowRenderer', 'if (global::OmniBonk.Android.AndroidHookGate.Enabled && arrow.arrowRenderer', 1)
     if previous in text:
