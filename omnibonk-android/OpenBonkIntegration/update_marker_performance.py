@@ -1,114 +1,128 @@
 #!/usr/bin/env python3
-"""OB37.9 native map marker raster fallback and allocation-only host sampling."""
+"""OB37.10 native arrow assets/overlay and allocation-only multiplayer streams."""
 from pathlib import Path
-import argparse, shutil, time
+import argparse, hashlib, shutil, time
 from update_map import MINIMAP, ARROW, BOSS_ARROW
 from update_enemy_sync import ROOT, OMNI, patch
 
 EXT = OMNI/'Extensions/Enemy.cs'
 QUANT = OMNI/'Helpers/Quantizer.cs'
 ENEMY = OMNI/'Services/EnemyManagerService.cs'
+PROJECTILE = OMNI/'Services/ProjectileManagerService.cs'
+PROJECTILE_EXT = OMNI/'Extensions/ProjectileBase.cs'
+STREAM = OMNI/'Services/StateBroadcastService.cs'
+PREVIOUS_ASSET_HASHES = {
+    # The exact OB37.9 vector-only fallback, never an arbitrary user asset.
+    'ObVisibleMapArrow.cs': 'dae7eec5fb9323fb0532dd78d20f84e9b7c0249a070d1a2b340c5b5d87d143ab',
+    'MapArrow.shader': '9a6be9ed3b942e7bc457a9e6cff1535ad5316c965f64ff3544d349f0da6d1573',
+}
 HELPER = ROOT/'ObVisibleMapArrow.cs'
 SHADER = Path('Assets/Resources/OmniBonk/MapArrow.shader')
 
 HELPER_SOURCE = '''using UnityEngine;
-using UnityEngine.Rendering;
 
-// Only native directional markers use this path. No new camera, Canvas,
-// polling, asset searches, readback or per-frame geometry allocations.
+// Do not create a replacement graphic. Use the exact native mesh, texture,
+// UVs, local scale, tint and cutoff. Only the marker raster/depth path changes.
 internal static class ObVisibleMapArrow
 {
-    private static Mesh mesh;
     private static Shader shader;
     private static bool warned;
-
-    private static Mesh GetMesh()
-    {
-        if (mesh != null) return mesh;
-        // Tip +Z, matching the original north-facing direction convention.
-        mesh = new Mesh { name = "OmniBonk directional marker" };
-        mesh.vertices = new[] {
-            new Vector3(0f,0f,.5f), new Vector3(-.44f,0f,-.5f),
-            new Vector3(0f,0f,-.22f), new Vector3(.44f,0f,-.5f)
-        };
-        mesh.triangles = new[] {0, 1, 2, 0, 2, 3};
-        mesh.RecalculateBounds();
-        mesh.UploadMeshData(true);
-        return mesh;
-    }
+    private static int reports;
 
     internal static MeshRenderer Create(Transform root, MeshRenderer original,
-        Camera camera, Transform playerIcon, Color color, out Material owned)
+        UnityEngine.Camera camera, Transform playerIcon, Color color, out Material owned)
     {
         owned = null;
         if (root == null || original == null || camera == null) return null;
+        var source = original.sharedMaterial;
+        if (source == null) return null;
         if (shader == null) shader = Resources.Load<Shader>("OmniBonk/MapArrow");
         if (shader == null || !shader.isSupported)
         {
-            if (!warned) { warned = true; Debug.LogWarning("[OB37.9 map] arrow shader unavailable; native marker preserved"); }
+            if (!warned) { warned = true; Debug.LogWarning("[OB37.10 map] arrow shader unavailable; native marker preserved"); }
             return null;
         }
-        // Keep the original marker's size when plausible. Bound corrupt or
-        // flattened imported bounds to a readable fraction of the existing map.
-        Vector3 bounds = original.bounds.size;
-        float size = Mathf.Clamp(Mathf.Max(bounds.x, Mathf.Max(bounds.y, bounds.z)),
-            camera.orthographicSize * .05f, camera.orthographicSize * .12f);
-        Vector3 parentScale = root.lossyScale;
-        if (Mathf.Abs(parentScale.x) < .00001f || Mathf.Abs(parentScale.z) < .00001f) return null;
-        var marker = new GameObject("OmniBonk visible direction");
-        marker.transform.SetParent(root, false);
-        marker.transform.localScale = new Vector3(size / parentScale.x, 1f, size / parentScale.z);
-        marker.layer = original.gameObject.layer;
-        if ((camera.cullingMask & (1 << marker.layer)) == 0 && playerIcon != null &&
+        // Keep the source properties explicitly, even across a shader change.
+        // No mesh swap, quad/arrow creation, resizing or texture replacement.
+        Texture texture = source.HasProperty("_MainTex") ? source.GetTexture("_MainTex") : null;
+        float cutoff = source.HasProperty("_Cutoff") ? source.GetFloat("_Cutoff") : .5f;
+        owned = new Material(source) { name = source.name + " (Android map overlay)" };
+        owned.shader = shader;
+        owned.enableInstancing = false;
+        owned.renderQueue = 4000;
+        if (texture != null) owned.SetTexture("_MainTex", texture);
+        owned.SetFloat("_Cutoff", cutoff);
+        owned.SetColor("_Color", color);
+        original.sharedMaterial = owned;
+        original.forceRenderingOff = false;
+        original.allowOcclusionWhenDynamic = false;
+        if ((camera.cullingMask & (1 << original.gameObject.layer)) == 0 && playerIcon != null &&
             (camera.cullingMask & (1 << playerIcon.gameObject.layer)) != 0)
-            marker.layer = playerIcon.gameObject.layer;
-
-        // Native marker plane is 20 world units below the top-down camera.
-        // Adjust only if that depth is actually outside its clipping planes.
-        float margin = Mathf.Min(.1f, (camera.farClipPlane-camera.nearClipPlane)*.25f);
-        float depth = Mathf.Clamp(20f,camera.nearClipPlane+margin,camera.farClipPlane-margin);
-        marker.transform.localPosition = root.InverseTransformVector(Vector3.up*(20f-depth));
-        marker.AddComponent<MeshFilter>().sharedMesh = GetMesh();
-        var renderer = marker.AddComponent<MeshRenderer>();
-        owned = new Material(shader) { name = "OmniBonk direction", enableInstancing = false };
-        owned.SetColor("_Color", new Color(color.r,color.g,color.b,1f));
-        renderer.sharedMaterial = owned;
-        renderer.shadowCastingMode = ShadowCastingMode.Off;
-        renderer.receiveShadows = false;
-        renderer.allowOcclusionWhenDynamic = false;
-        renderer.lightProbeUsage = LightProbeUsage.Off;
-        renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
-        renderer.enabled = original.enabled;
-        original.enabled = false;
-        return renderer;
+            original.gameObject.layer = playerIcon.gameObject.layer;
+        // A bounded creation-only diagnostic. No GPU readback, logging loop,
+        // new camera, Canvas or per-frame work.
+        if (reports++ < 12)
+        {
+            var filter = original.GetComponent<MeshFilter>();
+            var mesh = filter != null ? filter.sharedMesh : null;
+            Debug.Log("[OB37.10 map] native mesh=" + (mesh != null ? mesh.name : "missing") +
+                " verts=" + (mesh != null ? mesh.vertexCount : 0) +
+                " meshBounds=" + (mesh != null ? mesh.bounds.ToString() : "none") +
+                " texture=" + (texture != null ? texture.name + " " + texture.width + "x" + texture.height : "missing") +
+                " cutoff=" + cutoff + " tint=" + color +
+                " localScale=" + original.transform.localScale +
+                " clip=" + camera.nearClipPlane + ".." + camera.farClipPlane);
+        }
+        return original;
     }
 }
 '''
 
 SHADER_SOURCE = '''Shader "Hidden/OmniBonk/MapArrow"
 {
-    Properties { _Color ("Color", Color) = (1,1,1,1) }
+    Properties
+    {
+        _MainTex ("Texture", 2D) = "white" {}
+        _Cutoff ("Alpha Cutoff", Range(0,1)) = .5
+        _Color ("Color Tint", Color) = (1,1,1,1)
+    }
     SubShader
     {
-        Tags { "Queue"="Overlay" "RenderType"="Opaque" }
+        Tags { "Queue"="Overlay" "RenderType"="TransparentCutout" }
+        Blend One OneMinusSrcAlpha
         Cull Off
         ZTest Always
         ZWrite Off
-        Blend One Zero
         Pass
         {
             CGPROGRAM
             #pragma vertex vert
             #pragma fragment frag
             #include "UnityCG.cginc"
-            fixed4 _Color;
-            float4 vert(float4 vertex : POSITION) : SV_POSITION { return UnityObjectToClipPos(vertex); }
-            fixed4 frag() : SV_Target { return fixed4(_Color.rgb, 1); }
+            sampler2D _MainTex;
+            float4 _Color;
+            float _Cutoff;
+            struct appdata { float4 vertex : POSITION; float2 uv : TEXCOORD0; };
+            struct v2f { float4 vertex : SV_POSITION; float2 uv : TEXCOORD0; };
+            v2f vert(appdata v)
+            {
+                v2f o;
+                o.vertex = UnityObjectToClipPos(v.vertex);
+                o.uv = v.uv;
+                return o;
+            }
+            fixed4 frag(v2f i) : SV_Target
+            {
+                fixed4 texel = tex2D(_MainTex, i.uv);
+                clip(texel.a - _Cutoff);
+                return texel * _Color;
+            }
             ENDCG
         }
     }
 }
 '''
+
 
 def minimap(text):
     old='''    arrow.transform.SetParent(null);
@@ -138,12 +152,16 @@ def arrow(text):
 \t\tprivate void OnDestroy()'''
     text=patch(text,old,new,'target arrow material ownership')
     # Keep the older OB37.8 map anchor intact for cumulative reruns.
-    return patch(text, '\t\t\tthis.target = target;', '''\t\t\tthis.target = target;
+    from update_map import render_patch
+    native = '\t\t\tthis.target = target;'
+    previous = '''\t\t\tthis.target = target;
             if (obRaster && material != null)
             {
                 material.SetColor("_Color", new Color(color.r,color.g,color.b,1f));
                 return;
-            }''', 'target arrow reuse material')
+            }'''
+    return render_patch(text, native, previous,
+        previous.replace('new Color(color.r,color.g,color.b,1f)', 'color'), 'target arrow native tint')
 
 
 def boss(text):
@@ -254,10 +272,110 @@ def enemy_manager(text):
             unchanged.Clear();'''
     return patch(text,old,new,'host pool stage reset')
 
+def projectile_ext(text):
+    old='''            return new Projectile()
+            {
+                Id = projectileId,
+                Position = Quantizer.Quantize(position),
+                FordwardVector = Quantizer.Quantize(rotation * Vector3.forward)
+            };'''
+    new='''            // Projectile already constructs both vector fields. Fill them
+            // rather than allocating and immediately discarding two vectors.
+            var result = new Projectile { Id = projectileId };
+            result.Position.QuantizedX = Quantizer.Quantize(position.x);
+            result.Position.QuantizedY = Quantizer.Quantize(position.y);
+            result.Position.QuantizedZ = Quantizer.Quantize(position.z);
+            var forward = rotation * Vector3.forward;
+            result.FordwardVector.QuantizedX = Quantizer.Quantize(forward.x);
+            result.FordwardVector.QuantizedY = Quantizer.Quantize(forward.y);
+            result.FordwardVector.QuantizedZ = Quantizer.Quantize(forward.z);
+            return result;'''
+    return patch(text,old,new,'identical projectile vector values without redundant objects')
+
+def projectiles(text):
+    old='        private Dictionary<uint, Projectile> previousSpawnedProjectilesDelta = [];'
+    new=old+'\n        private Dictionary<uint, Projectile> obProjectileScratch = new Dictionary<uint, Projectile>();\n        private readonly List<Projectile> obProjectileSamples = new List<Projectile>();'
+    text=patch(text,old,new,'reusable projectile dictionary')
+    old='''            var currentProjectiles = spawnedProjectile.Select(kv => kv.Value.ToModel(kv.Key)).ToList();
+
+            if (previousSpawnedProjectilesDelta.Count == 0)
+            {
+                previousSpawnedProjectilesDelta = currentProjectiles.ToDictionary(p => p.Id);
+                return currentProjectiles;
+            }
+
+            var deltas = new List<Projectile>();
+
+            foreach (var current in currentProjectiles)
+            {
+                if (!previousSpawnedProjectilesDelta.TryGetValue(current.Id, out var previous) || HasDelta(previous, current))
+                {
+                    deltas.Add(current);
+                }
+            }
+
+            previousSpawnedProjectilesDelta = currentProjectiles.ToDictionary(p => p.Id);
+
+            return deltas;'''
+    new='''            // Preserve the original two phases: sample every projectile,
+            // then compare against the previous sample in enumeration order.
+            // Reuse only private containers; emitted models remain immutable.
+            obProjectileSamples.Clear();
+            foreach (var kv in spawnedProjectile)
+                obProjectileSamples.Add(kv.Value.ToModel(kv.Key));
+            obProjectileScratch.Clear();
+            var deltas = new List<Projectile>();
+            foreach (var current in obProjectileSamples)
+            {
+                obProjectileScratch.Add(current.Id, current);
+                if (!previousSpawnedProjectilesDelta.TryGetValue(current.Id, out var previous) || HasDelta(previous, current))
+                    deltas.Add(current);
+            }
+            obProjectileSamples.Clear();
+            var completed = previousSpawnedProjectilesDelta;
+            previousSpawnedProjectilesDelta = obProjectileScratch;
+            obProjectileScratch = completed;
+            obProjectileScratch.Clear();
+            return deltas;'''
+    text=patch(text,old,new,'projectile original two-phase delta with reused containers')
+    return patch(text,'            previousSpawnedProjectilesDelta = [];',
+        '            previousSpawnedProjectilesDelta = [];\n            obProjectileScratch.Clear();\n            obProjectileSamples.Clear();','projectile stage reset')
+
+def streams(text):
+    old='List<EnemyModel> enemies = enemyManagerService.GetAllEnemiesDeltaAndUpdate().ToList();'
+    new='''var enemySnapshot = enemyManagerService.GetAllEnemiesDeltaAndUpdate();
+            // Serialized synchronously before another sample can clear this list.
+            List<EnemyModel> enemies = enemySnapshot as List<EnemyModel> ?? enemySnapshot.ToList();'''
+    from update_map import render_patch
+    alternate='List<EnemyModel> enemies = [.. enemyManagerService.GetAllEnemiesDeltaAndUpdate()];'
+    text=render_patch(text,old,alternate,new,'avoid copying host selected enemy list')
+    old='''            SendStreamUpdate(
+                projectileManagerService.GetAllProjectilesDeltaAndUpdate().ToList(),'''
+    new='''            var projectileSnapshot = projectileManagerService.GetAllProjectilesDeltaAndUpdate();
+            SendStreamUpdate(
+                projectileSnapshot as List<Projectile> ?? projectileSnapshot.ToList(),'''
+    alternate='''            SendStreamUpdate(
+                [.. projectileManagerService.GetAllProjectilesDeltaAndUpdate()],'''
+    text=render_patch(text,old,alternate,new,'avoid copying projectile delta list')
+    old='''            for (int start = 0, chunkIndex = 0; start < items.Count; start += itemsPerChunk, chunkIndex++)
+            {
+                var count = Math.Min(itemsPerChunk, items.Count - start);
+                var chunk = items.GetRange(start, count);'''
+    new='''            // Reuse a single temporary chunk list. MemoryPack returns an
+            // independent byte array immediately; the transport only sees bytes.
+            var chunk = new List<TItem>(Math.Min(itemsPerChunk, items.Count));
+            for (int start = 0, chunkIndex = 0; start < items.Count; start += itemsPerChunk, chunkIndex++)
+            {
+                var count = Math.Min(itemsPerChunk, items.Count - start);
+                chunk.Clear();
+                for (int i = 0; i < count; i++) chunk.Add(items[start + i]);'''
+    return patch(text,old,new,'identical chunk membership and byte serialization')
+
+
 def changes(root):
     if (root/'Temp/UnityLockfile').exists(): raise ValueError('Close Unity first')
     edits={}
-    for rel,fn in ((MINIMAP,minimap),(ARROW,arrow),(BOSS_ARROW,boss),(EXT,enemy_ext),(QUANT,quantizer),(ENEMY,enemy_manager)):
+    for rel,fn in ((MINIMAP,minimap),(ARROW,arrow),(BOSS_ARROW,boss),(EXT,enemy_ext),(QUANT,quantizer),(ENEMY,enemy_manager),(PROJECTILE_EXT,projectile_ext),(PROJECTILE,projectiles),(STREAM,streams)):
         p=root/rel
         if not p.is_file() or p.is_symlink() or root not in p.resolve().parents:
             raise ValueError(f'Native source missing: {rel}')
@@ -268,7 +386,12 @@ def changes(root):
         p=root/rel
         if p.is_symlink() or root not in p.resolve().parents: raise ValueError(str(rel))
         if p.exists():
-            if p.read_text(encoding='utf-8-sig')!=source: raise ValueError(f'Unexpected file: {rel}')
+            old = p.read_text(encoding='utf-8-sig')
+            if old != source:
+                digest = hashlib.sha256(old.encode()).hexdigest()
+                if digest != PREVIOUS_ASSET_HASHES.get(p.name):
+                    raise ValueError(f'Unexpected file: {rel}')
+                edits[p] = source
         else: edits[p]=source
     return edits
 
@@ -276,8 +399,8 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('workspace',type=Path);parser.add_argument('--check',action='store_true')
     a=parser.parse_args();root=a.workspace.expanduser().resolve();edits=changes(root)
-    if a.check: print(f'OB37.9 marker/performance preflight: {len(edits)} edits.');return
-    if not edits: print('OB37.9 marker/performance update already installed.');return
+    if a.check: print(f'OB37.10 native-marker/performance preflight: {len(edits)} edits.');return
+    if not edits: print('OB37.10 native-marker/performance update already installed.');return
     backup=root.parent/f'omni-marker-performance-backup-{time.time_ns()}'
     created=[]
     for p in edits:
@@ -292,6 +415,6 @@ def main():
             if p in created: p.unlink(missing_ok=True)
             else: shutil.copy2(backup/p.relative_to(root),p)
         raise
-    print(f'OB37.9 marker/performance installed ({len(edits)} files); backup {backup}')
+    print(f'OB37.10 native-marker/performance installed ({len(edits)} files); backup {backup}')
 
 if __name__=='__main__': main()
