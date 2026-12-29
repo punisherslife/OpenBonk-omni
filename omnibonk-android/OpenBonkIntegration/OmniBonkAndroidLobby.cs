@@ -78,10 +78,10 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     private bool joinAbort;
     private Rect lastSafe;
     private GameObject safeSettings;
-    private TextMeshProUGUI title, subtitle, xValue, yValue, scaleValue;
-    private Button safeButton, enabledButton, effectsButton, groupButton, resetButton;
-    private Slider xSlider, ySlider, scaleSlider;
-    private bool showingSettings, editChest;
+    private TextMeshProUGUI title, subtitle, xValue, yValue, scaleValue, chestYValue;
+    private Button safeButton, enabledButton, soloProtectionButton, soloLayoutButton, soloNonBlockingButton, effectsButton, resetButton;
+    private Slider xSlider, ySlider, scaleSlider, chestYSlider;
+    private bool showingSettings;
     private int lastWidth, lastHeight;
 
     // The full port must register from a bootstrapped game-session adapter.
@@ -622,20 +622,26 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     {
         safeSettings=RectChild(card,"OmniSafeMenu settings").gameObject;Stretch((RectTransform)safeSettings.transform);
         var root=safeSettings.transform;
-        var hint=AddLabel(root,"Multiplayer only / Solo unchanged",27,42);Top(hint.rectTransform,0,-158,1050,42);hint.color=Ink("#A99C86");
-        enabledButton=MakeButton(root,"SafeMenu: ON",()=>{OmniSafeAndroidSettings.Enabled=!OmniSafeAndroidSettings.Enabled;RefreshSafeSettings();});PlaceButton(enabledButton,-SideX,-242);
-        effectsButton=MakeButton(root,"Hide reward FX: ON",()=>{OmniSafeAndroidSettings.HideEffects=!OmniSafeAndroidSettings.HideEffects;RefreshSafeSettings();});PlaceButton(effectsButton,-SideX,-365);
-        groupButton=MakeButton(root,"Layout: Rewards",()=>{editChest=!editChest;RefreshSafeSettings();});PlaceButton(groupButton,-SideX,-488);
-        resetButton=MakeButton(root,"Reset layout",()=>{OmniSafeAndroidSettings.SetLayout(editChest,new Vector3(0,0,1));RefreshSafeSettings();});PlaceButton(resetButton,-SideX,-611);
-        xValue=AddLabel(root,"X",28,40);Top(xValue.rectTransform,SideX,-248,500,40);
-        xSlider=MakeSlider(root,SideX,-300,-.25f,.25f,0,v=>ChangeLayout(0,v));
-        yValue=AddLabel(root,"Y",28,40);Top(yValue.rectTransform,SideX,-410,500,40);
-        ySlider=MakeSlider(root,SideX,-462,-.25f,.25f,0,v=>ChangeLayout(1,v));
-        scaleValue=AddLabel(root,"Scale",28,40);Top(scaleValue.rectTransform,SideX,-572,500,40);
-        scaleSlider=MakeSlider(root,SideX,-624,.5f,1f,1,v=>ChangeLayout(2,v));
-        Link(enabledButton,null,effectsButton,null,xSlider);Link(effectsButton,enabledButton,groupButton,null,ySlider);
-        Link(groupButton,effectsButton,resetButton,null,scaleSlider);Link(resetButton,groupButton,backButton,null,scaleSlider);
-        Link(xSlider,null,ySlider,enabledButton,null);Link(ySlider,xSlider,scaleSlider,effectsButton,null);Link(scaleSlider,ySlider,backButton,groupButton,null);
+        var protection=AddLabel(root,"Protection",27,42);Top(protection.rectTransform,-SideX,-158,500,42);protection.color=Ink("#A99C86");
+        var layoutTitle=AddLabel(root,"Popup position",27,42);Top(layoutTitle.rectTransform,SideX,-158,500,42);layoutTitle.color=Ink("#A99C86");
+        enabledButton=MakeButton(root,"OmniBonk: ON",()=>{OmniSafeAndroidSettings.Enabled=!OmniSafeAndroidSettings.Enabled;RefreshSafeSettings();});PlaceButton(enabledButton,-SideX,-218);
+        soloProtectionButton=MakeButton(root,"Solo input guard: OFF",()=>{OmniSafeAndroidSettings.SoloProtection=!OmniSafeAndroidSettings.SoloProtection;RefreshSafeSettings();});PlaceButton(soloProtectionButton,-SideX,-316);
+        soloLayoutButton=MakeButton(root,"Solo layout: OFF",()=>{OmniSafeAndroidSettings.SoloLayout=!OmniSafeAndroidSettings.SoloLayout;RefreshSafeSettings();});PlaceButton(soloLayoutButton,-SideX,-414);
+        soloNonBlockingButton=MakeButton(root,"Solo non-blocking: OFF",()=>{OmniSafeAndroidSettings.SoloNonBlocking=!OmniSafeAndroidSettings.SoloNonBlocking;RefreshSafeSettings();});PlaceButton(soloNonBlockingButton,-SideX,-512);
+        effectsButton=MakeButton(root,"Hide reward FX: ON",()=>{OmniSafeAndroidSettings.HideEffects=!OmniSafeAndroidSettings.HideEffects;RefreshSafeSettings();});PlaceButton(effectsButton,-SideX,-610);
+        resetButton=MakeButton(root,"Reset layout",()=>{OmniSafeAndroidSettings.ResetLayout();RefreshSafeSettings();});PlaceButton(resetButton,-SideX,-708);
+        xValue=AddLabel(root,"X",28,40);Top(xValue.rectTransform,SideX,-217,500,40);
+        xSlider=MakeSlider(root,SideX,-269,-1200f,1200f,400f,v=>ChangeLayout(0,v));
+        yValue=AddLabel(root,"Y",28,40);Top(yValue.rectTransform,SideX,-347,500,40);
+        ySlider=MakeSlider(root,SideX,-399,-700f,700f,0,v=>ChangeLayout(1,v));
+        scaleValue=AddLabel(root,"Scale",28,40);Top(scaleValue.rectTransform,SideX,-477,500,40);
+        scaleSlider=MakeSlider(root,SideX,-529,.25f,1.5f,.7f,v=>ChangeLayout(2,v));
+        chestYValue=AddLabel(root,"Chest extra Y",28,40);Top(chestYValue.rectTransform,SideX,-607,500,40);
+        chestYSlider=MakeSlider(root,SideX,-659,-500f,300f,-120f,v=>ChangeLayout(3,v));
+        Link(enabledButton,null,soloProtectionButton,null,xSlider);Link(soloProtectionButton,enabledButton,soloLayoutButton,null,xSlider);Link(soloLayoutButton,soloProtectionButton,soloNonBlockingButton,null,ySlider);
+        Link(soloNonBlockingButton,soloLayoutButton,effectsButton,null,ySlider);Link(effectsButton,soloNonBlockingButton,resetButton,null,scaleSlider);
+        Link(resetButton,effectsButton,backButton,null,chestYSlider);
+        Link(xSlider,null,ySlider,enabledButton,null);Link(ySlider,xSlider,scaleSlider,effectsButton,null);Link(scaleSlider,ySlider,chestYSlider,effectsButton,null);Link(chestYSlider,scaleSlider,backButton,resetButton,null);
         safeSettings.SetActive(false);
     }
 
@@ -643,7 +649,7 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
     {
         if(session!=null)return;
         showingSettings=true;form.SetActive(false);joinPanel.SetActive(false);waiting.SetActive(false);optionsPanel.SetActive(false);addressOverridePanel.SetActive(false);footerRule.SetActive(false);status.gameObject.SetActive(false);
-        title.text="OmniSafeMenu";subtitle.text="Touch and popup layout";
+        title.text="OmniSafeMenu";subtitle.text="Solo options are opt-in • offsets use PC reference units";
         safeSettings.SetActive(true);VisibleButton(backButton,true);PlaceButton(backButton,0,-824);
         Link(backButton,resetButton,null);
         RefreshSafeSettings();
@@ -663,27 +669,28 @@ internal sealed class OmniBonkAndroidLobby : MonoBehaviour
 
     private void RefreshSafeSettings()
     {
-        SetButtonLabel(enabledButton,"SafeMenu: "+(OmniSafeAndroidSettings.Enabled?"ON":"OFF"));
+        SetButtonLabel(enabledButton,"OmniBonk: "+(OmniSafeAndroidSettings.Enabled?"ON":"OFF"));
+        SetButtonLabel(soloProtectionButton,"Solo input guard: "+(OmniSafeAndroidSettings.SoloProtection?"ON":"OFF"));
+        SetButtonLabel(soloLayoutButton,"Solo layout: "+(OmniSafeAndroidSettings.SoloLayout?"ON":"OFF"));
+        SetButtonLabel(soloNonBlockingButton,"Solo non-blocking: "+(OmniSafeAndroidSettings.SoloNonBlocking?"ON":"OFF"));
         SetButtonLabel(effectsButton,"Hide reward FX: "+(OmniSafeAndroidSettings.HideEffects?"ON":"OFF"));
-        SetButtonLabel(groupButton,"Layout: "+(editChest?"Chests":"Rewards"));
-        var value=OmniSafeAndroidSettings.Layout(editChest);
-        xSlider.SetValueWithoutNotify(value.x);ySlider.SetValueWithoutNotify(value.y);scaleSlider.SetValueWithoutNotify(value.z);
+        var value=OmniSafeAndroidSettings.Layout(false);
+        xSlider.SetValueWithoutNotify(value.x*1920f);ySlider.SetValueWithoutNotify(value.y*1080f);scaleSlider.SetValueWithoutNotify(value.z);chestYSlider.SetValueWithoutNotify(OmniSafeAndroidSettings.ChestExtraY);
         RefreshLayoutLabels(value);
     }
 
     private void RefreshLayoutLabels(Vector3 value)
     {
-        xValue.text="Horizontal offset: "+Mathf.RoundToInt(value.x*100)+"%";
-        yValue.text="Vertical offset: "+Mathf.RoundToInt(value.y*100)+"%";
+        xValue.text="X offset: "+Mathf.RoundToInt(value.x*1920f);
+        yValue.text="Y offset: "+Mathf.RoundToInt(value.y*1080f);
         scaleValue.text="Popup scale: "+Mathf.RoundToInt(value.z*100)+"%";
+        chestYValue.text="Chest extra Y: "+Mathf.RoundToInt(OmniSafeAndroidSettings.ChestExtraY);
     }
 
     private void ChangeLayout(int axis,float value)
     {
-        var layout=OmniSafeAndroidSettings.Layout(editChest);
-        if(axis==0)layout.x=value;else if(axis==1)layout.y=value;else layout.z=value;
-        OmniSafeAndroidSettings.SetLayout(editChest,layout);
-        RefreshLayoutLabels(OmniSafeAndroidSettings.Layout(editChest));
+        OmniSafeAndroidSettings.SetDesktopLayout(axis,value);
+        RefreshLayoutLabels(OmniSafeAndroidSettings.Layout(false));
     }
 
     private static Slider MakeSlider(Transform parent,float x,float y,float min,float max,float initial,UnityEngine.Events.UnityAction<float> onChange)
