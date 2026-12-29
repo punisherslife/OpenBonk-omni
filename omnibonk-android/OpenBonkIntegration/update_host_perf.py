@@ -3,6 +3,7 @@
 from pathlib import Path
 import argparse, shutil, time
 from update_enemy_sync import OMNI, patch
+from update_marker_performance import append_field
 PROJECTILE=OMNI/'Services/ProjectileManagerService.cs'
 NETWORK=OMNI/'Scripts/NetworkHandler.cs'
 TIMING=OMNI/'Services/ObNetplayTiming.cs'
@@ -83,8 +84,7 @@ namespace OmniBonk.Services
 '''
 
 def projectile(text):
-    old='''        private readonly ConcurrentDictionary<uint, ProjectileBase> spawnedProjectile = [];'''
-    new=old+'''
+    suffix='''
         // Fast only when a live native instance has a single registered id.
         // On pooled duplicate/alias, null, or missed entry the original
         // enumeration remains the authority, including its ordering.
@@ -112,7 +112,7 @@ def projectile(text):
             else obProjectileIndex[instance] = (0u, slot.Count - 1);
         }
 '''
-    text=patch(text,old,new,'projectile reverse identity index')
+    text=append_field(text,r'private[ \t]+readonly','ConcurrentDictionary','ProjectileBase','spawnedProjectile',suffix,'projectile reverse identity index')
     old='''                spawnedProjectile.TryRemove(id, out var _);
                 projectileOwners.TryRemove(id, out var _);'''
     new='''                lock (obProjectileIndexLock)
